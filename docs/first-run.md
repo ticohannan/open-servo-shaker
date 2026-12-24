@@ -1,12 +1,12 @@
 # First run on the bench
 
-The order of work for the first session with hardware, each step building on the one before. Nothing here has been done yet. Wiring: [wiring.md](wiring.md). Parts: [../cad/README.md](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/README.md). Commands: [guide.md](guide.md), section 3.
+The order of work for the first session with hardware, each step building on the one before. Nothing here has been done yet. Wiring: [wiring.md](wiring.md). Parts: [cad/README.md](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/README.md). Commands: [guide.md](guide.md), section 3.
 
 ## 1. Before power
 
 1. Read the servo's case. A blue DS3235SG coreless matches the data sheet in `datasheets/ds3235/`; a red DS3235MG draws more (3.1 A stall at 5 V by its listing).
 2. Read the encoder board against [angle-sensing.md](angle-sensing.md), section 5: a 0 Ω part at R1 means 3.3 V only. Check that a magnet came with it. Choose the connection from [controllers-and-voltages.md](controllers-and-voltages.md) and do its multimeter checks (section 10) before the board is wired in.
-3. Measure the rows of [../cad/MEASURE.md](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/MEASURE.md) with a caliper and put them in `cad/design.py`.
+3. Measure the rows of [cad/MEASURE.md](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/MEASURE.md) with a caliper and put them in `cad/design.py`.
 4. Wire it as in the diagram. Check with a meter, power off: continuity from the supply's − to the servo's − and to a Mega GND; none from the supply's + to anything on the Mega.
 5. Set the supply to between 5 and 6 V with the servo disconnected, switch off.
 
