@@ -15,7 +15,7 @@ It is not a vibration shaker: a servo does not reach the frequencies of machiner
 | Part | Where | What it does |
 | --- | --- | --- |
 | Firmware | `firmware/servo_shaker/` | One sketch for an Arduino Mega 2560 (or Uno) and a Teensy 4.1. Swings the servo with pulses 300 times a second in steps of 0.5 µs or finer, and prints the commanded angle and, with a sensor on the shaft, the measured one |
-| Python package | `servoshaker/` | What a sensor on the arm should read; checks that set measurements beside that; the servo's gain and lag from the controller's log or from a video; first estimates of the arm's bending frequency. Takes plain arrays; needs only numpy |
+| Python package | `servoshaker/` | What a sensor on the arm should read; checks that set measurements beside that; the servo's gain and lag from the controller's log or from a video; the arm's angle frame by frame from a tag on it, against the command and after each move; first estimates of the arm's bending frequency. Takes plain arrays; needs only numpy |
 | Guide | [docs/guide.md](docs/guide.md) | Formulas, operating points, how to use the sketch and the checks |
 | Wiring | [docs/wiring.md](docs/wiring.md) | Diagram, supply, fuse, switch, pins for each board |
 | First run | [docs/first-run.md](docs/first-run.md) | The order of work for the first session with hardware |

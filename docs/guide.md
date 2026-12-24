@@ -123,6 +123,30 @@ The LED's two flashes, one swing apart on the board's clock, put every frame on 
 
 A gyroscope on the arm (`checks.gyro_swing`) gives the amplitude too, on the logger's clock, but not the lag.
 
+**The arm frame by frame.** The fits above reduce a whole swing to one sine. To see what a sine hides, keep every frame (`servoshaker.track`):
+
+```python
+from servoshaker import track
+arm = track.arm_track(t_frames, x_px, y_px, turn_deg=tag_rotation_deg, pivot_px=pivot, radius_m=0.10)
+told = track.against_command(t_frames, arm["angle_deg"], swing["t_s"], swing["cmd_deg"])
+track.moves(t_frames, arm["angle_deg"])
+```
+
+| From `arm_track` | What it is | What it shows |
+| --- | --- | --- |
+| `angle_deg` | The tag's centre about the pivot | The arm's angle in each frame |
+| `turn_deg` | The tag's own rotation, on the same zero | The same angle without the pivot |
+| `twist_deg` | Their difference | A tag, a horn or an arm that does not move as one stiff piece with the shaft |
+| `off_arc_px`, `off_arc_mm` | The tag's distance from the pivot less the circle's radius | Play in the pivot, a bending arm |
+| `out_of_plane_mm` | Change of the tag's distance from the camera, where the camera gives one | An arm that wobbles out of its plane |
+| `rate_dps` | The angle's rate between frames | Against the servo's speed limit |
+
+`against_command` sets the arm beside the command from the controller's log when the two are on different clocks: it slides the command to where it fits best and returns `gain` (how much of the commanded movement the arm reaches), `error_rms_deg` and `error_max_deg` (how far the arm strays from the command's shape) and the two curves. The shift it finds holds the clocks' difference as well as the servo's lag, so it is not the lag: that comes from `camera_response` and the LED.
+
+`moves` lists every move between two rests (`to <deg>`, `center`): size, time from 10 % to 90 % of the way, peak rate, overshoot and settling time. The sketch moves at a set slow rate (60 °/s, *assumed* gentle enough), so the first two mostly show that rate; the overshoot and the settling show how the servo and the arm stop. Times are no finer than the camera's frames.
+
+Three things to know: the positions must have the lens's distortion taken out first if the lens is wide, or the lens shows up as `off_arc_px`; the tag's rotation has to be counted in the same sense as the angle about the pivot (turn it round with a minus sign if the two run opposite); and a short arc needs `pivot_px`, as above.
+
 ## 5. The checks
 
 Every function in `servoshaker.checks` takes plain arrays: times in seconds, accelerations in g, rates in °/s, picture positions in pixels.
@@ -174,4 +198,4 @@ Both see the same sine; the difference of the two fitted phases, turned into tim
 
 ## 7. Without hardware
 
-`servoshaker.practice.make_swing()` returns a made-up swing (an inertial sensor, an accelerometer, a camera's view of a tag, and the controller's log with a 12-bit shaft sensor) in which the arm reaches 90 % of the command, lags it by 30 ms, and the camera's clock is 60 ms late. `make_camera_run()` returns a made-up video with the LED's two flashes and a camera clock that runs fast. The tests run every check above against them.
+`servoshaker.practice.make_swing()` returns a made-up swing (an inertial sensor, an accelerometer, a camera's view of a tag, and the controller's log with a 12-bit shaft sensor) in which the arm reaches 90 % of the command, lags it by 30 ms, and the camera's clock is 60 ms late. `make_camera_run()` returns a made-up video with the LED's two flashes and a camera clock that runs fast, and `make_moves()` a made-up record of `to` moves by an arm that runs a little past each end. The tests run every check above against them.

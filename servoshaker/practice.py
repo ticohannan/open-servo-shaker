@@ -84,3 +84,39 @@ def make_camera_run(amplitude_deg: float = 5.0, frequency_hz: float = 5.0, secon
     return {"simulated": True, "camera": camera,
             "truth": {"commanded_deg": amplitude_deg, "frequency_hz": frequency_hz, "seconds": total, "follow": follow, "lag_s": lag_s,
                       "camera_clock": camera_clock, "side": side, "pivot_px": pivot}}
+
+
+def make_moves(targets_deg=(0.0, 30.0, -20.0, 10.0), hold_s: float = 2.0, move_dps: float = 60.0, camera_fps: float = 120.0,
+               natural_hz: float = 6.0, damping: float = 0.4, noise_deg: float = 0.02, seed: int = 0) -> dict:
+    """A record of the arm going from angle to angle as the sketch's ``to <deg>`` does it, for
+    ``track.moves``: the command ramps at ``move_dps`` and then holds for ``hold_s``; the arm answers like
+    a mass on a spring with ``natural_hz`` and ``damping``, so it runs past the end of each ramp and
+    settles. Returns ``t`` and ``angle_deg`` as a camera at ``camera_fps`` would give them, the command
+    (``t_command``, ``command_deg``), and the truth: per move its size, the overshoot and the peak rate
+    of the made-up arm, read from the calculation itself at 5000 steps a second."""
+    rng = np.random.default_rng(seed)
+    dt = 1.0 / 5000.0
+    command = [np.full(int(round(0.5 / dt)), float(targets_deg[0]))]
+    for a, b in zip(targets_deg[:-1], targets_deg[1:]):
+        ramp = np.linspace(a, b, max(int(round(abs(b - a) / move_dps / dt)), 2))
+        command += [ramp, np.full(int(round(hold_s / dt)), float(b))]
+    command = np.concatenate(command)
+    t_fine = np.arange(len(command)) * dt
+    wn = 2 * np.pi * natural_hz
+    angle, x, v = np.empty(len(command)), float(targets_deg[0]), 0.0
+    for k, c in enumerate(command):                    # the arm: x'' = wn^2 (c - x) - 2 z wn x'
+        v += (wn * wn * (c - x) - 2 * damping * wn * v) * dt
+        x += v * dt
+        angle[k] = x
+    truth_moves, at = [], int(round(0.5 / dt))
+    for a, b in zip(targets_deg[:-1], targets_deg[1:]):
+        n_ramp = max(int(round(abs(b - a) / move_dps / dt)), 2)
+        seg = angle[at:at + n_ramp + int(round(hold_s / dt))]
+        truth_moves.append({"move_deg": float(b - a), "overshoot_percent": float(100.0 * max(((seg - a) / (b - a)).max() - 1.0, 0.0)),
+                            "peak_dps": float(np.abs(np.gradient(seg, dt)).max())})
+        at += n_ramp + int(round(hold_s / dt))
+    t = np.arange(0.0, t_fine[-1], 1.0 / camera_fps)
+    return {"simulated": True, "t": t, "angle_deg": np.interp(t, t_fine, angle) + rng.normal(0, noise_deg, len(t)),
+            "t_command": t_fine[::50], "command_deg": command[::50],
+            "truth": {"moves": truth_moves, "move_dps": move_dps, "frame_s": 1.0 / camera_fps}}
+
