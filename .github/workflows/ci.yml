@@ -46,7 +46,9 @@ jobs:
         run: |
           status=0
           for board in arduino:avr:mega arduino:avr:uno teensy:avr:teensy41; do
-            for angle in ANGLE_NONE ANGLE_ANALOG ANGLE_AS5600; do
+            angles="ANGLE_NONE ANGLE_ANALOG ANGLE_AS5600"
+            case "$board" in arduino:avr:*) angles="$angles ANGLE_AS5600_SOFT";; esac
+            for angle in $angles; do
               echo "::group::$board $angle"
               rm -rf build/servo_shaker && mkdir -p build && cp -r firmware/servo_shaker build/servo_shaker
               sed -i "1i #define ANGLE_SOURCE $angle" build/servo_shaker/servo_shaker.ino

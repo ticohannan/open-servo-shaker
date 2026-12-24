@@ -18,6 +18,7 @@ It is not a vibration shaker: a servo does not reach the frequencies of machiner
 | Python package | `servoshaker/` | What a sensor on the arm should read; checks that set measurements beside that; the servo's gain and lag from the controller's log or from a video; the arm's angle frame by frame from a tag on it, against the command and after each move; first estimates of the arm's bending frequency. Takes plain arrays; needs only numpy |
 | Guide | [docs/guide.md](docs/guide.md) | Formulas, operating points, how to use the sketch and the checks |
 | Wiring | [docs/wiring.md](docs/wiring.md) | Diagram, supply, fuse, switch, pins for each board |
+| Controllers and voltages | [docs/controllers-and-voltages.md](docs/controllers-and-voltages.md) | Which controller goes with which encoder connection, which combinations to avoid, and why |
 | First run | [docs/first-run.md](docs/first-run.md) | The order of work for the first session with hardware |
 | Printed parts | [cad/](cad/README.md) | Stand, arms and encoder bracket as part specs, with the dimensions still to be measured |
 | Angle sensor | [docs/angle-sensing.md](docs/angle-sensing.md) | Ways to measure the shaft's real angle, and which the firmware reads |
@@ -49,7 +50,7 @@ With hardware: follow [docs/first-run.md](docs/first-run.md). In short: wire it 
 
 ## Wiring
 
-![Wiring for an Arduino Mega 2560: servo on its own supply through a switch and a fuse, signal on D11, common ground, the 3.3 V encoder board on the Mega's 3.3 V pin and, through a level shifter, on D20 and D21](docs/wiring.svg)
+![Wiring for an Arduino Mega 2560: servo on its own supply through a switch and a fuse, signal on D11, common ground, the 3.3 V encoder board on the Mega's 3.3 V pin and on the ordinary pins D22 and D23](docs/wiring.svg)
 
 The servo runs from its own supply, never from the board. Pins for the Uno and the Teensy 4.1, and the reasons: [docs/wiring.md](docs/wiring.md).
 

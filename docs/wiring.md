@@ -1,6 +1,8 @@
 # Wiring
 
-![Wiring for an Arduino Mega 2560: servo on its own supply through a switch and a fuse, signal on D11, common ground, the 3.3 V encoder board on the Mega's 3.3 V pin and, through a level shifter, on D20 and D21](wiring.svg)
+![Wiring for an Arduino Mega 2560: servo on its own supply through a switch and a fuse, signal on D11, common ground, the 3.3 V encoder board on the Mega's 3.3 V pin and on the ordinary pins D22 and D23](wiring.svg)
+
+Which controller goes with which encoder connection, and which combinations to avoid: [controllers-and-voltages.md](controllers-and-voltages.md).
 
 Nothing here has been built. Sources: **[DS]** DSSERVO DS3235 data sheet, copy in `datasheets/ds3235/`. Other numbers are marked *assumed* or *calculated*.
 
@@ -41,7 +43,8 @@ Servos sold as "DS3235" differ. Read the case: a red DS3235MG (brushed motor, 4.
 | Servo signal | D11 | D9 | 5 |
 | Sync LED | D13 (on board) | D13 (on board) | 2, through a resistor |
 | Angle sensor, analog | A0 | A0 | 15 (A1), 3.3 V at most |
-| Angle sensor, AS5600 over I2C | D20 SDA, D21 SCL, through a level shifter | A4 SDA, A5 SCL, through a level shifter | 18 SDA, 19 SCL, direct |
+| Angle sensor, 3.3 V AS5600 board, I2C by the sketch (`ANGLE_AS5600_SOFT`) | D22 SDA, D23 SCL, direct | D4 SDA, D5 SCL, direct | Not offered |
+| Angle sensor, AS5600 on the I2C hardware (`ANGLE_AS5600`) | D20 SDA, D21 SCL, through a level shifter | A4 SDA, A5 SCL, through a level shifter | 18 SDA, 19 SCL, direct |
 
 The pins are set in `firmware/servo_shaker/board.h`.
 

@@ -1,7 +1,7 @@
 // Servo shaker: a hobby servo swings an arm as a sine of chosen amplitude and frequency, so that a
 // motion sensor on the arm gets a signal whose size follows from geometry. Guide: docs/guide.md.
 // Boards: Arduino Mega 2560 (or Uno), Teensy 4.1. Pins and timers: board.h. Libraries: Wire, only
-// with the AS5600 angle sensor.
+// with the AS5600 angle sensor on the board's own I2C pins.
 //
 // Wiring (docs/wiring.md has the table and the reasons):
 //   Servo signal -> the board's servo pin (Mega D11, Uno D9, Teensy 5)
@@ -35,15 +35,62 @@
 // The angle sensor on the shaft (docs/angle-sensing.md). Choose one.
 #define ANGLE_NONE 0
 #define ANGLE_ANALOG 1      // a potentiometer's wiper, or an AS5600's analog output, on ANGLE_PIN
-#define ANGLE_AS5600 2      // an AS5600 magnetic encoder over I2C: 4096 counts a turn
+#define ANGLE_AS5600 2      // an AS5600 magnetic encoder on the board's I2C pins: 4096 counts a turn.
+                            // A 3.3 V encoder board: direct on a Teensy, through a level shifter on a Mega or Uno.
+#define ANGLE_AS5600_SOFT 3 // the same encoder on two ordinary pins of a Mega or Uno, which the sketch only ever
+                            // pulls low or lets go, so a 3.3 V encoder board connects without a level shifter
+                            // (docs/controllers-and-voltages.md)
 #ifndef ANGLE_SOURCE
 #define ANGLE_SOURCE ANGLE_NONE
 #endif
 
 #if ANGLE_SOURCE == ANGLE_AS5600
 #include <Wire.h>
+#endif
+#if ANGLE_SOURCE == ANGLE_AS5600 || ANGLE_SOURCE == ANGLE_AS5600_SOFT
 const uint8_t AS5600_ADDRESS = 0x36;      // documented: ams AS5600 data sheet (datasheets/as5600/), as is the raw angle's
 const uint8_t AS5600_RAW_ANGLE = 0x0C;    // register: bits 11 to 8 at 0x0C, bits 7 to 0 at 0x0D
+#endif
+
+#if ANGLE_SOURCE == ANGLE_AS5600_SOFT
+#if !defined(SOFT_SDA_PIN)
+#error "ANGLE_AS5600_SOFT is for the 5 V boards (Mega, Uno). On a 3.3 V board use ANGLE_AS5600."
+#endif
+// I2C by hand. A line is high only because the encoder board's own resistors pull it up to 3.3 V: the pin is
+// either an input (let go) or an output at low. It is never an output at high, which would put 5 V on the chip.
+// After letting a line go the sketch waits for it to rise: it has to pass 3.0 V of its 3.3 V before a 5 V
+// ATmega reads it as high, which takes 2.4 time constants of the pull-up and the wiring (calculated).
+const uint8_t SOFT_RISE_US = 4;
+static inline void softLow(uint8_t pin) { pinMode(pin, OUTPUT); }
+static inline void softFree(uint8_t pin) { pinMode(pin, INPUT); delayMicroseconds(SOFT_RISE_US); }
+static void softStart() { softFree(SOFT_SDA_PIN); softFree(SOFT_SCL_PIN); softLow(SOFT_SDA_PIN); softLow(SOFT_SCL_PIN); }
+static void softStop() { softLow(SOFT_SDA_PIN); softFree(SOFT_SCL_PIN); softFree(SOFT_SDA_PIN); }
+static bool softWrite(uint8_t b) {          // true when the chip acknowledged the byte
+  for (uint8_t i = 0; i < 8; i++, b <<= 1) {
+    if (b & 0x80) softFree(SOFT_SDA_PIN); else softLow(SOFT_SDA_PIN);
+    softFree(SOFT_SCL_PIN);
+    softLow(SOFT_SCL_PIN);
+  }
+  softFree(SOFT_SDA_PIN);
+  softFree(SOFT_SCL_PIN);
+  bool ack = digitalRead(SOFT_SDA_PIN) == LOW;
+  softLow(SOFT_SCL_PIN);
+  return ack;
+}
+static uint8_t softRead(bool more) {        // more: another byte follows this one
+  uint8_t b = 0;
+  softFree(SOFT_SDA_PIN);
+  for (uint8_t i = 0; i < 8; i++) {
+    softFree(SOFT_SCL_PIN);
+    b = (uint8_t)(b << 1) | (digitalRead(SOFT_SDA_PIN) == HIGH ? 1 : 0);
+    softLow(SOFT_SCL_PIN);
+  }
+  if (more) softLow(SOFT_SDA_PIN); else softFree(SOFT_SDA_PIN);
+  softFree(SOFT_SCL_PIN);
+  softLow(SOFT_SCL_PIN);
+  softFree(SOFT_SDA_PIN);
+  return b;
+}
 #endif
 
 #define SHAKER_VERSION "0.1"
@@ -60,6 +107,11 @@ void angleBegin() {
 #if defined(WIRE_HAS_TIMEOUT)
   Wire.setWireTimeout(3000, true);        // a missing sensor must not stop the swing
 #endif
+#elif ANGLE_SOURCE == ANGLE_AS5600_SOFT
+  digitalWrite(SOFT_SDA_PIN, LOW);        // as inputs: no pull-up to 5 V. As outputs: low.
+  digitalWrite(SOFT_SCL_PIN, LOW);
+  pinMode(SOFT_SDA_PIN, INPUT);
+  pinMode(SOFT_SCL_PIN, INPUT);
 #endif
 }
 
@@ -73,6 +125,20 @@ long angleRead() {
   if (Wire.requestFrom(AS5600_ADDRESS, (uint8_t)2) != 2) return -1;
   uint8_t high = Wire.read(), low = Wire.read();
   return ((long)(high & 0x0F) << 8) | low;
+#elif ANGLE_SOURCE == ANGLE_AS5600_SOFT
+  softStart();
+  bool ok = softWrite((uint8_t)(AS5600_ADDRESS << 1)) && softWrite(AS5600_RAW_ANGLE);
+  if (ok) {
+    softStart();
+    ok = softWrite((uint8_t)((AS5600_ADDRESS << 1) | 1));
+  }
+  uint8_t high = 0, low = 0;
+  if (ok) {
+    high = softRead(true);
+    low = softRead(false);
+  }
+  softStop();                             // a missing sensor costs one short try a period and never blocks
+  return ok ? (((long)(high & 0x0F) << 8) | low) : -1;
 #else
   return -1;
 #endif
@@ -86,7 +152,7 @@ void printInfo() {
 #if ANGLE_SOURCE == ANGLE_ANALOG
   Serial.print(F(" angle=analog angle_bits="));
   Serial.print(ANGLE_ANALOG_BITS);
-#elif ANGLE_SOURCE == ANGLE_AS5600
+#elif ANGLE_SOURCE == ANGLE_AS5600 || ANGLE_SOURCE == ANGLE_AS5600_SOFT
   Serial.print(F(" angle=as5600 angle_bits=12"));
 #else
   Serial.print(F(" angle=none"));

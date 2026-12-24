@@ -21,7 +21,8 @@ The servo's command is not what the arm did. This page lists the ways to measure
 | --- | --- | --- |
 | `ANGLE_NONE` (as shipped) | Nothing | −1 |
 | `ANGLE_ANALOG` | The analog pin: a potentiometer's wiper, or an AS5600's analog output | 0 to 1023 on a Mega or Uno, 0 to 4095 on a Teensy |
-| `ANGLE_AS5600` | The AS5600's raw angle over I2C | 0 to 4095 a turn |
+| `ANGLE_AS5600` | The AS5600's raw angle over the board's I2C hardware | 0 to 4095 a turn |
+| `ANGLE_AS5600_SOFT` | The same, over two ordinary pins of a Mega or Uno, for a 3.3 V encoder board without a level shifter | 0 to 4095 a turn |
 
 The reading is taken in the same pulse period as the command it is printed beside. `servoshaker.log.angle_deg` turns the counts into degrees and `servoshaker.checks.response` gives the arm's gain and lag against the command.
 
@@ -71,13 +72,12 @@ A square board sold as "AS5600 magnetic encoder module", with four corner holes,
 | DIR | Brought to its pad only; nothing on the board sets it | *documented*: seller's schematic |
 | Capacitors | 100 nF and 10 µF on the supply | *documented*: seller's schematic |
 
-What follows for wiring (data sheet for the limits):
+What follows for wiring, with the reasons and the numbers in [controllers-and-voltages.md](controllers-and-voltages.md):
 
-- **Power it from 3.3 V, never 5 V.** With the two supply pins joined, 5 V is above the 4.0 V maximum of the VDD3V3 pin.
-- **Mega or Uno: a level shifter on SDA and SCL.** Their I2C pins idle at 5 V, more than the chip's pins allow with a 3.3 V supply, and a 3.3 V high is below what a 5 V ATmega's I2C input is specified to read as high (0.7 × 5 V = 3.5 V, *documented*: ATmega2560 data sheet, two-wire interface characteristics). A two-channel MOSFET level-shifter module on a header does it: its low side to 3.3 V and the board, its high side to 5 V and the Mega.
-- **Teensy 4.1: direct.** Its pins are 3.3 V.
+- **Power it from 3.3 V, never 5 V.**
+- **Mega or Uno:** SDA and SCL on two ordinary pins with `ANGLE_AS5600_SOFT`, or on the I2C pins through a level shifter. Never directly on the I2C pins.
+- **Teensy 4.1:** direct.
 - **Link DIR to GND** (or to 3.3 V for the other direction). Left open, the direction is undefined.
-- **Leave OUT and GPO unconnected.** With GPO held low the chip is in the mode where pulling OUT to ground for 100 ms stores the present angle as its zero for good, and that can be done once. Never short OUT to ground.
-- **Without a level shifter on a Mega**, the fallback is OUT to A0 with `ANGLE_ANALOG`: OUT swings 0 to 3.3 V over a turn, which a 5 V Mega reads as about 675 counts a turn, 0.53° a count (*calculated*: 1023 × 3.3 / 5; 360° / 675). Coarse, and the wire on OUT then needs the care above.
+- **Leave OUT and GPO unconnected**, and never let OUT touch ground.
 
-Mounting: [cad/README.md](../cad/README.md). The pads face away from the chip, so the wires are soldered to the board's back and leave sideways between the spacers; pin headers pointing down would sit in the arm's path.
+Mounting: [cad/README.md](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/README.md). The pads face away from the chip, so the wires are soldered to the board's back and leave sideways between the spacers; pin headers pointing down would sit in the arm's path.

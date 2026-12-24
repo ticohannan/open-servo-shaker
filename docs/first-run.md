@@ -1,12 +1,12 @@
 # First run on the bench
 
-The order of work for the first session with hardware, each step building on the one before. Nothing here has been done yet. Wiring: [wiring.md](wiring.md). Parts: [../cad/README.md](../cad/README.md). Commands: [guide.md](guide.md), section 3.
+The order of work for the first session with hardware, each step building on the one before. Nothing here has been done yet. Wiring: [wiring.md](wiring.md). Parts: [../cad/README.md](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/README.md). Commands: [guide.md](guide.md), section 3.
 
 ## 1. Before power
 
 1. Read the servo's case. A blue DS3235SG coreless matches the data sheet in `datasheets/ds3235/`; a red DS3235MG draws more (3.1 A stall at 5 V by its listing).
-2. Read the encoder board against [angle-sensing.md](angle-sensing.md), section 5: a 0 Ω part at R1 means 3.3 V only. Check that a magnet came with it, and that a level shifter is at hand if the controller is a Mega or Uno.
-3. Measure the rows of [../cad/MEASURE.md](../cad/MEASURE.md) with a caliper and put them in `cad/design.py`.
+2. Read the encoder board against [angle-sensing.md](angle-sensing.md), section 5: a 0 Ω part at R1 means 3.3 V only. Check that a magnet came with it. Choose the connection from [controllers-and-voltages.md](controllers-and-voltages.md) and do its multimeter checks (section 10) before the board is wired in.
+3. Measure the rows of [../cad/MEASURE.md](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/MEASURE.md) with a caliper and put them in `cad/design.py`.
 4. Wire it as in the diagram. Check with a meter, power off: continuity from the supply's − to the servo's − and to a Mega GND; none from the supply's + to anything on the Mega.
 5. Set the supply to between 5 and 6 V with the servo disconnected, switch off.
 
@@ -31,7 +31,7 @@ The order of work for the first session with hardware, each step building on the
 
 ## 5. Encoder
 
-1. Set `ANGLE_SOURCE` to `ANGLE_AS5600` in the sketch and load it. The first line now says `angle=as5600`.
+1. Set `ANGLE_SOURCE` in the sketch and load it: `ANGLE_AS5600_SOFT` for a 3.3 V board on a Mega's D22 and D23, `ANGLE_AS5600` on a Teensy or behind a level shifter. The first line now says `angle=as5600`.
 2. `swing 5 0.5 10`: the last column changes smoothly. A constant −1 means the board does not answer: wiring, supply, address.
 3. Gap: with the arm at rest, the last column should not jump by more than a count or two. If it does, or reads the same number whatever the angle, the magnet is too far, too near or off the axis: add or remove washers under the bracket's foot.
 4. Against gravity, shaft horizontal, an accelerometer on the arm: step with `to -40`, `to -30`, … `to 40`, hold each for 5 s, and set the encoder's angle beside asin of the accelerometer's reading along the swing. The two should differ by a constant and no more than a few tenths of a degree across the range.

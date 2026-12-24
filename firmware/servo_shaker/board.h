@@ -6,7 +6,9 @@
 //   Sync LED              D13 (on board)   D13 (on board)   2 (13, the on-board LED, is the SPI clock)
 //   Angle, analog         A0               A0               15 (A1), 3.3 V at most
 //   Angle, AS5600 (I2C)   D20 SDA, D21 SCL A4 SDA, A5 SCL   18 SDA, 19 SCL
-//   A 3.3 V AS5600 board needs a level shifter on SDA and SCL with a Mega or Uno (docs/angle-sensing.md, section 5).
+//   Angle, AS5600 (soft)  D22 SDA, D23 SCL D4 SDA, D5 SCL   not offered: use the line above
+//   A 3.3 V AS5600 board goes on the "soft" pins of a Mega or Uno, or on its I2C pins through a level shifter;
+//   never directly on a Mega's or Uno's I2C pins (docs/controllers-and-voltages.md).
 //
 // Copyright (c) 2026, Tico Hannan. BSD 3-Clause License, see LICENSE.
 
@@ -33,6 +35,14 @@ const uint8_t SERVO_PIN = 9;                         // OC1A on the Uno
 #endif
 const uint8_t SYNC_LED_PIN = LED_BUILTIN;
 const uint8_t ANGLE_PIN = A0;
+#if defined(__AVR_ATmega2560__)
+const uint8_t SOFT_SDA_PIN = 22;                     // ordinary pins: no I2C hardware, no resistors to 5 V on the board
+const uint8_t SOFT_SCL_PIN = 23;
+#else
+const uint8_t SOFT_SDA_PIN = 4;
+const uint8_t SOFT_SCL_PIN = 5;
+#endif
+#define SOFT_SDA_PIN SOFT_SDA_PIN
 const int ANGLE_ANALOG_BITS = 10;
 const uint16_t PERIOD_TICKS = 6667;                  // 3333.5 us: 299.985 pulses a second (calculated), inside the
 const float UPDATE_HZ = 2000000.0f / PERIOD_TICKS;   // DS3235's 50 to 330 Hz (documented)
