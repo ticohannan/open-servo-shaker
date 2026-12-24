@@ -1,0 +1,57 @@
+{
+ "volume_mm3": 98059.422,
+ "area_mm2": 34765.4332,
+ "bbox_mm": [
+  -90.0,
+  -32.0,
+  0.0,
+  70.0,
+  32.0,
+  48.0
+ ],
+ "size_mm": [
+  160.0,
+  64.0,
+  48.0
+ ],
+ "faces": 28,
+ "edges": 78,
+ "valid": true,
+ "steps": [
+  {
+   "id": "plate",
+   "op": "extrude",
+   "volume_mm3": 44544.0
+  },
+  {
+   "id": "legs",
+   "op": "extrude",
+   "volume_mm3": 87552.0
+  },
+  {
+   "id": "feet",
+   "op": "extrude",
+   "volume_mm3": 104448.0
+  },
+  {
+   "id": "servo_opening",
+   "op": "cut",
+   "volume_mm3": 99207.36
+  },
+  {
+   "id": "tab_holes",
+   "op": "cut",
+   "volume_mm3": 98989.4591
+  },
+  {
+   "id": "bracket_holes",
+   "op": "cut",
+   "volume_mm3": 98880.5087
+  },
+  {
+   "id": "foot_holes",
+   "op": "cut",
+   "volume_mm3": 98059.422
+  }
+ ]
+}

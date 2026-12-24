@@ -1,0 +1,212 @@
+{
+ "name": "stand",
+ "units": "mm",
+ "params": {
+  "plate_l": 116.0,
+  "plate_w": 64.0,
+  "plate_t": 6.0,
+  "plate_cx": -10.0,
+  "leg_h": 42.0,
+  "leg_t": 8.0,
+  "foot_l": 22.0,
+  "foot_t": 6.0,
+  "body_l": 40.0,
+  "body_w": 20.0,
+  "body_clear": 0.6,
+  "tab_hole_dx": 49.5,
+  "tab_hole_dy": 10.0,
+  "m3_clear": 3.4,
+  "m6_clear": 6.6,
+  "post_x": -52.0,
+  "neck_hole_y": 18.0
+ },
+ "features": [
+  {
+   "id": "plate",
+   "op": "extrude",
+   "plane": {
+    "z": "leg_h"
+   },
+   "depth": "plate_t",
+   "profile": {
+    "rect": {
+     "w": "plate_l",
+     "h": "plate_w",
+     "cx": "plate_cx",
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "legs",
+   "op": "extrude",
+   "plane": {
+    "z": 0
+   },
+   "depth": "leg_h",
+   "profile": [
+    {
+     "rect": {
+      "w": "leg_t",
+      "h": "plate_w",
+      "cx": "plate_cx - 1*(plate_l/2 - leg_t/2)",
+      "cy": 0
+     }
+    },
+    {
+     "rect": {
+      "w": "leg_t",
+      "h": "plate_w",
+      "cx": "plate_cx - -1*(plate_l/2 - leg_t/2)",
+      "cy": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "feet",
+   "op": "extrude",
+   "plane": {
+    "z": 0
+   },
+   "depth": "foot_t",
+   "profile": [
+    {
+     "rect": {
+      "w": "foot_l",
+      "h": "plate_w",
+      "cx": "plate_cx - 1*(plate_l/2 + foot_l/2)",
+      "cy": 0
+     }
+    },
+    {
+     "rect": {
+      "w": "foot_l",
+      "h": "plate_w",
+      "cx": "plate_cx - -1*(plate_l/2 + foot_l/2)",
+      "cy": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "servo_opening",
+   "op": "cut",
+   "plane": {
+    "z": "leg_h + plate_t"
+   },
+   "extent": "through_all",
+   "profile": {
+    "rect": {
+     "w": "body_l + 2*body_clear",
+     "h": "body_w + 2*body_clear",
+     "cx": "plate_cx",
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "tab_holes",
+   "op": "cut",
+   "plane": {
+    "z": "leg_h + plate_t"
+   },
+   "depth": "plate_t",
+   "dir": "-z",
+   "profile": [
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": "plate_cx + 1*tab_hole_dx/2",
+      "cy": "1*tab_hole_dy/2"
+     }
+    },
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": "plate_cx + 1*tab_hole_dx/2",
+      "cy": "-1*tab_hole_dy/2"
+     }
+    },
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": "plate_cx + -1*tab_hole_dx/2",
+      "cy": "1*tab_hole_dy/2"
+     }
+    },
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": "plate_cx + -1*tab_hole_dx/2",
+      "cy": "-1*tab_hole_dy/2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bracket_holes",
+   "op": "cut",
+   "plane": {
+    "z": "leg_h + plate_t"
+   },
+   "depth": "plate_t",
+   "dir": "-z",
+   "profile": [
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": "post_x",
+      "cy": "1*neck_hole_y"
+     }
+    },
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": "post_x",
+      "cy": "-1*neck_hole_y"
+     }
+    }
+   ]
+  },
+  {
+   "id": "foot_holes",
+   "op": "cut",
+   "plane": {
+    "z": "foot_t"
+   },
+   "depth": "foot_t",
+   "dir": "-z",
+   "profile": [
+    {
+     "circle": {
+      "d": "m6_clear",
+      "cx": "plate_cx - 1*(plate_l/2 + foot_l/2)",
+      "cy": "1*plate_w/4"
+     }
+    },
+    {
+     "circle": {
+      "d": "m6_clear",
+      "cx": "plate_cx - 1*(plate_l/2 + foot_l/2)",
+      "cy": "-1*plate_w/4"
+     }
+    },
+    {
+     "circle": {
+      "d": "m6_clear",
+      "cx": "plate_cx - -1*(plate_l/2 + foot_l/2)",
+      "cy": "1*plate_w/4"
+     }
+    },
+    {
+     "circle": {
+      "d": "m6_clear",
+      "cx": "plate_cx - -1*(plate_l/2 + foot_l/2)",
+      "cy": "-1*plate_w/4"
+     }
+    }
+   ]
+  }
+ ]
+}

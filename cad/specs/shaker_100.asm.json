@@ -1,0 +1,84 @@
+{
+ "name": "shaker_100",
+ "kind": "assembly",
+ "params": {
+  "TOP": 48.0,
+  "BOOM_Z": 18.0,
+  "CHIP_Z": 30.5,
+  "SERVO_Z": 20.0
+ },
+ "components": [
+  {
+   "id": "stand",
+   "part": "stand",
+   "fixed": true
+  },
+  {
+   "id": "servo",
+   "part": "servo_stub",
+   "ref": "stand",
+   "at": [
+    0,
+    0,
+    "SERVO_Z"
+   ],
+   "color": "#4060C0"
+  },
+  {
+   "id": "boom",
+   "part": "boom_100",
+   "ref": "stand",
+   "at": [
+    0,
+    0,
+    "TOP + BOOM_Z"
+   ],
+   "color": "#E0A030"
+  },
+  {
+   "id": "bracket",
+   "part": "encoder_bracket",
+   "ref": "stand",
+   "at": [
+    0,
+    0,
+    "TOP"
+   ],
+   "color": "#50A060"
+  },
+  {
+   "id": "board",
+   "part": "board_stub",
+   "ref": "stand",
+   "at": [
+    0,
+    0,
+    "TOP + CHIP_Z"
+   ],
+   "color": "#C04040"
+  }
+ ],
+ "explode": [
+  {
+   "components": [
+    "boom"
+   ],
+   "move": [
+    0,
+    0,
+    25
+   ]
+  },
+  {
+   "components": [
+    "bracket",
+    "board"
+   ],
+   "move": [
+    -30,
+    0,
+    45
+   ]
+  }
+ ]
+}

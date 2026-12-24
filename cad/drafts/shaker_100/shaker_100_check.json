@@ -1,0 +1,179 @@
+{
+ "name": "shaker_100",
+ "base_plane": "front",
+ "components": 5,
+ "mates": [
+  {
+   "component": "stand",
+   "type": "fixed"
+  },
+  {
+   "component": "servo",
+   "ref": "stand",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "servo",
+   "ref": "stand",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "servo",
+   "ref": "stand",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 20.0,
+   "expr": "SERVO_Z"
+  },
+  {
+   "component": "boom",
+   "ref": "stand",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "boom",
+   "ref": "stand",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "boom",
+   "ref": "stand",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 66.0,
+   "expr": "TOP + BOOM_Z"
+  },
+  {
+   "component": "bracket",
+   "ref": "stand",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "bracket",
+   "ref": "stand",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "bracket",
+   "ref": "stand",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 48.0,
+   "expr": "TOP"
+  },
+  {
+   "component": "board",
+   "ref": "stand",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "board",
+   "ref": "stand",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "board",
+   "ref": "stand",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 78.5,
+   "expr": "TOP + CHIP_Z"
+  }
+ ],
+ "configurations": {
+  "default": {
+   "params": {
+    "TOP": 48.0,
+    "BOOM_Z": 18.0,
+    "CHIP_Z": 30.5,
+    "SERVO_Z": 20.0
+   },
+   "offsets": {
+    "stand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "servo": [
+     0.0,
+     0.0,
+     20.0
+    ],
+    "boom": [
+     0.0,
+     0.0,
+     66.0
+    ],
+    "bracket": [
+     0.0,
+     0.0,
+     48.0
+    ],
+    "board": [
+     0.0,
+     0.0,
+     78.5
+    ]
+   },
+   "volumes": {
+    "stand": 98059.422,
+    "servo": 34124.115,
+    "boom": 15990.555,
+    "bracket": 32863.934,
+    "board": 876.4
+   },
+   "interference": {
+    "ok": true,
+    "pairs": [],
+    "failures": [],
+    "expected": []
+   }
+  }
+ },
+ "ok": true,
+ "linked": {}
+}

@@ -1,0 +1,175 @@
+{
+ "name": "boom_100",
+ "units": "mm",
+ "params": {
+  "radius": 100.0,
+  "boom_w": 20.0,
+  "boom_t": 6.0,
+  "boom_back": 12.0,
+  "pad": 27.32,
+  "horn_bolt_circle": 14.0,
+  "m3_clear": 3.4,
+  "m25_clear": 2.9,
+  "tip_hole_s": 20.32,
+  "boss_d": 8.4,
+  "boss_h": 5.0,
+  "magnet_d": 6.0,
+  "magnet_fit": 0.1,
+  "magnet_t": 2.5,
+  "head_d": 6.5,
+  "head_h": 3.5
+ },
+ "features": [
+  {
+   "id": "bar",
+   "op": "extrude",
+   "depth": "boom_t",
+   "profile": {
+    "rect": {
+     "w": "radius + boom_back",
+     "h": "boom_w",
+     "cx": "(radius - boom_back)/2",
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "tip_pad",
+   "op": "extrude",
+   "depth": "boom_t",
+   "profile": {
+    "rect": {
+     "w": "pad",
+     "h": "pad",
+     "cx": "radius",
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "magnet_boss",
+   "op": "extrude",
+   "plane": {
+    "z": "boom_t"
+   },
+   "depth": "boss_h",
+   "profile": {
+    "circle": {
+     "d": "boss_d",
+     "cx": 0,
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "magnet_pocket",
+   "op": "cut",
+   "plane": {
+    "z": "boom_t + boss_h"
+   },
+   "depth": "magnet_t",
+   "dir": "-z",
+   "profile": {
+    "circle": {
+     "d": "magnet_d + magnet_fit",
+     "cx": 0,
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "screw_recess",
+   "op": "cut",
+   "plane": {
+    "z": 0
+   },
+   "depth": "head_h",
+   "dir": "+z",
+   "profile": {
+    "circle": {
+     "d": "head_d",
+     "cx": 0,
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "horn_holes",
+   "op": "cut",
+   "plane": {
+    "z": "boom_t"
+   },
+   "depth": "boom_t",
+   "dir": "-z",
+   "profile": [
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": "1*horn_bolt_circle/2",
+      "cy": "0*horn_bolt_circle/2"
+     }
+    },
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": "-1*horn_bolt_circle/2",
+      "cy": "0*horn_bolt_circle/2"
+     }
+    },
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": "0*horn_bolt_circle/2",
+      "cy": "1*horn_bolt_circle/2"
+     }
+    },
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": "0*horn_bolt_circle/2",
+      "cy": "-1*horn_bolt_circle/2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tip_holes",
+   "op": "cut",
+   "plane": {
+    "z": "boom_t"
+   },
+   "depth": "boom_t",
+   "dir": "-z",
+   "profile": [
+    {
+     "circle": {
+      "d": "m25_clear",
+      "cx": "radius + 1*tip_hole_s/2",
+      "cy": "1*tip_hole_s/2"
+     }
+    },
+    {
+     "circle": {
+      "d": "m25_clear",
+      "cx": "radius + 1*tip_hole_s/2",
+      "cy": "-1*tip_hole_s/2"
+     }
+    },
+    {
+     "circle": {
+      "d": "m25_clear",
+      "cx": "radius + -1*tip_hole_s/2",
+      "cy": "1*tip_hole_s/2"
+     }
+    },
+    {
+     "circle": {
+      "d": "m25_clear",
+      "cx": "radius + -1*tip_hole_s/2",
+      "cy": "-1*tip_hole_s/2"
+     }
+    }
+   ]
+  }
+ ]
+}

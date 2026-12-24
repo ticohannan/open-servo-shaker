@@ -1,0 +1,134 @@
+{
+ "name": "encoder_bracket",
+ "units": "mm",
+ "params": {
+  "post_x": -52.0,
+  "post_l": 20.0,
+  "neck_w": 28.0,
+  "neck_t": 6.0,
+  "neck_under": 33.6,
+  "reach": 14.5,
+  "foot_w": 48.0,
+  "neck_foot_t": 5.0,
+  "neck_hole_y": 18.0,
+  "m3_clear": 3.4,
+  "m25_clear": 2.9,
+  "board_hole_dy": 17.0,
+  "slot_l": 17.0,
+  "sight_d": 3.0
+ },
+ "features": [
+  {
+   "id": "post",
+   "op": "extrude",
+   "depth": "neck_under + neck_t",
+   "profile": {
+    "rect": {
+     "w": "post_l",
+     "h": "neck_w",
+     "cx": "post_x",
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "foot",
+   "op": "extrude",
+   "depth": "neck_foot_t",
+   "profile": {
+    "rect": {
+     "w": "post_l",
+     "h": "foot_w",
+     "cx": "post_x",
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "neck",
+   "op": "extrude",
+   "plane": {
+    "z": "neck_under"
+   },
+   "depth": "neck_t",
+   "profile": {
+    "rect": {
+     "w": "reach - post_x",
+     "h": "neck_w",
+     "cx": "(reach + post_x)/2",
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "foot_holes",
+   "op": "cut",
+   "plane": {
+    "z": "neck_foot_t"
+   },
+   "depth": "neck_foot_t",
+   "dir": "-z",
+   "profile": [
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": "post_x",
+      "cy": "1*neck_hole_y"
+     }
+    },
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": "post_x",
+      "cy": "-1*neck_hole_y"
+     }
+    }
+   ]
+  },
+  {
+   "id": "board_slots",
+   "op": "cut",
+   "plane": {
+    "z": "neck_under + neck_t"
+   },
+   "depth": "neck_t",
+   "dir": "-z",
+   "profile": [
+    {
+     "slot": {
+      "l": "slot_l",
+      "w": "m25_clear",
+      "cx": 0,
+      "cy": "1*board_hole_dy/2",
+      "axis": "x"
+     }
+    },
+    {
+     "slot": {
+      "l": "slot_l",
+      "w": "m25_clear",
+      "cx": 0,
+      "cy": "-1*board_hole_dy/2",
+      "axis": "x"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sight_hole",
+   "op": "cut",
+   "plane": {
+    "z": "neck_under + neck_t"
+   },
+   "depth": "neck_t",
+   "dir": "-z",
+   "profile": {
+    "circle": {
+     "d": "sight_d",
+     "cx": 0,
+     "cy": 0
+    }
+   }
+  }
+ ]
+}

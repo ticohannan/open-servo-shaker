@@ -1,0 +1,61 @@
+{
+ "name": "servo_stub",
+ "units": "mm",
+ "params": {
+  "body_l": 40.0,
+  "body_w": 20.0,
+  "cx": -10.0,
+  "below_tab": 28.0,
+  "tab_l": 54.5,
+  "tab_t": 2.5,
+  "case_top": 11.0,
+  "horn_top": 18.0,
+  "horn_d": 20.0
+ },
+ "features": [
+  {
+   "id": "case",
+   "op": "extrude",
+   "depth": "below_tab + case_top",
+   "profile": {
+    "rect": {
+     "w": "body_l",
+     "h": "body_w",
+     "cx": "cx",
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "tabs",
+   "op": "extrude",
+   "plane": {
+    "z": "below_tab"
+   },
+   "depth": "tab_t",
+   "profile": {
+    "rect": {
+     "w": "tab_l",
+     "h": "body_w",
+     "cx": "cx",
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "horn",
+   "op": "extrude",
+   "plane": {
+    "z": "below_tab + case_top"
+   },
+   "depth": "horn_top - case_top",
+   "profile": {
+    "circle": {
+     "d": "horn_d",
+     "cx": 0,
+     "cy": 0
+    }
+   }
+  }
+ ]
+}

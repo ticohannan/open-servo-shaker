@@ -1,0 +1,37 @@
+{
+ "volume_mm3": 34124.1149,
+ "area_mm2": 7372.323,
+ "bbox_mm": [
+  -37.25,
+  -10.0,
+  0.0,
+  17.25,
+  10.0,
+  46.0
+ ],
+ "size_mm": [
+  54.5,
+  20.0,
+  46.0
+ ],
+ "faces": 18,
+ "edges": 44,
+ "valid": true,
+ "steps": [
+  {
+   "id": "case",
+   "op": "extrude",
+   "volume_mm3": 31200.0
+  },
+  {
+   "id": "tabs",
+   "op": "extrude",
+   "volume_mm3": 31925.0
+  },
+  {
+   "id": "horn",
+   "op": "extrude",
+   "volume_mm3": 34124.1149
+  }
+ ]
+}

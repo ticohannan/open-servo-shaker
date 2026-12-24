@@ -1,0 +1,43 @@
+{
+ "name": "board_stub",
+ "units": "mm",
+ "params": {
+  "board_l": 23.0,
+  "board_t": 1.6,
+  "chip_h": 1.5
+ },
+ "features": [
+  {
+   "id": "board",
+   "op": "extrude",
+   "plane": {
+    "z": "chip_h"
+   },
+   "depth": "board_t",
+   "profile": {
+    "rect": {
+     "w": "board_l",
+     "h": "board_l",
+     "cx": 0,
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "chip",
+   "op": "extrude",
+   "plane": {
+    "z": 0
+   },
+   "depth": "chip_h",
+   "profile": {
+    "rect": {
+     "w": 5.0,
+     "h": 4.0,
+     "cx": 0,
+     "cy": 0
+    }
+   }
+  }
+ ]
+}
