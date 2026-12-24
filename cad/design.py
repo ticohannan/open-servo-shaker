@@ -76,6 +76,20 @@ CHOICE = {
 }
 
 V = {k: v[0] for k, v in BOUGHT.items()} | CHOICE
+
+# The arms that are drawn, and others set beside them in docs/arm-analysis.md. To propose another arm,
+# add a row and run tools/build_docs.py. Sizes in mm: length is the shaft's axis to the middle of the
+# sensor; along is the section's size along the swing, across its size along the shaft.
+ARM_VARIANTS = [
+    {"name": "Arm, 100 mm", "spec": "boom_100", "status": "drawn", "length": 100.0, "along": 20.0, "across": 6.0, "material": "PLA, printed solid"},
+    {"name": "Arm, 50 mm", "spec": "boom_050", "status": "drawn", "length": 50.0, "along": 20.0, "across": 6.0, "material": "PLA, printed solid"},
+    {"name": "100 mm in PETG", "status": "alternative", "length": 100.0, "along": 20.0, "across": 6.0, "material": "PETG, printed solid"},
+    {"name": "100 mm, thicker (20 x 10)", "status": "alternative", "length": 100.0, "along": 20.0, "across": 10.0, "material": "PLA, printed solid"},
+    {"name": "100 mm aluminium bar (12.7 x 3.2)", "status": "alternative", "length": 100.0, "along": 12.7, "across": 3.2, "material": "aluminium 6061-T6"},
+    {"name": "200 mm", "status": "alternative", "length": 200.0, "along": 20.0, "across": 6.0, "material": "PLA, printed solid"},
+    {"name": "200 mm, deeper (30 x 8)", "status": "alternative", "length": 200.0, "along": 30.0, "across": 8.0, "material": "PLA, printed solid"},
+    {"name": "300 mm aluminium bar (25.4 x 3.2)", "status": "alternative", "length": 300.0, "along": 25.4, "across": 3.2, "material": "aluminium 6061-T6"},
+]
 OUT = Path(__file__).parent / "specs"
 
 

@@ -15,6 +15,14 @@ First layout of the shaker's mechanical parts. Nothing has been printed, and mos
 
 `drafts/` holds a picture and the volumes of each part and assembly. `python cad/mesh.py <sw-claude-kit>` writes the meshes for the 3D view in `docs/viewer/`.
 
+## After every change to the design
+
+```
+python tools/build_docs.py <sw-claude-kit>
+```
+
+That writes the specs and `MEASURE.md` again, a 3D view of every part and assembly for the site (`docs/viewer/parts/`), the [arm analysis](../docs/arm-analysis.md) with its plots, and the Python reference, and records what they were made from. The repository's tests fail while the design and those pages disagree. To propose another arm, add a row to `ARM_VARIANTS` in `design.py`; to add a part, write its function there and add it to `main()`.
+
 ## How these are made
 
 `design.py` holds every dimension in one table and writes the specs, in the partspec format of [sw-claude-kit](https://github.com/ticohannan/sw-claude-kit), which previews them with build123d and can build them as native SolidWorks parts. To change a dimension, change it in `design.py` and run:

@@ -11,6 +11,7 @@
 --display:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171c;--panel:#1a2128;--ink:#e4e9ee;--muted:#93a0ad;--line:#303a44;--accent:#f0a030;--warn:#f08a78;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#12171c;--panel:#1a2128;--ink:#e4e9ee;--muted:#93a0ad;--line:#303a44;--accent:#f0a030;--warn:#f08a78;color-scheme:dark}
+[hidden]{display:none!important}
 html,body{margin:0}body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--display)}
 main{max-width:1040px;margin:0 auto;padding:24px 16px 56px;display:grid;gap:32px}
 h1{font-size:1.6rem;font-weight:600;margin:0 0 4px;text-wrap:balance}h2{font-size:1.15rem;font-weight:600;margin:0 0 8px;text-wrap:balance}
@@ -37,6 +38,7 @@ p{margin:0;max-width:65ch}a{color:var(--accent)}.muted{color:var(--muted)}
 </style>
 <section aria-labelledby="h-3d">
 <h2 id="h-3d">The rig, 100 mm arm</h2>
+<p id="others" class="muted" style="margin-bottom:8px"></p>
 <div id="stage">
 <canvas id="view" aria-label="3D view of the stand, servo, arm, encoder bracket and encoder board"></canvas>
 <div id="hint">drag to turn · scroll or pinch to zoom · right-drag to pan</div>
@@ -47,7 +49,7 @@ p{margin:0;max-width:65ch}a{color:var(--accent)}.muted{color:var(--muted)}
 <span id="legend" style="display:flex;flex-wrap:wrap;gap:6px 14px"></span>
 </div>
 </div>
-<p class="muted" style="margin-top:8px">Grey stand, printed in one piece: the servo hangs through its top. Amber arm bolted on the horn, with a 3 × 3 grid of M3 holes at its tip and a boss over the shaft that holds the magnet. Violet adapter plate on the grid, here for a 1 inch sensor board: another sensor gets another plate. Green bracket reaching over the shaft from behind, carrying the red encoder board chip-down, 1.5 mm above the magnet.</p>
+<p id="caption" class="muted" style="margin-top:8px">Grey stand, printed in one piece: the servo hangs through its top. Amber arm bolted on the horn, with a 3 × 3 grid of M3 holes at its tip and a boss over the shaft that holds the magnet. Violet adapter plate on the grid, here for a 1 inch sensor board: another sensor gets another plate. Green bracket reaching over the shaft from behind, carrying the red encoder board chip-down, 1.5 mm above the magnet.</p>
 </section>
 
 <style>
@@ -81,8 +83,30 @@ figcaption{font-size:.9rem;color:var(--muted);margin-top:8px;max-width:75ch}
   const arm = new THREE.Group();
   rig.add(arm);
 
+  // ?part=<name> shows one part or the other assembly from parts/<name>.json; &embed=1 leaves only the view.
+  const titles = {shaker_100: "The rig, 100 mm arm", shaker_050: "The rig, 50 mm arm", stand: "Stand", boom_100: "Arm, 100 mm", boom_050: "Arm, 50 mm",
+    encoder_bracket: "Encoder bracket", board_spacer: "Board spacer", adapter_plate_1in: "Adapter plate, 1 inch board"};
+  const query = new URLSearchParams(location.search);
+  const asked = (query.get("part") || "").replace(/[^a-z0-9_]/g, "");
+  const which = titles[asked] ? asked : "shaker_100";
+  const whole = which.startsWith("shaker_");
+  const embed = query.get("embed") === "1";
+  document.getElementById("h-3d").textContent = titles[which];
+  document.title = "open-servo-shaker, " + titles[which];
+  document.getElementById("others").innerHTML = "Other views: " + Object.keys(titles).filter(k => k !== which)
+    .map(k => '<a href="?part=' + k + '">' + titles[k] + "</a>").join(" · ");
+  if (!whole) document.querySelector(".bar").hidden = true;
+  if (!whole || embed) for (const e of document.querySelectorAll("header, #caption")) e.hidden = true;
+  if (embed) {
+    for (const e of document.querySelectorAll("#others, #h-3d")) e.hidden = true;
+    document.querySelector("main").style.padding = "0";
+    canvas.style.height = "100vh";
+    document.getElementById("stage").style.border = "0";
+  }
+
   const parts = {};
-  const meshes = await (await fetch("mesh.json")).json();
+  const meshes = await (await fetch("parts/" + which + ".json")).json();
+  const box = new THREE.Box3();
   const legend = document.getElementById("legend");
   for (const m of meshes) {
     const g = new THREE.BufferGeometry();
@@ -90,7 +114,7 @@ figcaption{font-size:.9rem;color:var(--muted);margin-top:8px;max-width:75ch}
     g.setIndex(m.f);
     const flat = g.toNonIndexed();
     flat.computeVertexNormals();
-    const color = m.id === "stand" ? "#9aa4b0" : m.color;
+    const color = m.id === "stand" && whole ? "#9aa4b0" : m.color;
     const mesh = new THREE.Mesh(flat, new THREE.MeshStandardMaterial({color, roughness: 0.75, metalness: 0.05, flatShading: true}));
     const edges = new THREE.LineSegments(new THREE.EdgesGeometry(flat, 25), new THREE.LineBasicMaterial({color: 0x20262c, transparent: true, opacity: 0.45}));
     const group = new THREE.Group();
@@ -100,12 +124,19 @@ figcaption{font-size:.9rem;color:var(--muted);margin-top:8px;max-width:75ch}
     const holder = m.id === "boom" || m.id === "adapter" ? arm : rig;      // what turns with the shaft
     holder.add(group);
     parts[m.id] = group;
+    box.union(new THREE.Box3().setFromObject(group));
+    if (!whole) continue;
     const label = document.createElement("label");
     label.innerHTML = '<input type="checkbox" checked id="show-' + m.id + '"><span class="sw" style="background:' + color + '"></span>' + names[m.id];
     label.querySelector("input").addEventListener("change", e => { group.visible = e.target.checked; });
     legend.appendChild(label);
   }
 
+  if (!whole) {                                        // frame a single part
+    const centre = box.getCenter(new THREE.Vector3()), reach = box.getSize(new THREE.Vector3()).length();
+    controls.target.copy(centre);
+    camera.position.set(centre.x + reach * 0.9, centre.y - reach * 1.1, centre.z + reach * 0.9);
+  }
   const state = {swing: false, explode: 0, explodeTo: 0, side: 0, sideTo: 0};
   function toggle(id, key) {
     const b = document.getElementById(id);

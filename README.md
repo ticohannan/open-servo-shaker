@@ -4,7 +4,7 @@ A hobby servo swings an arm as a sine of chosen amplitude and frequency, 0.1 to 
 
 ![The rig: a grey printed stand with the servo hanging through it, an amber arm on the servo's horn with a violet adapter plate at its tip, and a green bracket holding the angle sensor over the shaft](docs/shaker.png)
 
-First layout, nothing printed yet: [parts](cad/README.md), [3D view](docs/viewer/index.html) (as a page: https://ticohannan.github.io/open-servo-shaker/viewer/ once GitHub Pages serves `docs/`), [wiring](docs/wiring.md).
+First layout, nothing printed yet: [parts](cad/README.md), [3D view](docs/viewer/index.html) (as a page: https://ticohannan.github.io/open-servo-shaker/viewer/), [wiring](docs/wiring.md).
 
 It is not a vibration shaker: a servo does not reach the frequencies of machinery. See [what this does not show](docs/guide.md#6-what-this-does-not-show).
 
@@ -19,6 +19,12 @@ It is not a vibration shaker: a servo does not reach the frequencies of machiner
 | Guide | [docs/guide.md](docs/guide.md) | Formulas, operating points, how to use the sketch and the checks |
 | Wiring | [docs/wiring.md](docs/wiring.md) | Diagram, supply, fuse, switch, pins for each board |
 | Controllers and voltages | [docs/controllers-and-voltages.md](docs/controllers-and-voltages.md) | Which controller goes with which encoder connection, which combinations to avoid, and why |
+| Design and reasons | [docs/design.md](docs/design.md) | What it is for, the requirements, and why each part is the way it is |
+| Parts and assembly | [docs/parts.md](docs/parts.md) | What to buy, print and measure, and the order of assembly |
+| Arm analysis | [docs/arm-analysis.md](docs/arm-analysis.md) | Stiffness, deflection and stress of every arm drawn and proposed, by material, length and load case |
+| Firmware, software | [docs/firmware.md](docs/firmware.md), [docs/software.md](docs/software.md), [docs/reference.md](docs/reference.md) | How the sketch works; the Python package by task; every function |
+| When something is wrong | [docs/troubleshooting.md](docs/troubleshooting.md) | What each fault should look like |
+| State | [docs/status.md](docs/status.md) | What is written, tested and run, and what is still assumed |
 | First run | [docs/first-run.md](docs/first-run.md) | The order of work for the first session with hardware |
 | Printed parts | [cad/](cad/README.md) | Stand, arms and encoder bracket as part specs, with the dimensions still to be measured |
 | Angle sensor | [docs/angle-sensing.md](docs/angle-sensing.md) | Ways to measure the shaft's real angle, and which the firmware reads |

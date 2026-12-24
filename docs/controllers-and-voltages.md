@@ -100,7 +100,7 @@ The margin is real but small, so:
 | The Mega's 5 V near 5.0 V and its 3.3 V pin near 3.3 V: measure both | The high level needed is 0.6 × the Mega's supply. At 5.25 V it is 3.15 V; a 3.3 V regulator a few percent low leaves almost nothing |
 | The sketch's pin handling as it is | An output set high on either pin would put 5 V straight on the encoder |
 
-What it costs: a reading takes about 1 ms of each 3.3 ms pulse period (*calculated* from typical Arduino call times, to be measured; the `late=` count in the sketch's first line shows periods that overran). The servo pulse itself comes from a hardware timer and is not disturbed.
+What it costs: a reading takes about 1 ms (*calculated* from typical Arduino call times, to be measured), on the pulse periods that are logged: every third 3.3 ms period as shipped. The `late=` count in the sketch's first line shows periods that overran. The servo pulse itself comes from a hardware timer and is not disturbed.
 
 ## 6. The way with full margin: a level shifter
 
