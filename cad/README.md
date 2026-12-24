@@ -5,7 +5,7 @@ First layout of the shaker's mechanical parts. Nothing has been printed, and mos
 | Part | Spec | What it is |
 | --- | --- | --- |
 | Stand | `specs/stand.json` | A table the servo hangs through, on two legs with feet for bolts or clamps. Laid on its long side, the shaft is horizontal. Printed upside down, no supports |
-| Arm, 100 mm | `specs/boom_100.json` | A 20 × 6 mm bar bolted on the horn, wide side along the swing, with a boss over the shaft that holds the encoder's magnet and, at its tip, a 32 mm pad with a 3 × 3 grid of M3 holes at 10 mm, its middle hole 100 mm from the shaft |
+| Arm, 100 mm | `specs/boom_100.json` | A 20 × 10 mm bar bolted on the horn, wide side along the swing, with a boss over the shaft that holds the encoder's magnet and, at its tip, a 32 mm pad with a 3 × 3 grid of M3 holes at 10 mm, its middle hole 100 mm from the shaft |
 | Adapter plate, 1 inch board | `specs/adapter_plate_1in.json` | A 3 mm plate that bolts to four holes of the grid and carries a 1 × 1 inch sensor board on four M2.5 holes |
 | Arm, 50 mm | `specs/boom_050.json` | The same with the grid's middle at 50 mm, for the top of the frequency range |
 | Encoder bracket | `specs/encoder_bracket.json` | A post behind the servo with an arm over the shaft; the AS5600 board hangs under it on four M3 screws and spacers, chip down, 1.5 mm above the magnet. Printed on its side, no supports |
@@ -38,7 +38,7 @@ python -m partspec asm <this repo>/cad/specs/shaker_100.asm.json
 
 - **Sensors go on adapter plates.** No sensor bolts to the arm itself. Each kind of sensor gets its own plate that picks up the tip's grid, so the arm is printed once. A new plate is a copy of `adapter_plate` in `design.py` with the four grid holes kept and the rest changed; keep the sensor's chip over the grid's middle hole, which is where the radius is measured to. The plate and its screws add to the mass at the tip: weigh sensor, plate and screws together for `servoshaker.boom`.
 
-- **Arm section.** 20 × 6 mm printed solid in PLA bends first at about 165 Hz at 100 mm and 480 Hz at 50 mm with a 30 g sensor (*calculated* with `servoshaker.boom`, stiffness *assumed*), against the 100 Hz wanted for a 10 Hz swing.
+- **Arm section.** 20 × 10 mm printed solid in PLA bends first at about 206 Hz at 100 mm and 608 Hz at 50 mm with a 30 g sensor, against the 100 Hz wanted for a 10 Hz swing. The 10 mm, up from a first 6 mm, is for a blocked arm with the servo at stall and for a push on the tip (*calculated*, material values *assumed*: [arm analysis](../docs/arm-analysis.md)).
 - **Magnet over a steel screw.** The horn's centre screw sits under the magnet. The boss leaves 5 mm of plastic between the screw's head and the magnet (*assumed* enough; the encoder's status register says whether the field is in range).
 - **Gap.** 1.5 mm from magnet to chip, inside the AS5600's 0.5 to 3 mm; set with washers under the bracket's foot.
 - **Centring.** The data sheet wants the magnet's axis within 0.25 mm of the chip's centre. The bracket's four holes are 4 mm for M3 screws: slide the board until the chip sits over the shaft, looking down the sight hole, then tighten.

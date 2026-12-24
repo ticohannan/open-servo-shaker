@@ -58,7 +58,7 @@ BOUGHT = {
 CHOICE = {
     "radius": 100.0,        # shaft axis to the middle of the sensor board: the r of the formulas
     "boom_w": 20.0,         # along the swing: the stiff direction
-    "boom_t": 6.0,
+    "boom_t": 10.0,        # along the shaft. 10 and not 6: a blocked arm with the servo at stall, and a push on the tip (docs/arm-analysis.md)
     "boom_back": 12.0,      # how far the arm reaches behind the axis
     "boss_h": 5.0,          # plastic between the horn's steel screw and the magnet, with the screw's recess
     "gap": 1.5,             # magnet to chip; the AS5600 data sheet gives 0.5 to 3 by the magnet
@@ -81,13 +81,13 @@ V = {k: v[0] for k, v in BOUGHT.items()} | CHOICE
 # add a row and run tools/build_docs.py. Sizes in mm: length is the shaft's axis to the middle of the
 # sensor; along is the section's size along the swing, across its size along the shaft.
 ARM_VARIANTS = [
-    {"name": "Arm, 100 mm", "spec": "boom_100", "status": "drawn", "length": 100.0, "along": 20.0, "across": 6.0, "material": "PLA, printed solid"},
-    {"name": "Arm, 50 mm", "spec": "boom_050", "status": "drawn", "length": 50.0, "along": 20.0, "across": 6.0, "material": "PLA, printed solid"},
-    {"name": "100 mm in PETG", "status": "alternative", "length": 100.0, "along": 20.0, "across": 6.0, "material": "PETG, printed solid"},
-    {"name": "100 mm, thicker (20 x 10)", "status": "alternative", "length": 100.0, "along": 20.0, "across": 10.0, "material": "PLA, printed solid"},
+    {"name": "Arm, 100 mm", "spec": "boom_100", "status": "drawn", "length": 100.0, "along": 20.0, "across": 10.0, "material": "PLA, printed solid"},
+    {"name": "Arm, 50 mm", "spec": "boom_050", "status": "drawn", "length": 50.0, "along": 20.0, "across": 10.0, "material": "PLA, printed solid"},
+    {"name": "100 mm in PETG", "status": "alternative", "length": 100.0, "along": 20.0, "across": 10.0, "material": "PETG, printed solid"},
+    {"name": "100 mm, thinner (20 x 6): the first section drawn", "status": "alternative", "length": 100.0, "along": 20.0, "across": 6.0, "material": "PLA, printed solid"},
     {"name": "100 mm aluminium bar (12.7 x 3.2)", "status": "alternative", "length": 100.0, "along": 12.7, "across": 3.2, "material": "aluminium 6061-T6"},
-    {"name": "200 mm", "status": "alternative", "length": 200.0, "along": 20.0, "across": 6.0, "material": "PLA, printed solid"},
-    {"name": "200 mm, deeper (30 x 8)", "status": "alternative", "length": 200.0, "along": 30.0, "across": 8.0, "material": "PLA, printed solid"},
+    {"name": "200 mm", "status": "alternative", "length": 200.0, "along": 20.0, "across": 10.0, "material": "PLA, printed solid"},
+    {"name": "200 mm, deeper (30 x 10)", "status": "alternative", "length": 200.0, "along": 30.0, "across": 10.0, "material": "PLA, printed solid"},
     {"name": "300 mm aluminium bar (25.4 x 3.2)", "status": "alternative", "length": 300.0, "along": 25.4, "across": 3.2, "material": "aluminium 6061-T6"},
 ]
 OUT = Path(__file__).parent / "specs"

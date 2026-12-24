@@ -28,7 +28,7 @@ These carry the design and have not been measured on this rig:
 | The controller's clock error | Unknown | Against a second clock over a long swing |
 | Most sizes of the servo, horn and magnet | [Parts](parts.md), section 3 | Caliper |
 | Encoder board's hole spacing | 16.2 mm, from a photo | Caliper |
-| Arm's bending frequency | 165 Hz at 100 mm, from handbook stiffness for printed PLA | A tap test with the sensor mounted |
+| Arm's bending frequency | 206 Hz at 100 mm along the swing, 103 Hz along the shaft, from handbook stiffness for printed PLA | A tap test with the sensor mounted |
 | Time for an encoder reading over two ordinary pins | About 1 ms | The `late` count; an oscilloscope if one is at hand |
 | That a 3.3 V high is read reliably on those pins | Inside the data-sheet limits with 0.3 V to spare | Count of −1 readings over a long run |
 | Encoder's error over a few degrees | Unknown; ±1° over a full turn by its sheet | Against gravity and against the camera |

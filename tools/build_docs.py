@@ -38,6 +38,9 @@ def inputs() -> dict:
 def main(kit: str) -> None:
     for command in (["cad/design.py"], ["cad/mesh.py", kit], ["tools/arm_analysis.py"], ["tools/make_reference.py"]):
         subprocess.run([sys.executable, *command], cwd=ROOT, check=True)
+    for picture in (ROOT / "cad" / "drafts").glob("*/*.png"):          # flat pictures, where the kit's previews exist
+        name = picture.parent.name if picture.name == "preview.png" else picture.stem.replace("_default", "")
+        (ROOT / "docs" / "img" / f"{name}.png").write_bytes(picture.read_bytes())
     (ROOT / "docs" / "generated.json").write_text(json.dumps(inputs(), indent=1) + "\n", encoding="utf-8")
     print("docs/generated.json:", inputs())
 

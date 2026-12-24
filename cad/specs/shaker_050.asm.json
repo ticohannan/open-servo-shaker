@@ -4,11 +4,11 @@
  "params": {
   "TOP": 48.0,
   "BOOM_Z": 18.0,
-  "CHIP_Z": 30.5,
+  "CHIP_Z": 34.5,
   "SERVO_Z": 20.0,
   "RADIUS": 50.0,
-  "BOOM_T": 6.0,
-  "BOARD_TOP": 33.85
+  "BOOM_T": 10.0,
+  "BOARD_TOP": 37.85
  },
  "components": [
   {

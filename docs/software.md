@@ -35,7 +35,7 @@ servoshaker.swing_summary(0.10, 5, 5)
 servoshaker.servo_limits(5, 5)          # does the servo's speed allow ±5° at 5 Hz?
 
 from servoshaker import boom
-boom.boom(0.10, 0.020, 0.006, "pla", 0.030)   # a 20 × 6 mm printed arm, 30 g at its tip
+boom.boom(0.10, 0.020, 0.010, "PLA, printed solid", 0.030)   # a 20 × 10 mm printed arm, 30 g at its tip
 ```
 
 ## 4. On the bench: how the servo follows

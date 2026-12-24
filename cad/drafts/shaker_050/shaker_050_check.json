@@ -93,7 +93,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 72.0,
+   "distance_mm": 76.0,
    "expr": "TOP + BOOM_Z + BOOM_T"
   },
   {
@@ -151,7 +151,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 78.5,
+   "distance_mm": 82.5,
    "expr": "TOP + CHIP_Z"
   },
   {
@@ -184,7 +184,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 81.85,
+   "distance_mm": 85.85,
    "expr": "TOP + BOARD_TOP"
   },
   {
@@ -217,7 +217,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 81.85,
+   "distance_mm": 85.85,
    "expr": "TOP + BOARD_TOP"
   },
   {
@@ -250,7 +250,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 81.85,
+   "distance_mm": 85.85,
    "expr": "TOP + BOARD_TOP"
   },
   {
@@ -283,7 +283,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 81.85,
+   "distance_mm": 85.85,
    "expr": "TOP + BOARD_TOP"
   }
  ],
@@ -292,11 +292,11 @@
    "params": {
     "TOP": 48.0,
     "BOOM_Z": 18.0,
-    "CHIP_Z": 30.5,
+    "CHIP_Z": 34.5,
     "SERVO_Z": 20.0,
     "RADIUS": 50.0,
-    "BOOM_T": 6.0,
-    "BOARD_TOP": 33.85
+    "BOOM_T": 10.0,
+    "BOARD_TOP": 37.85
    },
    "offsets": {
     "stand": [
@@ -317,7 +317,7 @@
     "adapter": [
      50.0,
      0.0,
-     72.0
+     76.0
     ],
     "bracket": [
      0.0,
@@ -327,35 +327,35 @@
     "board": [
      0.0,
      0.0,
-     78.5
+     82.5
     ],
     "spacer1": [
      8.1,
      8.1,
-     81.85
+     85.85
     ],
     "spacer2": [
      8.1,
      -8.1,
-     81.85
+     85.85
     ],
     "spacer3": [
      -8.1,
      8.1,
-     81.85
+     85.85
     ],
     "spacer4": [
      -8.1,
      -8.1,
-     81.85
+     85.85
     ]
    },
    "volumes": {
     "stand": 98059.422,
     "servo": 34124.115,
-    "boom": 11043.708,
+    "boom": 18347.59,
     "adapter": 2883.787,
-    "bracket": 35070.004,
+    "bracket": 37310.004,
     "board": 810.922,
     "spacer1": 72.312,
     "spacer2": 72.312,

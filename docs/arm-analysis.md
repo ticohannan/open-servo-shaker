@@ -57,46 +57,7 @@ Swinging barely loads the arm. The stall case does not depend on length: the ser
 
 ### Arm, 100 mm
 
-100 mm, 20 × 6 mm, PLA, printed solid (drawn: [`cad/specs/boom_100.json`](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/specs/boom_100.json), [turn it](viewer/?part=boom_100)). Bar's mass 15 g. Rings first at **165 Hz** along the swing and 49 Hz along the shaft.
-
-| Case | Stress | Strain | Strength / stress | Tip bends | As an angle |
-| --- | --- | --- | --- | --- | --- |
-| Goal swing, ±5° at 5 Hz | 0.075 MPa | 0.0025 % | 531 | 0.0082 mm | 0.0047° |
-| Top of the range, ±3° at 10 Hz | 0.18 MPa | 0.006 % | 221 | 0.02 mm | 0.011° |
-| Fastest the sketch accepts: 300 °/s at 30 Hz (±1.6°) | 0.89 MPa | 0.03 % | 45 | 0.097 mm | 0.055° |
-| Arm blocked, servo at stall on 5 V (29 kg·cm) | 7.1 MPa | 0.24 % | 5.6 | 0.79 mm | 0.45° |
-| Its own weight and the sensor's, shaft upright | 0.31 MPa | 0.01 % | 131 | 0.11 mm | 0.062° |
-| A 10 N push on the tip along the shaft | 8.3 MPa | 0.28 % | 4.8 | 3.1 mm | 1.8° |
-
-### Arm, 50 mm
-
-50 mm, 20 × 6 mm, PLA, printed solid (drawn: [`cad/specs/boom_050.json`](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/specs/boom_050.json), [turn it](viewer/?part=boom_050)). Bar's mass 7 g. Rings first at **479 Hz** along the swing and 144 Hz along the shaft.
-
-| Case | Stress | Strain | Strength / stress | Tip bends | As an angle |
-| --- | --- | --- | --- | --- | --- |
-| Goal swing, ±5° at 5 Hz | 0.017 MPa | 0.00058 % | 2288 | 0.00048 mm | 0.00055° |
-| Top of the range, ±3° at 10 Hz | 0.042 MPa | 0.0014 % | 953 | 0.0012 mm | 0.0013° |
-| Fastest the sketch accepts: 300 °/s at 30 Hz (±1.6°) | 0.2 MPa | 0.0067 % | 199 | 0.0055 mm | 0.0063° |
-| Arm blocked, servo at stall on 5 V (29 kg·cm) | 7.1 MPa | 0.24 % | 5.6 | 0.2 mm | 0.23° |
-| Its own weight and the sensor's, shaft upright | 0.14 MPa | 0.0046 % | 290 | 0.012 mm | 0.014° |
-| A 10 N push on the tip along the shaft | 4.2 MPa | 0.14 % | 9.6 | 0.39 mm | 0.44° |
-
-### 100 mm in PETG
-
-100 mm, 20 × 6 mm, PETG, printed solid (alternative, not drawn). Bar's mass 15 g. Rings first at **135 Hz** along the swing and 40 Hz along the shaft.
-
-| Case | Stress | Strain | Strength / stress | Tip bends | As an angle |
-| --- | --- | --- | --- | --- | --- |
-| Goal swing, ±5° at 5 Hz | 0.076 MPa | 0.0038 % | 529 | 0.012 mm | 0.007° |
-| Top of the range, ±3° at 10 Hz | 0.18 MPa | 0.0091 % | 219 | 0.03 mm | 0.017° |
-| Fastest the sketch accepts: 300 °/s at 30 Hz (±1.6°) | 0.91 MPa | 0.046 % | 44 | 0.15 mm | 0.085° |
-| Arm blocked, servo at stall on 5 V (29 kg·cm) | 7.1 MPa | 0.36 % | 5.6 | 1.2 mm | 0.68° |
-| Its own weight and the sensor's, shaft upright | 0.31 MPa | 0.015 % | 130 | 0.16 mm | 0.093° |
-| A 10 N push on the tip along the shaft | 8.3 MPa | 0.42 % | 4.8 | 4.6 mm | 2.7° |
-
-### 100 mm, thicker (20 x 10)
-
-100 mm, 20 × 10 mm, PLA, printed solid (alternative, not drawn). Bar's mass 25 g. Rings first at **206 Hz** along the swing and 103 Hz along the shaft.
+100 mm, 20 × 10 mm, PLA, printed solid (drawn: [`cad/specs/boom_100.json`](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/specs/boom_100.json), [turn it](viewer/?part=boom_100)). Bar's mass 25 g. Rings first at **206 Hz** along the swing and 103 Hz along the shaft.
 
 | Case | Stress | Strain | Strength / stress | Tip bends | As an angle |
 | --- | --- | --- | --- | --- | --- |
@@ -106,6 +67,45 @@ Swinging barely loads the arm. The stall case does not depend on length: the ser
 | Arm blocked, servo at stall on 5 V (29 kg·cm) | 4.3 MPa | 0.14 % | 9.4 | 0.47 mm | 0.27° |
 | Its own weight and the sensor's, shaft upright | 0.12 MPa | 0.0042 % | 321 | 0.026 mm | 0.015° |
 | A 10 N push on the tip along the shaft | 3 MPa | 0.1 % | 13 | 0.67 mm | 0.38° |
+
+### Arm, 50 mm
+
+50 mm, 20 × 10 mm, PLA, printed solid (drawn: [`cad/specs/boom_050.json`](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/specs/boom_050.json), [turn it](viewer/?part=boom_050)). Bar's mass 12 g. Rings first at **608 Hz** along the swing and 304 Hz along the shaft.
+
+| Case | Stress | Strain | Strength / stress | Tip bends | As an angle |
+| --- | --- | --- | --- | --- | --- |
+| Goal swing, ±5° at 5 Hz | 0.011 MPa | 0.00037 % | 3628 | 0.0003 mm | 0.00034° |
+| Top of the range, ±3° at 10 Hz | 0.026 MPa | 0.00088 % | 1511 | 0.00072 mm | 0.00082° |
+| Fastest the sketch accepts: 300 °/s at 30 Hz (±1.6°) | 0.13 MPa | 0.0042 % | 316 | 0.0034 mm | 0.0039° |
+| Arm blocked, servo at stall on 5 V (29 kg·cm) | 4.3 MPa | 0.14 % | 9.4 | 0.12 mm | 0.14° |
+| Its own weight and the sensor's, shaft upright | 0.053 MPa | 0.0018 % | 751 | 0.0028 mm | 0.0032° |
+| A 10 N push on the tip along the shaft | 1.5 MPa | 0.05 % | 27 | 0.083 mm | 0.095° |
+
+### 100 mm in PETG
+
+100 mm, 20 × 10 mm, PETG, printed solid (alternative, not drawn). Bar's mass 25 g. Rings first at **168 Hz** along the swing and 84 Hz along the shaft.
+
+| Case | Stress | Strain | Strength / stress | Tip bends | As an angle |
+| --- | --- | --- | --- | --- | --- |
+| Goal swing, ±5° at 5 Hz | 0.05 MPa | 0.0025 % | 804 | 0.008 mm | 0.0046° |
+| Top of the range, ±3° at 10 Hz | 0.12 MPa | 0.006 % | 334 | 0.019 mm | 0.011° |
+| Fastest the sketch accepts: 300 °/s at 30 Hz (±1.6°) | 0.59 MPa | 0.029 % | 68 | 0.094 mm | 0.054° |
+| Arm blocked, servo at stall on 5 V (29 kg·cm) | 4.3 MPa | 0.21 % | 9.4 | 0.71 mm | 0.41° |
+| Its own weight and the sensor's, shaft upright | 0.13 MPa | 0.0063 % | 318 | 0.039 mm | 0.022° |
+| A 10 N push on the tip along the shaft | 3 MPa | 0.15 % | 13 | 1 mm | 0.57° |
+
+### 100 mm, thinner (20 x 6): the first section drawn
+
+100 mm, 20 × 6 mm, PLA, printed solid (alternative, not drawn). Bar's mass 15 g. Rings first at **165 Hz** along the swing and 49 Hz along the shaft.
+
+| Case | Stress | Strain | Strength / stress | Tip bends | As an angle |
+| --- | --- | --- | --- | --- | --- |
+| Goal swing, ±5° at 5 Hz | 0.075 MPa | 0.0025 % | 531 | 0.0082 mm | 0.0047° |
+| Top of the range, ±3° at 10 Hz | 0.18 MPa | 0.006 % | 221 | 0.02 mm | 0.011° |
+| Fastest the sketch accepts: 300 °/s at 30 Hz (±1.6°) | 0.89 MPa | 0.03 % | 45 | 0.097 mm | 0.055° |
+| Arm blocked, servo at stall on 5 V (29 kg·cm) | 7.1 MPa | 0.24 % | 5.6 | 0.79 mm | 0.45° |
+| Its own weight and the sensor's, shaft upright | 0.31 MPa | 0.01 % | 131 | 0.11 mm | 0.062° |
+| A 10 N push on the tip along the shaft | 8.3 MPa | 0.28 % | 4.8 | 3.1 mm | 1.8° |
 
 ### 100 mm aluminium bar (12.7 x 3.2)
 
@@ -122,29 +122,29 @@ Swinging barely loads the arm. The stall case does not depend on length: the ser
 
 ### 200 mm
 
-200 mm, 20 × 6 mm, PLA, printed solid (alternative, not drawn). Bar's mass 30 g. Rings first at **55 Hz** along the swing and 17 Hz along the shaft.
+200 mm, 20 × 10 mm, PLA, printed solid (alternative, not drawn). Bar's mass 50 g. Rings first at **68 Hz** along the swing and 34 Hz along the shaft.
 
 | Case | Stress | Strain | Strength / stress | Tip bends | As an angle |
 | --- | --- | --- | --- | --- | --- |
-| Goal swing, ±5° at 5 Hz | 0.35 MPa | 0.012 % | 115 | 0.15 mm | 0.042° |
-| Top of the range, ±3° at 10 Hz | 0.85 MPa | 0.028 % | 47 | 0.36 mm | 0.1° |
-| Fastest the sketch accepts: 300 °/s at 30 Hz (±1.6°) | 5.6 MPa | 0.19 % | 7.2 | 2.4 mm | 0.68° |
-| Arm blocked, servo at stall on 5 V (29 kg·cm) | 7.1 MPa | 0.24 % | 5.6 | 3.2 mm | 0.91° |
-| Its own weight and the sensor's, shaft upright | 0.73 MPa | 0.024 % | 55 | 1 mm | 0.29° |
-| A 10 N push on the tip along the shaft | 17 MPa | 0.56 % | 2.4 | 25 mm | 7.1° |
+| Goal swing, ±5° at 5 Hz | 0.24 MPa | 0.0081 % | 165 | 0.1 mm | 0.029° |
+| Top of the range, ±3° at 10 Hz | 0.59 MPa | 0.02 % | 68 | 0.25 mm | 0.07° |
+| Fastest the sketch accepts: 300 °/s at 30 Hz (±1.6°) | 3.4 MPa | 0.11 % | 12 | 1.4 mm | 0.41° |
+| Arm blocked, servo at stall on 5 V (29 kg·cm) | 4.3 MPa | 0.14 % | 9.4 | 1.9 mm | 0.54° |
+| Its own weight and the sensor's, shaft upright | 0.32 MPa | 0.011 % | 124 | 0.25 mm | 0.073° |
+| A 10 N push on the tip along the shaft | 6 MPa | 0.2 % | 6.7 | 5.3 mm | 1.5° |
 
-### 200 mm, deeper (30 x 8)
+### 200 mm, deeper (30 x 10)
 
-200 mm, 30 × 8 mm, PLA, printed solid (alternative, not drawn). Bar's mass 60 g. Rings first at **108 Hz** along the swing and 29 Hz along the shaft.
+200 mm, 30 × 10 mm, PLA, printed solid (alternative, not drawn). Bar's mass 74 g. Rings first at **116 Hz** along the swing and 39 Hz along the shaft.
 
 | Case | Stress | Strain | Strength / stress | Tip bends | As an angle |
 | --- | --- | --- | --- | --- | --- |
-| Goal swing, ±5° at 5 Hz | 0.14 MPa | 0.0048 % | 279 | 0.04 mm | 0.011° |
-| Top of the range, ±3° at 10 Hz | 0.35 MPa | 0.012 % | 115 | 0.095 mm | 0.027° |
-| Fastest the sketch accepts: 300 °/s at 30 Hz (±1.6°) | 1.8 MPa | 0.059 % | 23 | 0.49 mm | 0.14° |
-| Arm blocked, servo at stall on 5 V (29 kg·cm) | 2.4 MPa | 0.079 % | 17 | 0.7 mm | 0.2° |
-| Its own weight and the sensor's, shaft upright | 0.37 MPa | 0.012 % | 109 | 0.36 mm | 0.1° |
-| A 10 N push on the tip along the shaft | 6.3 MPa | 0.21 % | 6.4 | 6.9 mm | 2° |
+| Goal swing, ±5° at 5 Hz | 0.13 MPa | 0.0042 % | 317 | 0.034 mm | 0.0099° |
+| Top of the range, ±3° at 10 Hz | 0.3 MPa | 0.01 % | 131 | 0.083 mm | 0.024° |
+| Fastest the sketch accepts: 300 °/s at 30 Hz (±1.6°) | 1.5 MPa | 0.052 % | 26 | 0.42 mm | 0.12° |
+| Arm blocked, servo at stall on 5 V (29 kg·cm) | 1.9 MPa | 0.063 % | 21 | 0.56 mm | 0.16° |
+| Its own weight and the sensor's, shaft upright | 0.26 MPa | 0.0088 % | 152 | 0.2 mm | 0.058° |
+| A 10 N push on the tip along the shaft | 4 MPa | 0.13 % | 10 | 3.6 mm | 1° |
 
 ### 300 mm aluminium bar (25.4 x 3.2)
 
@@ -161,8 +161,8 @@ Swinging barely loads the arm. The stall case does not depend on length: the ser
 
 ## 7. Reading it
 
-- **The 100 mm arm as drawn** rings at 165 Hz, above the 100 Hz wanted. At the goal swing its tip bends 8 µm, 0.005° seen from the shaft: far below the encoder's 0.088° step.
-- **Strength is set by the stall case**: 7.1 MPa, 5.6 times under the strength taken, and 1.9 times under it with the allowance for holes. That is thin for a printed part whose strength is a guess: do not let the arm run into a stop, and treat a blocked arm as a reason to print a new one.
-- **A 10 N push on the tip** stresses the thin direction about as much (8.3 MPa) and bends the tip 3.1 mm.
+- **The 100 mm arm as drawn** rings at 206 Hz, above the 100 Hz wanted. At the goal swing its tip bends 5 µm, 0.003° seen from the shaft: far below the encoder's 0.088° step.
+- **Strength is set by the stall case**: 4.3 MPa, 9.4 times under the strength taken, and 3.1 times under it with the allowance for holes. The strength of a printed part is a guess until one has been broken: do not let the arm run into a stop, and look the arm over after it has been blocked.
+- **A 10 N push on the tip** stresses the thin direction about as much (3.0 MPa) and bends the tip 0.7 mm.
 - **Longer arms need a deeper section or metal.** The frequency falls with length to the power 1.5 for a given tip mass; the tables show which alternatives stay above 100 Hz.
 - **Not covered:** the horn's screws and the plastic around them, fatigue over many swings, creep of a loaded printed part, heat from the servo, and the thin direction's response to the servo's own vibration.

@@ -4,7 +4,7 @@
  "params": {
   "radius": 100.0,
   "boom_w": 20.0,
-  "boom_t": 6.0,
+  "boom_t": 10.0,
   "boom_back": 12.0,
   "pad": 32.0,
   "horn_bolt_circle": 14.0,

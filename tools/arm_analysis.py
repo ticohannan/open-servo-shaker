@@ -232,7 +232,7 @@ def page() -> str:
     rows += [f"- **The {d100['length']:g} mm arm as drawn** rings at {hz:.0f} Hz, above the 100 Hz wanted. At the goal swing its tip bends {goal['flex_m'] * 1e6:.0f} µm, "
              f"{goal['flex_deg']:.3f}° seen from the shaft: far below the encoder's 0.088° step.",
              f"- **Strength is set by the stall case**: {stall['stress_pa'] / 1e6:.1f} MPa, {stall['margin']:.1f} times under the strength taken, and {stall['margin'] / HOLE_FACTOR:.1f} times under it "
-             f"with the allowance for holes. That is thin for a printed part whose strength is a guess: do not let the arm run into a stop, and treat a blocked arm as a reason to print a new one.",
+             f"with the allowance for holes. The strength of a printed part is a guess until one has been broken: do not let the arm run into a stop, and look the arm over after it has been blocked.",
              f"- **A {PUSH_N:g} N push on the tip** stresses the thin direction about as much ({push['stress_pa'] / 1e6:.1f} MPa) and bends the tip {push['flex_m'] * 1000:.1f} mm.",
              "- **Longer arms need a deeper section or metal.** The frequency falls with length to the power 1.5 for a given tip mass; the tables show which alternatives stay above 100 Hz.",
              "- **Not covered:** the horn's screws and the plastic around them, fatigue over many swings, creep of a loaded printed part, heat from the servo, and the thin direction's response to the servo's own vibration.",

@@ -39,7 +39,7 @@ A table the servo hangs through by its tabs, on two legs with feet for bolts or 
 
 <iframe src="viewer/?part=boom_100&embed=1" title="3D view of the part: Arm, 100 mm" loading="lazy" style="width:100%;height:340px;border:1px solid #cfd6dd;border-radius:6px"></iframe>
 
-A 20 × 6 mm bar bolted on the horn, wide side along the swing. A boss over the shaft holds the magnet. The tip is a 32 mm pad with a 3 × 3 grid of M3 holes at 10 mm; the grid's middle hole is 100 mm from the shaft. How stiff and strong it is: [arm analysis](arm-analysis.md). Printing: flat, solid infill. [The view on its own page](viewer/?part=boom_100) · [spec](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/specs/boom_100.json) · [flat picture](img/boom_100.png)
+A 20 × 10 mm bar bolted on the horn, wide side along the swing. A boss over the shaft holds the magnet. The tip is a 32 mm pad with a 3 × 3 grid of M3 holes at 10 mm; the grid's middle hole is 100 mm from the shaft. How stiff and strong it is: [arm analysis](arm-analysis.md). Printing: flat, solid infill. [The view on its own page](viewer/?part=boom_100) · [spec](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/specs/boom_100.json) · [flat picture](img/boom_100.png)
 
 ### Arm, 50 mm
 
@@ -86,7 +86,7 @@ The stand, arms and bracket are drawn around sizes that are partly guessed. Meas
 | Sensor board: hole spacing | Its adapter plate | 20.32 mm square, *assumed* |
 | Mounting holes of the servo's tabs | The stand's four holes | 49.5 × 10 mm, *documented*, seller's listing |
 
-Heights above the stand's top face that follow from the present values (*calculated*): underside of the arm 18 mm, top of the magnet 29 mm, face of the chip 30.5 mm, back of the encoder board 33.85 mm, underside of the bracket's arm 36.85 mm.
+Heights above the stand's top face that follow from the present values (*calculated*): underside of the arm 18 mm, top of the magnet 33 mm, face of the chip 34.5 mm, back of the encoder board 37.85 mm, underside of the bracket's arm 40.85 mm.
 
 ## 4. Choices in the layout
 
