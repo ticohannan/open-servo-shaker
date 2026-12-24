@@ -61,7 +61,7 @@ figcaption{font-size:.9rem;color:var(--muted);margin-top:8px;max-width:75ch}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 (async function () {
-  const names = {stand: "stand", servo: "servo", boom: "arm", adapter: "adapter plate", bracket: "encoder bracket", board: "encoder board"};
+  const names = {stand: "stand", servo: "servo", boom: "arm", adapter: "adapter plate", bracket: "encoder bracket", board: "encoder board", spacers: "spacers"};
   const canvas = document.getElementById("view");
   const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -135,7 +135,7 @@ figcaption{font-size:.9rem;color:var(--muted);margin-top:8px;max-width:75ch}
     arm.rotation.z = angle * Math.PI / 180;
     if (parts.boom) parts.boom.position.z = parts.boom.userData.at[2] + 25 * state.explode;
     if (parts.adapter) parts.adapter.position.z = parts.adapter.userData.at[2] + 45 * state.explode;
-    for (const id of ["bracket", "board"]) if (parts[id]) {
+    for (const id of ["bracket", "board", "spacers"]) if (parts[id]) {
       parts[id].position.x = parts[id].userData.at[0] - 30 * state.explode;
       parts[id].position.z = parts[id].userData.at[2] + 45 * state.explode;
     }

@@ -8,7 +8,8 @@ First layout of the shaker's mechanical parts. Nothing has been printed, and mos
 | Arm, 100 mm | `specs/boom_100.json` | A 20 × 6 mm bar bolted on the horn, wide side along the swing, with a boss over the shaft that holds the encoder's magnet and, at its tip, a 32 mm pad with a 3 × 3 grid of M3 holes at 10 mm, its middle hole 100 mm from the shaft |
 | Adapter plate, 1 inch board | `specs/adapter_plate_1in.json` | A 3 mm plate that bolts to four holes of the grid and carries a 1 × 1 inch sensor board on four M2.5 holes |
 | Arm, 50 mm | `specs/boom_050.json` | The same with the grid's middle at 50 mm, for the top of the frequency range |
-| Encoder bracket | `specs/encoder_bracket.json` | A post behind the servo with an arm over the shaft; the AS5600 board hangs under it, chip down, 1.5 mm above the magnet. Printed on its side, no supports |
+| Encoder bracket | `specs/encoder_bracket.json` | A post behind the servo with an arm over the shaft; the AS5600 board hangs under it on four M3 screws and spacers, chip down, 1.5 mm above the magnet. Printed on its side, no supports |
+| Board spacer | `specs/board_spacer.json` | Four 3 mm tubes between the board and the bracket: room for the solder joints and wires on the board's back. M3 nuts or washers do the same |
 | Servo, encoder board | `specs/servo_stub.json`, `specs/board_stub.json` | Plain blocks standing in for the bought parts, to check clearances |
 | Assemblies | `specs/shaker_100.asm.json`, `specs/shaker_050.asm.json` | Where each part sits; checked for interference |
 
@@ -32,5 +33,7 @@ python -m partspec asm <this repo>/cad/specs/shaker_100.asm.json
 - **Arm section.** 20 × 6 mm printed solid in PLA bends first at about 165 Hz at 100 mm and 480 Hz at 50 mm with a 30 g sensor (*calculated* with `servoshaker.boom`, stiffness *assumed*), against the 100 Hz wanted for a 10 Hz swing.
 - **Magnet over a steel screw.** The horn's centre screw sits under the magnet. The boss leaves 5 mm of plastic between the screw's head and the magnet (*assumed* enough; the encoder's status register says whether the field is in range).
 - **Gap.** 1.5 mm from magnet to chip, inside the AS5600's 0.5 to 3 mm; set with washers under the bracket's foot.
+- **Centring.** The data sheet wants the magnet's axis within 0.25 mm of the chip's centre. The bracket's four holes are 4 mm for M3 screws: slide the board until the chip sits over the shaft, looking down the sight hole, then tighten.
+- **Board holes.** The 16.2 mm spacing is scaled from the seller's photo, good to about 0.3 mm; the oversize holes take that up. Measure the board when it arrives.
 - **Sweep.** The arm reaches 12 mm behind the shaft and the bracket's post starts 42 mm behind it, so the arm clears the post at any angle.
 - **Fasteners.** M3 through the servo's tabs and the bracket's foot into nuts under the plate; M3 into the horn; M3 through adapter plate and grid into nuts under the arm; M2.5 for the boards; M6 through the feet.

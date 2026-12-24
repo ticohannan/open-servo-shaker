@@ -21,10 +21,13 @@ put the value in `design.py` and run it again.
 | `horn_screw_head_h` | 3 | *assumed* | its height above the horn's top face |
 | `magnet_d` | 6 | *assumed* | diameter of the disc magnet that comes with the module |
 | `magnet_t` | 2.5 | *assumed* | its thickness |
-| `board_l` | 23 | *assumed* | module's size along its longer side |
+| `board_lx` | 23.2 | *documented* | AS5600 module, seller's dimensioned photo (added 2026-12-24): size across the two pin rows |
+| `board_ly` | 22.7 | *documented* | same photo: size along the pin rows |
+| `board_hole_s` | 16.2 | *calculated* | same photo, from its scale: the four corner holes are a 16.2 mm square, within about 0.3; the chip is at its middle |
+| `board_hole_d` | 3.6 | *calculated* | same photo: hole diameter, so M3 screws |
+| `board_pin_x` | 6.7 | *calculated* | same photo: the two rows of solder pads are this far either side of the chip |
 | `board_t` | 1.6 | *assumed* | board thickness |
-| `board_hole_dy` | 17 | *assumed* | spacing of the module's mounting holes across |
-| `chip_h` | 1.5 | *assumed* | height of the chip above the board |
+| `chip_h` | 1.75 | *documented* | AS5600 data sheet, SOIC-8 height A, maximum |
 | `tip_hole_s` | 20.32 | *assumed* | square hole spacing of a 1 x 1 inch sensor board, for its adapter plate |
 
 Heights above the stand's top face that follow from these (*calculated*):
@@ -34,4 +37,5 @@ Heights above the stand's top face that follow from these (*calculated*):
 | Underside of the arm | 18 |
 | Top of the magnet | 29 |
 | Face of the encoder chip | 30.5 |
-| Underside of the encoder bracket's arm | 33.6 |
+| Back of the encoder board | 33.85 |
+| Underside of the encoder bracket's arm | 36.85 |

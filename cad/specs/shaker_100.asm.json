@@ -7,7 +7,8 @@
   "CHIP_Z": 30.5,
   "SERVO_Z": 20.0,
   "RADIUS": 100.0,
-  "BOOM_T": 6.0
+  "BOOM_T": 6.0,
+  "BOARD_TOP": 33.85
  },
  "components": [
   {
@@ -69,6 +70,50 @@
     "TOP + CHIP_Z"
    ],
    "color": "#C04040"
+  },
+  {
+   "id": "spacer1",
+   "part": "board_spacer",
+   "ref": "stand",
+   "at": [
+    8.1,
+    8.1,
+    "TOP + BOARD_TOP"
+   ],
+   "color": "#D0D0D0"
+  },
+  {
+   "id": "spacer2",
+   "part": "board_spacer",
+   "ref": "stand",
+   "at": [
+    8.1,
+    -8.1,
+    "TOP + BOARD_TOP"
+   ],
+   "color": "#D0D0D0"
+  },
+  {
+   "id": "spacer3",
+   "part": "board_spacer",
+   "ref": "stand",
+   "at": [
+    -8.1,
+    8.1,
+    "TOP + BOARD_TOP"
+   ],
+   "color": "#D0D0D0"
+  },
+  {
+   "id": "spacer4",
+   "part": "board_spacer",
+   "ref": "stand",
+   "at": [
+    -8.1,
+    -8.1,
+    "TOP + BOARD_TOP"
+   ],
+   "color": "#D0D0D0"
   }
  ],
  "explode": [

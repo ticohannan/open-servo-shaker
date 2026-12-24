@@ -1,6 +1,6 @@
 # Wiring
 
-![Wiring for an Arduino Mega 2560: servo on its own supply through a switch and a fuse, signal on D11, common ground, encoder on D20 and D21](wiring.svg)
+![Wiring for an Arduino Mega 2560: servo on its own supply through a switch and a fuse, signal on D11, common ground, the 3.3 V encoder board on the Mega's 3.3 V pin and, through a level shifter, on D20 and D21](wiring.svg)
 
 Nothing here has been built. Sources: **[DS]** DSSERVO DS3235 data sheet, copy in `datasheets/ds3235/`. Other numbers are marked *assumed* or *calculated*.
 
@@ -41,7 +41,7 @@ Servos sold as "DS3235" differ. Read the case: a red DS3235MG (brushed motor, 4.
 | Servo signal | D11 | D9 | 5 |
 | Sync LED | D13 (on board) | D13 (on board) | 2, through a resistor |
 | Angle sensor, analog | A0 | A0 | 15 (A1), 3.3 V at most |
-| Angle sensor, AS5600 over I2C | D20 SDA, D21 SCL | A4 SDA, A5 SCL | 18 SDA, 19 SCL |
+| Angle sensor, AS5600 over I2C | D20 SDA, D21 SCL, through a level shifter | A4 SDA, A5 SCL, through a level shifter | 18 SDA, 19 SCL, direct |
 
 The pins are set in `firmware/servo_shaker/board.h`.
 

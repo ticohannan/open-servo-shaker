@@ -6,6 +6,7 @@
 //   Sync LED              D13 (on board)   D13 (on board)   2 (13, the on-board LED, is the SPI clock)
 //   Angle, analog         A0               A0               15 (A1), 3.3 V at most
 //   Angle, AS5600 (I2C)   D20 SDA, D21 SCL A4 SDA, A5 SCL   18 SDA, 19 SCL
+//   A 3.3 V AS5600 board needs a level shifter on SDA and SCL with a Mega or Uno (docs/angle-sensing.md, section 5).
 //
 // Copyright (c) 2026, Tico Hannan. BSD 3-Clause License, see LICENSE.
 

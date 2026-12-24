@@ -1,0 +1,32 @@
+{
+ "name": "board_spacer",
+ "units": "mm",
+ "params": {
+  "standoff": 3.0,
+  "spacer_d": 6.5,
+  "m3_clear": 3.4
+ },
+ "features": [
+  {
+   "id": "tube",
+   "op": "extrude",
+   "depth": "standoff",
+   "profile": [
+    {
+     "circle": {
+      "d": "spacer_d",
+      "cx": 0,
+      "cy": 0
+     }
+    },
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": 0,
+      "cy": 0
+     }
+    }
+   ]
+  }
+ ]
+}

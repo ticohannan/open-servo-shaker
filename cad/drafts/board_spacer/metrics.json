@@ -1,0 +1,27 @@
+{
+ "volume_mm3": 72.3116,
+ "area_mm2": 141.513,
+ "bbox_mm": [
+  -3.25,
+  -3.25,
+  0.0,
+  3.25,
+  3.25,
+  3.0
+ ],
+ "size_mm": [
+  6.5,
+  6.5,
+  3.0
+ ],
+ "faces": 4,
+ "edges": 6,
+ "valid": true,
+ "steps": [
+  {
+   "id": "tube",
+   "op": "extrude",
+   "volume_mm3": 72.3116
+  }
+ ]
+}

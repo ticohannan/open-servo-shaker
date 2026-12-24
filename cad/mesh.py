@@ -26,8 +26,21 @@ def main(kit: str, name: str = "shaker_100") -> None:
         solid = b3d.build(S.load(str(HERE / "specs" / f"{c['part']}.json"))).solid
         at = [float(S.evaluate(x, asm["params"])) for x in c.get("at", [0, 0, 0])]
         vertices, triangles = solid.tessellate(0.15, 0.3)
-        out.append({"id": c["id"], "color": c.get("color", "#9AA4B0"), "at": at,
-                    "v": [round(x, 2) for p in vertices for x in (p.X, p.Y, p.Z)], "f": [i for t in triangles for i in t]})
+        v = [[p.X, p.Y, p.Z] for p in vertices]
+        f = [i for t in triangles for i in t]
+        group = c["id"].rstrip("0123456789")
+        if group != c["id"]:
+            # numbered copies (spacer1, spacer2, ...) become one entry, placed by their vertices
+            group += "s"
+            v = [[p[i] + at[i] for i in range(3)] for p in v]
+            at = [0.0, 0.0, 0.0]
+            same = [e for e in out if e["id"] == group]
+            if same:
+                n = len(same[0]["v"]) // 3
+                same[0]["v"] += [round(x, 2) for p in v for x in p]
+                same[0]["f"] += [i + n for i in f]
+                continue
+        out.append({"id": group, "color": c.get("color", "#9AA4B0"), "at": at, "v": [round(x, 2) for p in v for x in p], "f": f})
     target = HERE.parent / "docs" / "viewer" / "mesh.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")

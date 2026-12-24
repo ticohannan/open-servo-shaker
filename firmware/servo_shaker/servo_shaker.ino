@@ -42,7 +42,7 @@
 
 #if ANGLE_SOURCE == ANGLE_AS5600
 #include <Wire.h>
-const uint8_t AS5600_ADDRESS = 0x36;      // documented: ams AS5600 data sheet v1-06, as is the raw angle's
+const uint8_t AS5600_ADDRESS = 0x36;      // documented: ams AS5600 data sheet (datasheets/as5600/), as is the raw angle's
 const uint8_t AS5600_RAW_ANGLE = 0x0C;    // register: bits 11 to 8 at 0x0C, bits 7 to 0 at 0x0D
 #endif
 

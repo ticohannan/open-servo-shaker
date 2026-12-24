@@ -43,10 +43,13 @@ BOUGHT = {
     # AS5600 module and its magnet
     "magnet_d": (6.0, "assumed", "diameter of the disc magnet that comes with the module"),
     "magnet_t": (2.5, "assumed", "its thickness"),
-    "board_l": (23.0, "assumed", "module's size along its longer side"),
+    "board_lx": (23.2, "documented", "AS5600 module, seller's dimensioned photo (added 2026-12-24): size across the two pin rows"),
+    "board_ly": (22.7, "documented", "same photo: size along the pin rows"),
+    "board_hole_s": (16.2, "calculated", "same photo, from its scale: the four corner holes are a 16.2 mm square, within about 0.3; the chip is at its middle"),
+    "board_hole_d": (3.6, "calculated", "same photo: hole diameter, so M3 screws"),
+    "board_pin_x": (6.7, "calculated", "same photo: the two rows of solder pads are this far either side of the chip"),
     "board_t": (1.6, "assumed", "board thickness"),
-    "board_hole_dy": (17.0, "assumed", "spacing of the module's mounting holes across"),
-    "chip_h": (1.5, "assumed", "height of the chip above the board"),
+    "chip_h": (1.75, "documented", "AS5600 data sheet, SOIC-8 height A, maximum"),
     # sensor board at the arm's tip
     "tip_hole_s": (20.32, "assumed", "square hole spacing of a 1 x 1 inch sensor board, for its adapter plate"),
 }
@@ -59,6 +62,8 @@ CHOICE = {
     "boom_back": 12.0,      # how far the arm reaches behind the axis
     "boss_h": 5.0,          # plastic between the horn's steel screw and the magnet, with the screw's recess
     "gap": 1.5,             # magnet to chip; the AS5600 data sheet gives 0.5 to 3 by the magnet
+    "standoff": 3.0,        # spacers between the board and the bracket: room for the solder joints and wires on the board's back
+    "board_hole_clear": 4.0,  # oversize, so the board can be slid until the chip is over the shaft (within 0.25 mm, same sheet)
     "plate_l": 116.0, "plate_w": 64.0, "plate_t": 6.0,
     "leg_h": 42.0, "leg_t": 8.0, "foot_l": 22.0, "foot_t": 6.0,
     "neck_w": 28.0, "neck_t": 6.0, "post_l": 20.0, "post_x": -52.0, "foot_w": 48.0, "neck_foot_t": 5.0,
@@ -158,20 +163,23 @@ def levels() -> dict:
     magnet_top = v["horn_top"] + v["boom_t"] + v["boss_h"]
     board_under = magnet_top + v["gap"] + v["chip_h"]
     return {"boom_z": v["horn_top"], "magnet_top": magnet_top, "chip_face": magnet_top + v["gap"], "board_under": board_under,
-            "neck_under": board_under + v["board_t"]}
+            "board_top": board_under + v["board_t"], "neck_under": board_under + v["board_t"] + v["standoff"]}
 
 
 def encoder_bracket() -> dict:
     """A post behind the servo with an arm that reaches over the shaft and holds the encoder board,
-    chip down, above the magnet. Printed on its side, no supports. The gap is set with washers under its foot."""
+    chip down, above the magnet. Printed on its side, no supports. The board hangs on four M3 screws
+    with a spacer on each, which leaves room above the board for its solder joints and wires; the
+    wires leave sideways. The holes are oversize: slide the board until the chip is over the shaft
+    (the sight hole is on the axis), then tighten. The gap is set with washers under the foot."""
     v, lv = V, levels()
-    reach = v["board_l"] / 2 + 3.0
-    slots = [{"slot": {"l": "slot_l", "w": "m25_clear", "cx": 0, "cy": f"{t}*board_hole_dy/2", "axis": "x"}} for t in (1, -1)]
+    reach = v["board_lx"] / 2 + 3.0
+    board = [{"circle": {"d": "board_hole_clear", "cx": f"{c}*board_hole_s/2", "cy": f"{t}*board_hole_s/2"}} for c in (1, -1) for t in (1, -1)]
     foot_holes = [{"circle": {"d": "m3_clear", "cx": "post_x", "cy": f"{t}*neck_hole_y"}} for t in (1, -1)]
     return {"name": "encoder_bracket", "units": "mm",
             "params": {"post_x": v["post_x"], "post_l": v["post_l"], "neck_w": v["neck_w"], "neck_t": v["neck_t"], "neck_under": lv["neck_under"],
                        "reach": reach, "foot_w": v["foot_w"], "neck_foot_t": v["neck_foot_t"], "neck_hole_y": v["foot_w"] / 2 - 6,
-                       "m3_clear": v["m3_clear"], "m25_clear": v["m25_clear"], "board_hole_dy": v["board_hole_dy"], "slot_l": 17.0, "sight_d": 3.0},
+                       "m3_clear": v["m3_clear"], "board_hole_s": v["board_hole_s"], "board_hole_clear": v["board_hole_clear"], "sight_d": 3.0},
             "features": [
                 {"id": "post", "op": "extrude", "depth": "neck_under + neck_t",
                  "profile": {"rect": {"w": "post_l", "h": "neck_w", "cx": "post_x", "cy": 0}}},
@@ -179,9 +187,18 @@ def encoder_bracket() -> dict:
                 {"id": "neck", "op": "extrude", "plane": {"z": "neck_under"}, "depth": "neck_t",
                  "profile": {"rect": {"w": "reach - post_x", "h": "neck_w", "cx": "(reach + post_x)/2", "cy": 0}}},
                 {"id": "foot_holes", "op": "cut", "plane": {"z": "neck_foot_t"}, "depth": "neck_foot_t", "dir": "-z", "profile": foot_holes},
-                {"id": "board_slots", "op": "cut", "plane": {"z": "neck_under + neck_t"}, "depth": "neck_t", "dir": "-z", "profile": slots},
+                {"id": "board_holes", "op": "cut", "plane": {"z": "neck_under + neck_t"}, "depth": "neck_t", "dir": "-z", "profile": board},
                 {"id": "sight_hole", "op": "cut", "plane": {"z": "neck_under + neck_t"}, "depth": "neck_t", "dir": "-z",
                  "profile": {"circle": {"d": "sight_d", "cx": 0, "cy": 0}}},
+            ]}
+
+
+def board_spacer() -> dict:
+    """One of the four spacers between the encoder board and the bracket: a short tube for an M3 screw."""
+    v = V
+    return {"name": "board_spacer", "units": "mm", "params": {"standoff": v["standoff"], "spacer_d": 6.5, "m3_clear": v["m3_clear"]},
+            "features": [
+                {"id": "tube", "op": "extrude", "depth": "standoff", "profile": [{"circle": {"d": "spacer_d", "cx": 0, "cy": 0}}, {"circle": {"d": "m3_clear", "cx": 0, "cy": 0}}]},
             ]}
 
 
@@ -200,13 +217,16 @@ def servo_stub() -> dict:
 
 
 def board_stub() -> dict:
-    """The encoder module as a plate with its chip underneath. Its Z = 0 is the chip's face."""
+    """The encoder module as a plate with its four holes and its chip underneath. Its Z = 0 is the chip's face."""
     v = V
+    holes = [{"circle": {"d": "board_hole_d", "cx": f"{c}*board_hole_s/2", "cy": f"{t}*board_hole_s/2"}} for c in (1, -1) for t in (1, -1)]
     return {"name": "board_stub", "units": "mm",
-            "params": {"board_l": v["board_l"], "board_t": v["board_t"], "chip_h": v["chip_h"]},
+            "params": {"board_lx": v["board_lx"], "board_ly": v["board_ly"], "board_t": v["board_t"], "chip_h": v["chip_h"],
+                       "board_hole_s": v["board_hole_s"], "board_hole_d": v["board_hole_d"]},
             "features": [
-                {"id": "board", "op": "extrude", "plane": {"z": "chip_h"}, "depth": "board_t", "profile": {"rect": {"w": "board_l", "h": "board_l", "cx": 0, "cy": 0}}},
-                {"id": "chip", "op": "extrude", "plane": {"z": 0}, "depth": "chip_h", "profile": {"rect": {"w": 5.0, "h": 4.0, "cx": 0, "cy": 0}}},
+                {"id": "board", "op": "extrude", "plane": {"z": "chip_h"}, "depth": "board_t",
+                 "profile": [{"rect": {"w": "board_lx", "h": "board_ly", "cx": 0, "cy": 0}}] + holes},
+                {"id": "chip", "op": "extrude", "plane": {"z": 0}, "depth": "chip_h", "profile": {"rect": {"w": 4.9, "h": 3.9, "cx": 0, "cy": 0}}},
             ]}
 
 
@@ -215,7 +235,7 @@ def assembly(name: str, boom_part: str, radius: float) -> dict:
     top = v["leg_h"] + v["plate_t"]                      # the stand's top face
     return {"name": name, "kind": "assembly",
             "params": {"TOP": top, "BOOM_Z": lv["boom_z"], "CHIP_Z": lv["chip_face"], "SERVO_Z": top - v["below_tab"],
-                       "RADIUS": radius, "BOOM_T": v["boom_t"]},
+                       "RADIUS": radius, "BOOM_T": v["boom_t"], "BOARD_TOP": lv["board_top"]},
             "components": [
                 {"id": "stand", "part": "stand", "fixed": True},
                 {"id": "servo", "part": "servo_stub", "ref": "stand", "at": [0, 0, "SERVO_Z"], "color": "#4060C0"},
@@ -223,6 +243,8 @@ def assembly(name: str, boom_part: str, radius: float) -> dict:
                 {"id": "adapter", "part": "adapter_plate_1in", "ref": "stand", "at": ["RADIUS", 0, "TOP + BOOM_Z + BOOM_T"], "color": "#8060B0"},
                 {"id": "bracket", "part": "encoder_bracket", "ref": "stand", "at": [0, 0, "TOP"], "color": "#50A060"},
                 {"id": "board", "part": "board_stub", "ref": "stand", "at": [0, 0, "TOP + CHIP_Z"], "color": "#C04040"},
+            ] + [{"id": f"spacer{n}", "part": "board_spacer", "ref": "stand", "at": [c * v["board_hole_s"] / 2, t * v["board_hole_s"] / 2, "TOP + BOARD_TOP"],
+                  "color": "#D0D0D0"} for n, (c, t) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1)), 1)] + [
             ],
             "explode": [{"components": ["boom"], "move": [0, 0, 25]}, {"components": ["adapter"], "move": [0, 0, 45]}, {"components": ["bracket", "board"], "move": [-30, 0, 45]}]}
 
@@ -231,7 +253,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("*.json"):
         old.unlink()
-    specs = [stand(), boom("boom_100", V["radius"]), boom("boom_050", 50.0), adapter_plate(), encoder_bracket(), servo_stub(), board_stub()]
+    specs = [stand(), boom("boom_100", V["radius"]), boom("boom_050", 50.0), adapter_plate(), encoder_bracket(), board_spacer(), servo_stub(), board_stub()]
     for spec in specs:
         (OUT / f"{spec['name']}.json").write_text(json.dumps(spec, indent=1) + "\n", encoding="utf-8")
     for asm in (assembly("shaker_100", "boom_100", V["radius"]), assembly("shaker_050", "boom_050", 50.0)):
@@ -242,7 +264,7 @@ def main() -> None:
     rows += [f"| `{k}` | {x:g} | *{kind}* | {what} |" for k, (x, kind, what) in BOUGHT.items()]
     lv = levels()
     rows += ["", "Heights above the stand's top face that follow from these (*calculated*):", "", "| | mm |", "| --- | --- |"]
-    rows += [f"| {label} | {lv[k]:g} |" for k, label in (("boom_z", "Underside of the arm"), ("magnet_top", "Top of the magnet"), ("chip_face", "Face of the encoder chip"),
+    rows += [f"| {label} | {lv[k]:g} |" for k, label in (("boom_z", "Underside of the arm"), ("magnet_top", "Top of the magnet"), ("chip_face", "Face of the encoder chip"), ("board_top", "Back of the encoder board"),
                                                          ("neck_under", "Underside of the encoder bracket's arm"))]
     (OUT.parent / "MEASURE.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
     print("wrote", len(specs), "parts and 2 assemblies to", OUT)

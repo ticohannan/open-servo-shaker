@@ -1,7 +1,7 @@
 {
  "name": "shaker_050",
  "base_plane": "front",
- "components": 6,
+ "components": 10,
  "mates": [
   {
    "component": "stand",
@@ -153,6 +153,138 @@
    "type": "distance",
    "distance_mm": 78.5,
    "expr": "TOP + CHIP_Z"
+  },
+  {
+   "component": "spacer1",
+   "ref": "stand",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 8.1,
+   "expr": null
+  },
+  {
+   "component": "spacer1",
+   "ref": "stand",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 8.1,
+   "expr": null
+  },
+  {
+   "component": "spacer1",
+   "ref": "stand",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 81.85,
+   "expr": "TOP + BOARD_TOP"
+  },
+  {
+   "component": "spacer2",
+   "ref": "stand",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 8.1,
+   "expr": null
+  },
+  {
+   "component": "spacer2",
+   "ref": "stand",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": -8.1,
+   "expr": null
+  },
+  {
+   "component": "spacer2",
+   "ref": "stand",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 81.85,
+   "expr": "TOP + BOARD_TOP"
+  },
+  {
+   "component": "spacer3",
+   "ref": "stand",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": -8.1,
+   "expr": null
+  },
+  {
+   "component": "spacer3",
+   "ref": "stand",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 8.1,
+   "expr": null
+  },
+  {
+   "component": "spacer3",
+   "ref": "stand",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 81.85,
+   "expr": "TOP + BOARD_TOP"
+  },
+  {
+   "component": "spacer4",
+   "ref": "stand",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": -8.1,
+   "expr": null
+  },
+  {
+   "component": "spacer4",
+   "ref": "stand",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": -8.1,
+   "expr": null
+  },
+  {
+   "component": "spacer4",
+   "ref": "stand",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 81.85,
+   "expr": "TOP + BOARD_TOP"
   }
  ],
  "configurations": {
@@ -163,7 +295,8 @@
     "CHIP_Z": 30.5,
     "SERVO_Z": 20.0,
     "RADIUS": 50.0,
-    "BOOM_T": 6.0
+    "BOOM_T": 6.0,
+    "BOARD_TOP": 33.85
    },
    "offsets": {
     "stand": [
@@ -195,6 +328,26 @@
      0.0,
      0.0,
      78.5
+    ],
+    "spacer1": [
+     8.1,
+     8.1,
+     81.85
+    ],
+    "spacer2": [
+     8.1,
+     -8.1,
+     81.85
+    ],
+    "spacer3": [
+     -8.1,
+     8.1,
+     81.85
+    ],
+    "spacer4": [
+     -8.1,
+     -8.1,
+     81.85
     ]
    },
    "volumes": {
@@ -202,8 +355,12 @@
     "servo": 34124.115,
     "boom": 11043.708,
     "adapter": 2883.787,
-    "bracket": 32863.934,
-    "board": 876.4
+    "bracket": 35070.004,
+    "board": 810.922,
+    "spacer1": 72.312,
+    "spacer2": 72.312,
+    "spacer3": 72.312,
+    "spacer4": 72.312
    },
    "interference": {
     "ok": true,

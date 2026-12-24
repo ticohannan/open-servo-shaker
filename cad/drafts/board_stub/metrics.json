@@ -1,32 +1,32 @@
 {
- "volume_mm3": 876.4,
- "area_mm2": 1232.2,
+ "volume_mm3": 810.9224,
+ "area_mm2": 1221.9122,
  "bbox_mm": [
-  -11.5,
-  -11.5,
+  -11.6,
+  -11.35,
   0.0,
-  11.5,
-  11.5,
-  3.1
+  11.6,
+  11.35,
+  3.35
  ],
  "size_mm": [
-  23.0,
-  23.0,
-  3.1
+  23.2,
+  22.7,
+  3.35
  ],
- "faces": 11,
- "edges": 24,
+ "faces": 15,
+ "edges": 36,
  "valid": true,
  "steps": [
   {
    "id": "board",
    "op": "extrude",
-   "volume_mm3": 846.4
+   "volume_mm3": 777.4799
   },
   {
    "id": "chip",
    "op": "extrude",
-   "volume_mm3": 876.4
+   "volume_mm3": 810.9224
   }
  ]
 }

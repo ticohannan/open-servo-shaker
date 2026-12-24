@@ -6,15 +6,14 @@
   "post_l": 20.0,
   "neck_w": 28.0,
   "neck_t": 6.0,
-  "neck_under": 33.6,
-  "reach": 14.5,
+  "neck_under": 36.85,
+  "reach": 14.6,
   "foot_w": 48.0,
   "neck_foot_t": 5.0,
   "neck_hole_y": 18.0,
   "m3_clear": 3.4,
-  "m25_clear": 2.9,
-  "board_hole_dy": 17.0,
-  "slot_l": 17.0,
+  "board_hole_s": 16.2,
+  "board_hole_clear": 4.0,
   "sight_d": 3.0
  },
  "features": [
@@ -86,7 +85,7 @@
    ]
   },
   {
-   "id": "board_slots",
+   "id": "board_holes",
    "op": "cut",
    "plane": {
     "z": "neck_under + neck_t"
@@ -95,21 +94,31 @@
    "dir": "-z",
    "profile": [
     {
-     "slot": {
-      "l": "slot_l",
-      "w": "m25_clear",
-      "cx": 0,
-      "cy": "1*board_hole_dy/2",
-      "axis": "x"
+     "circle": {
+      "d": "board_hole_clear",
+      "cx": "1*board_hole_s/2",
+      "cy": "1*board_hole_s/2"
      }
     },
     {
-     "slot": {
-      "l": "slot_l",
-      "w": "m25_clear",
-      "cx": 0,
-      "cy": "-1*board_hole_dy/2",
-      "axis": "x"
+     "circle": {
+      "d": "board_hole_clear",
+      "cx": "1*board_hole_s/2",
+      "cy": "-1*board_hole_s/2"
+     }
+    },
+    {
+     "circle": {
+      "d": "board_hole_clear",
+      "cx": "-1*board_hole_s/2",
+      "cy": "1*board_hole_s/2"
+     }
+    },
+    {
+     "circle": {
+      "d": "board_hole_clear",
+      "cx": "-1*board_hole_s/2",
+      "cy": "-1*board_hole_s/2"
      }
     }
    ]

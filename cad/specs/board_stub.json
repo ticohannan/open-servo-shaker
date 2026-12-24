@@ -2,9 +2,12 @@
  "name": "board_stub",
  "units": "mm",
  "params": {
-  "board_l": 23.0,
+  "board_lx": 23.2,
+  "board_ly": 22.7,
   "board_t": 1.6,
-  "chip_h": 1.5
+  "chip_h": 1.75,
+  "board_hole_s": 16.2,
+  "board_hole_d": 3.6
  },
  "features": [
   {
@@ -14,14 +17,44 @@
     "z": "chip_h"
    },
    "depth": "board_t",
-   "profile": {
-    "rect": {
-     "w": "board_l",
-     "h": "board_l",
-     "cx": 0,
-     "cy": 0
+   "profile": [
+    {
+     "rect": {
+      "w": "board_lx",
+      "h": "board_ly",
+      "cx": 0,
+      "cy": 0
+     }
+    },
+    {
+     "circle": {
+      "d": "board_hole_d",
+      "cx": "1*board_hole_s/2",
+      "cy": "1*board_hole_s/2"
+     }
+    },
+    {
+     "circle": {
+      "d": "board_hole_d",
+      "cx": "1*board_hole_s/2",
+      "cy": "-1*board_hole_s/2"
+     }
+    },
+    {
+     "circle": {
+      "d": "board_hole_d",
+      "cx": "-1*board_hole_s/2",
+      "cy": "1*board_hole_s/2"
+     }
+    },
+    {
+     "circle": {
+      "d": "board_hole_d",
+      "cx": "-1*board_hole_s/2",
+      "cy": "-1*board_hole_s/2"
+     }
     }
-   }
+   ]
   },
   {
    "id": "chip",
@@ -32,8 +65,8 @@
    "depth": "chip_h",
    "profile": {
     "rect": {
-     "w": 5.0,
-     "h": 4.0,
+     "w": 4.9,
+     "h": 3.9,
      "cx": 0,
      "cy": 0
     }
