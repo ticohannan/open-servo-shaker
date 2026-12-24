@@ -1,0 +1,62 @@
+# open-servo-shaker
+
+A hobby servo swings an arm as a sine of chosen amplitude and frequency, 0.1 to about 10 Hz. A motion sensor at a measured distance from the shaft then reads accelerations and rotation rates whose size follows from geometry, and a camera looking along the shaft sees the same swing. That is enough to check an accelerometer's or gyroscope's scale, sign, axes and timing, and a camera's tracking and delay, without a shaker table.
+
+It is not a vibration shaker: a servo does not reach the frequencies of machinery. See [what this does not show](docs/guide.md#6-what-this-does-not-show).
+
+**State:** the Python package and the board-independent part of the firmware are tested on a PC. The sketch has been compiled for the Mega 2560 and the Uno; it has not been compiled for the Teensy 4.1 and has not run on any board. Nothing has been built or measured yet.
+
+## What is here
+
+| Part | Where | What it does |
+| --- | --- | --- |
+| Firmware | `firmware/servo_shaker/` | One sketch for an Arduino Mega 2560 (or Uno) and a Teensy 4.1. Swings the servo with pulses 300 times a second in steps of 0.5 µs or finer, and prints the commanded angle and, with a sensor on the shaft, the measured one |
+| Python package | `servoshaker/` | What a sensor on the arm should read; checks that set measurements beside that; the servo's gain and lag from the controller's log. Takes plain arrays; needs only numpy |
+| Guide | [docs/guide.md](docs/guide.md) | Formulas, operating points, how to use the sketch and the checks |
+| Wiring | [docs/wiring.md](docs/wiring.md) | Supply, fuse, switch, pins for each board |
+| Angle sensor | [docs/angle-sensing.md](docs/angle-sensing.md) | Ways to measure the shaft's real angle, and which the firmware reads |
+| Servo data sheet | `datasheets/ds3235/` | DSSERVO DS3235, unmodified, with its source |
+
+## Quick start
+
+Without hardware:
+
+```
+pip install -e .[test]
+python -m pytest -q
+```
+
+```python
+import servoshaker as ss
+from servoshaker import checks, practice
+
+ss.swing_summary(radius_m=0.10, amplitude_deg=5, frequency_hz=5)
+# {'tangential_g': 0.88, 'radial_g': 0.077, 'peak_rate_dps': 157, 'pendulum_hz': 1.58}
+
+made = practice.make_swing()            # a made-up swing: the arm reaches 90 % of the command
+imu = made["imu"]
+result = checks.check_imu(imu["t"], imu["acc_g"], imu["gyro_dps"], radius_m=0.10, frequency_hz=5.0, plane="horizontal")
+result["swing_deg"], result["rows"]
+```
+
+With hardware: wire it as in [docs/wiring.md](docs/wiring.md), load `firmware/servo_shaker/servo_shaker.ino` from the Arduino IDE, open the serial monitor at 115200 and send `swing 5 5 20`. Read [the guide](docs/guide.md) first: the arm moves fast, and a DS3235 does not let go when the pulses stop.
+
+## The idea in one table
+
+With the sensor at distance r from the shaft and the angle θ(t) = A sin(2πft), shaft vertical:
+
+| Quantity | Formula | r = 0.10 m, A = 5°, f = 5 Hz (*calculated*) |
+| --- | --- | --- |
+| Rotation rate about the shaft | A·2πf | 157 °/s peak |
+| Acceleration along the swing, at f | r·A·(2πf)² | 0.88 g peak |
+| Acceleration along the arm, at 2f | r·(A·2πf)²/2 | 0.038 g about a mean of −0.038 g |
+
+The servo's command is not the reference. A servo lags, falls short at speed and has play in its gears, so the real swing is taken from a gyroscope on the arm, an angle sensor on the shaft or a camera.
+
+## Numbers
+
+Every number in the documents is marked *documented* (a data sheet), *assumed*, *calculated* or *measured*.
+
+## License
+
+BSD 3-Clause, copyright Tico Hannan: see [LICENSE](LICENSE). The files under `datasheets/` belong to their publishers and are not covered by it; each folder's `MANIFEST.md` names the source. Where code came from: [SOURCES.md](SOURCES.md).

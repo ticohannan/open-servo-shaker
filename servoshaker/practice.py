@@ -1,0 +1,56 @@
+# Copyright (c) 2026, Tico Hannan. BSD 3-Clause License, see LICENSE.
+"""A made-up swing whose content is known, for trying the checks without hardware."""
+
+from __future__ import annotations
+
+import numpy as np
+
+from .kinematics import expected
+
+
+def make_swing(radius_m: float = 0.10, amplitude_deg: float = 5.0, frequency_hz: float = 5.0, seconds: float = 20.0,
+               plane: str = "horizontal", follow: float = 0.9, lag_s: float = 0.03, camera_late_s: float = 0.06,
+               acc_scale: float = 1.0, sensor_hz: float = 480.0, camera_fps: float = 60.0, update_hz: float = 299.985,
+               log_every: int = 3, us_per_deg: float = 2000.0 / 180.0, seed: int = 0) -> dict:
+    """A swing as the sensors, a camera and the controller would record it.
+
+    The arm reaches ``follow`` times the commanded amplitude and lags the command by ``lag_s`` (as a
+    servo does); the accelerometer reads ``acc_scale`` times the truth; the camera's times are
+    ``camera_late_s`` late. Sensor axes: x outward along the arm, y in the direction of swing, z along
+    the shaft. Every array is marked made-up by the key ``simulated``.
+
+    Returns ``imu`` (``t``, ``acc_g``, ``gyro_dps``), ``accelerometer`` (``t``, ``acc_g``), ``camera``
+    (``t``, ``x_px``, ``y_px``), ``log`` (the controller's text, with a 12-bit shaft sensor) and ``truth``.
+    """
+    rng = np.random.default_rng(seed)
+    swing_deg, phase = follow * amplitude_deg, -2 * np.pi * frequency_hz * lag_s
+    truth = {"radius_m": radius_m, "commanded_deg": amplitude_deg, "swing_deg": swing_deg, "frequency_hz": frequency_hz,
+             "plane": plane, "follow": follow, "lag_s": lag_s, "camera_late_s": camera_late_s, "acc_scale": acc_scale,
+             "pivot_px": (320.0, 40.0), "radius_px": 220.0, "seconds": seconds}
+
+    t = np.arange(int(seconds * sensor_hz)) / sensor_hz
+    m = expected(t, radius_m, swing_deg, frequency_hz, plane, phase)
+    xyz = np.stack([m["radial_g"], m["tangential_g"], m["axial_g"]], axis=1)
+    gyro = np.stack([np.zeros_like(t), np.zeros_like(t), m["rate_dps"]], axis=1)
+    imu = {"t": t, "acc_g": xyz + 0.002 * rng.standard_normal(xyz.shape), "gyro_dps": gyro + 0.05 * rng.standard_normal(gyro.shape)}
+    accelerometer = {"t": t, "acc_g": acc_scale * xyz + 0.001 * rng.standard_normal(xyz.shape)}
+
+    tc = np.arange(int(seconds * camera_fps)) / camera_fps
+    theta = np.radians(expected(tc, radius_m, swing_deg, frequency_hz, plane, phase)["angle_deg"])
+    camera = {"t": tc + camera_late_s, "x_px": truth["pivot_px"][0] + truth["radius_px"] * np.sin(theta) + 0.1 * rng.standard_normal(len(tc)),
+              "y_px": truth["pivot_px"][1] + truth["radius_px"] * np.cos(theta) + 0.1 * rng.standard_normal(len(tc))}
+
+    k0 = 1500
+    k = np.arange(0, int(seconds * update_hz), log_every)
+    tk = k / update_hz
+    ramp = np.clip(np.minimum(tk * frequency_hz, (seconds - tk) * frequency_hz), 0.0, 1.0)
+    cmd = ramp * amplitude_deg * np.sin(2 * np.pi * frequency_hz * tk)
+    arm = ramp * swing_deg * np.sin(2 * np.pi * frequency_hz * tk + phase)
+    raw = np.round((2048 + arm * 4096 / 360.0) % 4096).astype(int)
+    lines = [f"# open-servo-shaker 0.1 board=practice update_hz={update_hz:.4f} us_per_deg={us_per_deg:.3f} angle=as5600",
+             f"# swing {amplitude_deg:.2f} deg at {frequency_hz:.4f} Hz for {seconds:.1f} s, k0={k0} every={log_every}",
+             "k,cmd_deg,pulse_us,angle_raw"]
+    lines += [f"{k0 + a},{b:.3f},{1500 + us_per_deg * b:.1f},{c}" for a, b, c in zip(k, cmd, raw)]
+    lines.append(f"# done k={k0 + int(seconds * update_hz)}")
+    return {"simulated": True, "imu": imu, "accelerometer": accelerometer, "camera": camera, "log": "\n".join(lines) + "\n",
+            "truth": truth}

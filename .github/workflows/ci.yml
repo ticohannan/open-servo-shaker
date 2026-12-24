@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    name: host
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e .[test]
+      - name: Tests
+        run: python -m pytest -q
+
+  firmware:
+    name: firmware
+    runs-on: ubuntu-latest
+    env:
+      TEENSY_INDEX: https://www.pjrc.com/teensy/package_teensy_index.json
+      TEENSY_CORE: teensy:avr@1.62.0
+      AVR_CORE: arduino:avr@1.8.6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.arduino15
+          key: arduino15-${{ runner.os }}-avr-1.8.6-teensy-1.62.0
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install cores
+        run: |
+          arduino-cli core update-index --additional-urls "$TEENSY_INDEX"
+          arduino-cli core install "$AVR_CORE"
+          arduino-cli core install "$TEENSY_CORE" --additional-urls "$TEENSY_INDEX"
+      - name: Compile for every board and angle sensor
+        run: |
+          status=0
+          for board in arduino:avr:mega arduino:avr:uno teensy:avr:teensy41; do
+            for angle in ANGLE_NONE ANGLE_ANALOG ANGLE_AS5600; do
+              echo "::group::$board $angle"
+              rm -rf build/servo_shaker && mkdir -p build && cp -r firmware/servo_shaker build/servo_shaker
+              sed -i "1i #define ANGLE_SOURCE $angle" build/servo_shaker/servo_shaker.ino
+              arduino-cli compile --fqbn "$board" --warnings all build/servo_shaker || status=1
+              echo "::endgroup::"
+            done
+          done
+          exit $status
