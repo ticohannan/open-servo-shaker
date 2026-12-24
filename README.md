@@ -2,6 +2,10 @@
 
 A hobby servo swings an arm as a sine of chosen amplitude and frequency, 0.1 to about 10 Hz. A motion sensor at a measured distance from the shaft then reads accelerations and rotation rates whose size follows from geometry, and a camera looking along the shaft sees the same swing. That is enough to check an accelerometer's or gyroscope's scale, sign, axes and timing, and a camera's tracking and delay, without a shaker table.
 
+![The rig: a grey printed stand with the servo hanging through it, an amber arm on the servo's horn with a violet adapter plate at its tip, and a green bracket holding the angle sensor over the shaft](docs/shaker.png)
+
+First layout, nothing printed yet: [parts](cad/README.md), [3D view](docs/viewer/index.html) (as a page: https://ticohannan.github.io/open-servo-shaker/viewer/ once GitHub Pages serves `docs/`), [wiring](docs/wiring.md).
+
 It is not a vibration shaker: a servo does not reach the frequencies of machinery. See [what this does not show](docs/guide.md#6-what-this-does-not-show).
 
 **State:** the Python package and the board-independent part of the firmware are tested on a PC, and the sketch compiles for the Mega 2560, the Uno and the Teensy 4.1 with each angle-sensor setting. It has not run on any board. Nothing has been built or measured yet.
@@ -42,6 +46,12 @@ result["swing_deg"], result["rows"]
 ```
 
 With hardware: follow [docs/first-run.md](docs/first-run.md). In short: wire it as in [docs/wiring.md](docs/wiring.md), load `firmware/servo_shaker/servo_shaker.ino` from the Arduino IDE, open the serial monitor at 115200 and send `swing 5 0.5 10`; then `python -m servoshaker run --port <port> --out runs/first` runs a table of swings and reports how the arm followed. Read [the guide](docs/guide.md) first: the arm moves fast, and a DS3235 does not let go when the pulses stop.
+
+## Wiring
+
+![Wiring for an Arduino Mega 2560: servo on its own supply through a switch and a fuse, signal on D11, common ground, encoder on D20 and D21](docs/wiring.svg)
+
+The servo runs from its own supply, never from the board. Pins for the Uno and the Teensy 4.1, and the reasons: [docs/wiring.md](docs/wiring.md).
 
 ## The idea in one table
 

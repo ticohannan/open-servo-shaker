@@ -1,0 +1,105 @@
+{
+ "name": "adapter_plate_1in",
+ "units": "mm",
+ "params": {
+  "pad": 32.0,
+  "adapter_t": 3.0,
+  "tip_pitch": 10.0,
+  "tip_hole_s": 20.32,
+  "m3_clear": 3.4,
+  "m25_clear": 2.9
+ },
+ "features": [
+  {
+   "id": "plate",
+   "op": "extrude",
+   "depth": "adapter_t",
+   "profile": {
+    "rect": {
+     "w": "pad",
+     "h": "pad",
+     "cx": 0,
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "grid_holes",
+   "op": "cut",
+   "plane": {
+    "z": "adapter_t"
+   },
+   "depth": "adapter_t",
+   "dir": "-z",
+   "profile": [
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": "1*tip_pitch",
+      "cy": "0*tip_pitch"
+     }
+    },
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": "-1*tip_pitch",
+      "cy": "0*tip_pitch"
+     }
+    },
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": "0*tip_pitch",
+      "cy": "1*tip_pitch"
+     }
+    },
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": "0*tip_pitch",
+      "cy": "-1*tip_pitch"
+     }
+    }
+   ]
+  },
+  {
+   "id": "board_holes",
+   "op": "cut",
+   "plane": {
+    "z": "adapter_t"
+   },
+   "depth": "adapter_t",
+   "dir": "-z",
+   "profile": [
+    {
+     "circle": {
+      "d": "m25_clear",
+      "cx": "1*tip_hole_s/2",
+      "cy": "1*tip_hole_s/2"
+     }
+    },
+    {
+     "circle": {
+      "d": "m25_clear",
+      "cx": "1*tip_hole_s/2",
+      "cy": "-1*tip_hole_s/2"
+     }
+    },
+    {
+     "circle": {
+      "d": "m25_clear",
+      "cx": "-1*tip_hole_s/2",
+      "cy": "1*tip_hole_s/2"
+     }
+    },
+    {
+     "circle": {
+      "d": "m25_clear",
+      "cx": "-1*tip_hole_s/2",
+      "cy": "-1*tip_hole_s/2"
+     }
+    }
+   ]
+  }
+ ]
+}

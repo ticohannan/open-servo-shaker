@@ -1,7 +1,7 @@
 {
  "name": "shaker_100",
  "base_plane": "front",
- "components": 5,
+ "components": 6,
  "mates": [
   {
    "component": "stand",
@@ -64,6 +64,37 @@
    "type": "distance",
    "distance_mm": 66.0,
    "expr": "TOP + BOOM_Z"
+  },
+  {
+   "component": "adapter",
+   "ref": "stand",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 100.0,
+   "expr": "RADIUS"
+  },
+  {
+   "component": "adapter",
+   "ref": "stand",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "adapter",
+   "ref": "stand",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 72.0,
+   "expr": "TOP + BOOM_Z + BOOM_T"
   },
   {
    "component": "bracket",
@@ -130,7 +161,9 @@
     "TOP": 48.0,
     "BOOM_Z": 18.0,
     "CHIP_Z": 30.5,
-    "SERVO_Z": 20.0
+    "SERVO_Z": 20.0,
+    "RADIUS": 100.0,
+    "BOOM_T": 6.0
    },
    "offsets": {
     "stand": [
@@ -148,6 +181,11 @@
      0.0,
      66.0
     ],
+    "adapter": [
+     100.0,
+     0.0,
+     72.0
+    ],
     "bracket": [
      0.0,
      0.0,
@@ -162,7 +200,8 @@
    "volumes": {
     "stand": 98059.422,
     "servo": 34124.115,
-    "boom": 15990.555,
+    "boom": 17043.708,
+    "adapter": 2883.787,
     "bracket": 32863.934,
     "board": 876.4
    },

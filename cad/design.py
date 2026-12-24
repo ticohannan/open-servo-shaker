@@ -48,7 +48,7 @@ BOUGHT = {
     "board_hole_dy": (17.0, "assumed", "spacing of the module's mounting holes across"),
     "chip_h": (1.5, "assumed", "height of the chip above the board"),
     # sensor board at the arm's tip
-    "tip_hole_s": (20.32, "assumed", "square hole spacing of a 1 x 1 inch sensor board"),
+    "tip_hole_s": (20.32, "assumed", "square hole spacing of a 1 x 1 inch sensor board, for its adapter plate"),
 }
 
 # Choices (not measurements).
@@ -62,6 +62,9 @@ CHOICE = {
     "plate_l": 116.0, "plate_w": 64.0, "plate_t": 6.0,
     "leg_h": 42.0, "leg_t": 8.0, "foot_l": 22.0, "foot_t": 6.0,
     "neck_w": 28.0, "neck_t": 6.0, "post_l": 20.0, "post_x": -52.0, "foot_w": 48.0, "neck_foot_t": 5.0,
+    "tip_pitch": 10.0,      # the tip's grid of M3 holes: 3 x 3, for adapter plates
+    "tip_pad": 32.0,
+    "adapter_t": 3.0,
     "m3_clear": 3.4,        # ISO 273 normal fit
     "m25_clear": 2.9,
     "m6_clear": 6.6,
@@ -104,16 +107,18 @@ def stand() -> dict:
 
 
 def boom(name: str, radius: float) -> dict:
-    """The arm: a flat bar bolted on the horn, wide side along the swing, a square pad for the sensor
-    board at its tip, and a boss over the shaft that holds the encoder's magnet on the axis."""
+    """The arm: a flat bar bolted on the horn, wide side along the swing, a boss over the shaft that
+    holds the encoder's magnet on the axis, and at its tip a square pad with a 3 x 3 grid of M3 holes.
+    A sensor never bolts to the arm itself: it sits on an adapter plate that picks up the grid, so a
+    new sensor needs a new plate and the arm stays as it is. The grid's middle hole is at the radius."""
     v = V
-    pad = v["tip_hole_s"] + 7.0
     horn = [{"circle": {"d": "m3_clear", "cx": f"{c}*horn_bolt_circle/2", "cy": f"{s}*horn_bolt_circle/2"}} for c, s in ((1, 0), (-1, 0), (0, 1), (0, -1))]
-    tip = [{"circle": {"d": "m25_clear", "cx": f"radius + {s}*tip_hole_s/2", "cy": f"{t}*tip_hole_s/2"}} for s in (1, -1) for t in (1, -1)]
+    grid = [{"circle": {"d": "m3_clear", "cx": "radius - tip_pitch", "cy": "-tip_pitch"},
+             "pattern": {"grid": {"nx": 3, "ny": 3, "dx": "tip_pitch", "dy": "tip_pitch"}}}]
     return {"name": name, "units": "mm",
-            "params": {"radius": radius, "boom_w": v["boom_w"], "boom_t": v["boom_t"], "boom_back": v["boom_back"], "pad": pad,
-                       "horn_bolt_circle": v["horn_bolt_circle"], "m3_clear": v["m3_clear"], "m25_clear": v["m25_clear"],
-                       "tip_hole_s": v["tip_hole_s"], "boss_d": v["magnet_d"] + 2.4, "boss_h": v["boss_h"],
+            "params": {"radius": radius, "boom_w": v["boom_w"], "boom_t": v["boom_t"], "boom_back": v["boom_back"], "pad": v["tip_pad"],
+                       "horn_bolt_circle": v["horn_bolt_circle"], "m3_clear": v["m3_clear"], "tip_pitch": v["tip_pitch"],
+                       "boss_d": v["magnet_d"] + 2.4, "boss_h": v["boss_h"],
                        "magnet_d": v["magnet_d"], "magnet_fit": 0.1, "magnet_t": v["magnet_t"],
                        "head_d": v["horn_screw_head_d"] + 0.8, "head_h": v["horn_screw_head_h"] + 0.5},
             "features": [
@@ -125,7 +130,25 @@ def boom(name: str, radius: float) -> dict:
                  "profile": {"circle": {"d": "magnet_d + magnet_fit", "cx": 0, "cy": 0}}},
                 {"id": "screw_recess", "op": "cut", "plane": {"z": 0}, "depth": "head_h", "dir": "+z", "profile": {"circle": {"d": "head_d", "cx": 0, "cy": 0}}},
                 {"id": "horn_holes", "op": "cut", "plane": {"z": "boom_t"}, "depth": "boom_t", "dir": "-z", "profile": horn},
-                {"id": "tip_holes", "op": "cut", "plane": {"z": "boom_t"}, "depth": "boom_t", "dir": "-z", "profile": tip},
+                {"id": "tip_grid", "op": "cut", "plane": {"z": "boom_t"}, "depth": "boom_t", "dir": "-z", "profile": grid},
+            ]}
+
+
+def adapter_plate() -> dict:
+    """An adapter for a 1 x 1 inch sensor board: a plate that bolts to four holes of the arm's grid (the
+    middles of its sides) and carries the board on its own four holes. Its middle is over the grid's
+    middle hole, so the sensor's chip can sit at the radius. The pattern for other sensors: copy this
+    function, keep the four grid holes, change the rest."""
+    v = V
+    grid = [{"circle": {"d": "m3_clear", "cx": f"{c}*tip_pitch", "cy": f"{s}*tip_pitch"}} for c, s in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+    board = [{"circle": {"d": "m25_clear", "cx": f"{c}*tip_hole_s/2", "cy": f"{s}*tip_hole_s/2"}} for c in (1, -1) for s in (1, -1)]
+    return {"name": "adapter_plate_1in", "units": "mm",
+            "params": {"pad": v["tip_pad"], "adapter_t": v["adapter_t"], "tip_pitch": v["tip_pitch"], "tip_hole_s": v["tip_hole_s"],
+                       "m3_clear": v["m3_clear"], "m25_clear": v["m25_clear"]},
+            "features": [
+                {"id": "plate", "op": "extrude", "depth": "adapter_t", "profile": {"rect": {"w": "pad", "h": "pad", "cx": 0, "cy": 0}}},
+                {"id": "grid_holes", "op": "cut", "plane": {"z": "adapter_t"}, "depth": "adapter_t", "dir": "-z", "profile": grid},
+                {"id": "board_holes", "op": "cut", "plane": {"z": "adapter_t"}, "depth": "adapter_t", "dir": "-z", "profile": board},
             ]}
 
 
@@ -187,29 +210,31 @@ def board_stub() -> dict:
             ]}
 
 
-def assembly(name: str, boom_part: str) -> dict:
+def assembly(name: str, boom_part: str, radius: float) -> dict:
     v, lv = V, levels()
     top = v["leg_h"] + v["plate_t"]                      # the stand's top face
     return {"name": name, "kind": "assembly",
-            "params": {"TOP": top, "BOOM_Z": lv["boom_z"], "CHIP_Z": lv["chip_face"], "SERVO_Z": top - v["below_tab"]},
+            "params": {"TOP": top, "BOOM_Z": lv["boom_z"], "CHIP_Z": lv["chip_face"], "SERVO_Z": top - v["below_tab"],
+                       "RADIUS": radius, "BOOM_T": v["boom_t"]},
             "components": [
                 {"id": "stand", "part": "stand", "fixed": True},
                 {"id": "servo", "part": "servo_stub", "ref": "stand", "at": [0, 0, "SERVO_Z"], "color": "#4060C0"},
                 {"id": "boom", "part": boom_part, "ref": "stand", "at": [0, 0, "TOP + BOOM_Z"], "color": "#E0A030"},
+                {"id": "adapter", "part": "adapter_plate_1in", "ref": "stand", "at": ["RADIUS", 0, "TOP + BOOM_Z + BOOM_T"], "color": "#8060B0"},
                 {"id": "bracket", "part": "encoder_bracket", "ref": "stand", "at": [0, 0, "TOP"], "color": "#50A060"},
                 {"id": "board", "part": "board_stub", "ref": "stand", "at": [0, 0, "TOP + CHIP_Z"], "color": "#C04040"},
             ],
-            "explode": [{"components": ["boom"], "move": [0, 0, 25]}, {"components": ["bracket", "board"], "move": [-30, 0, 45]}]}
+            "explode": [{"components": ["boom"], "move": [0, 0, 25]}, {"components": ["adapter"], "move": [0, 0, 45]}, {"components": ["bracket", "board"], "move": [-30, 0, 45]}]}
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("*.json"):
         old.unlink()
-    specs = [stand(), boom("boom_100", V["radius"]), boom("boom_050", 50.0), encoder_bracket(), servo_stub(), board_stub()]
+    specs = [stand(), boom("boom_100", V["radius"]), boom("boom_050", 50.0), adapter_plate(), encoder_bracket(), servo_stub(), board_stub()]
     for spec in specs:
         (OUT / f"{spec['name']}.json").write_text(json.dumps(spec, indent=1) + "\n", encoding="utf-8")
-    for asm in (assembly("shaker_100", "boom_100"), assembly("shaker_050", "boom_050")):
+    for asm in (assembly("shaker_100", "boom_100", V["radius"]), assembly("shaker_050", "boom_050", 50.0)):
         (OUT / f"{asm['name']}.asm.json").write_text(json.dumps(asm, indent=1) + "\n", encoding="utf-8")
     rows = ["# Dimensions of bought parts", "",
             "Written by `design.py` from its table. Measure every row marked *assumed* with a caliper before printing,",

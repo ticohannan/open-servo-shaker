@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>open-servo-shaker, 3D view</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* layout: one column, 3D stage first, then the wiring figure and two reference tables */
+:root{--bg:#f3f5f7;--panel:#ffffff;--ink:#1c2530;--muted:#5b6876;--line:#cfd6dd;--accent:#b86a00;--warn:#a23a2a;
+--display:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171c;--panel:#1a2128;--ink:#e4e9ee;--muted:#93a0ad;--line:#303a44;--accent:#f0a030;--warn:#f08a78;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12171c;--panel:#1a2128;--ink:#e4e9ee;--muted:#93a0ad;--line:#303a44;--accent:#f0a030;--warn:#f08a78;color-scheme:dark}
+html,body{margin:0}body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--display)}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 56px;display:grid;gap:32px}
+h1{font-size:1.6rem;font-weight:600;margin:0 0 4px;text-wrap:balance}h2{font-size:1.15rem;font-weight:600;margin:0 0 8px;text-wrap:balance}
+p{margin:0;max-width:65ch}a{color:var(--accent)}.muted{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>open-servo-shaker</h1>
+<p class="muted">First layout of the printed parts. Nothing has been printed, and most sizes of the bought parts are placeholders: <a href="https://github.com/ticohannan/open-servo-shaker/blob/main/cad/MEASURE.md">cad/MEASURE.md</a>. <a href="https://github.com/ticohannan/open-servo-shaker">Repository</a>.</p>
+</header>
+
+<style>
+#stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#view{display:block;width:100%;height:min(62vh,520px);touch-action:none;cursor:grab}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);font-size:.9rem}
+.bar button{font:500 .9rem var(--display);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer}
+.bar button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.bar button:focus-visible,.bar label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.bar label{display:flex;gap:6px;align-items:center}.sw{width:11px;height:11px;border-radius:2px;display:inline-block}
+#hint{position:absolute;left:12px;top:10px;font:400 .8rem var(--mono);color:var(--muted);pointer-events:none}
+</style>
+<section aria-labelledby="h-3d">
+<h2 id="h-3d">The rig, 100 mm arm</h2>
+<div id="stage">
+<canvas id="view" aria-label="3D view of the stand, servo, arm, encoder bracket and encoder board"></canvas>
+<div id="hint">drag to turn · scroll or pinch to zoom · right-drag to pan</div>
+<div class="bar">
+<button id="swing" type="button" aria-pressed="false">Swing the arm ±30°</button>
+<button id="explode" type="button" aria-pressed="false">Pull the parts apart</button>
+<button id="side" type="button" aria-pressed="false">Lay it on its side (shaft horizontal)</button>
+<span id="legend" style="display:flex;flex-wrap:wrap;gap:6px 14px"></span>
+</div>
+</div>
+<p class="muted" style="margin-top:8px">Grey stand, printed in one piece: the servo hangs through its top. Amber arm bolted on the horn, with a 3 × 3 grid of M3 holes at its tip and a boss over the shaft that holds the magnet. Violet adapter plate on the grid, here for a 1 inch sensor board: another sensor gets another plate. Green bracket reaching over the shaft from behind, carrying the red encoder board chip-down, 1.5 mm above the magnet.</p>
+</section>
+
+<style>
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto}
+figure svg{display:block;min-width:760px;width:100%;height:auto;font-family:var(--mono)}
+figcaption{font-size:.9rem;color:var(--muted);margin-top:8px;max-width:75ch}
+</style>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(async function () {
+  const names = {stand: "stand", servo: "servo", boom: "arm", adapter: "adapter plate", bracket: "encoder bracket", board: "encoder board"};
+  const canvas = document.getElementById("view");
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 2, 1, 4000);
+  camera.up.set(0, 0, 1);
+  camera.position.set(210, -260, 210);
+  const controls = new THREE.OrbitControls(camera, canvas);
+  controls.target.set(20, 0, 40);
+  controls.enableDamping = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x556070, 0.85));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.7);
+  sun.position.set(150, -200, 400);
+  scene.add(sun);
+  const rig = new THREE.Group();
+  scene.add(rig);
+  const arm = new THREE.Group();
+  rig.add(arm);
+
+  const parts = {};
+  const meshes = await (await fetch("mesh.json")).json();
+  const legend = document.getElementById("legend");
+  for (const m of meshes) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(m.v, 3));
+    g.setIndex(m.f);
+    const flat = g.toNonIndexed();
+    flat.computeVertexNormals();
+    const color = m.id === "stand" ? "#9aa4b0" : m.color;
+    const mesh = new THREE.Mesh(flat, new THREE.MeshStandardMaterial({color, roughness: 0.75, metalness: 0.05, flatShading: true}));
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(flat, 25), new THREE.LineBasicMaterial({color: 0x20262c, transparent: true, opacity: 0.45}));
+    const group = new THREE.Group();
+    group.add(mesh, edges);
+    group.position.set(m.at[0], m.at[1], m.at[2]);
+    group.userData.at = m.at;
+    const holder = m.id === "boom" || m.id === "adapter" ? arm : rig;      // what turns with the shaft
+    holder.add(group);
+    parts[m.id] = group;
+    const label = document.createElement("label");
+    label.innerHTML = '<input type="checkbox" checked id="show-' + m.id + '"><span class="sw" style="background:' + color + '"></span>' + names[m.id];
+    label.querySelector("input").addEventListener("change", e => { group.visible = e.target.checked; });
+    legend.appendChild(label);
+  }
+
+  const state = {swing: false, explode: 0, explodeTo: 0, side: 0, sideTo: 0};
+  function toggle(id, key) {
+    const b = document.getElementById(id);
+    b.addEventListener("click", () => {
+      const on = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", on);
+      if (key === "swing") state.swing = on; else state[key + "To"] = on ? 1 : 0;
+    });
+  }
+  toggle("swing", "swing"); toggle("explode", "explode"); toggle("side", "side");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function size() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  addEventListener("resize", size);
+  size();
+
+  let angle = 0;
+  function frame(ms) {
+    for (const k of ["explode", "side"]) state[k] = still ? state[k + "To"] : state[k] + (state[k + "To"] - state[k]) * 0.12;
+    const target = state.swing ? 30 * Math.sin(ms / 1000 * 2 * Math.PI * 0.5) : 0;
+    angle = still && state.swing ? 30 : angle + (target - angle) * (state.swing ? 1 : 0.15);
+    arm.rotation.z = angle * Math.PI / 180;
+    if (parts.boom) parts.boom.position.z = parts.boom.userData.at[2] + 25 * state.explode;
+    if (parts.adapter) parts.adapter.position.z = parts.adapter.userData.at[2] + 45 * state.explode;
+    for (const id of ["bracket", "board"]) if (parts[id]) {
+      parts[id].position.x = parts[id].userData.at[0] - 30 * state.explode;
+      parts[id].position.z = parts[id].userData.at[2] + 45 * state.explode;
+    }
+    rig.rotation.x = -Math.PI / 2 * state.side;        // onto its long side: the shaft lies level
+    rig.position.z = 32 * state.side;
+    controls.update();
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

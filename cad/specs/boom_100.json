@@ -6,11 +6,10 @@
   "boom_w": 20.0,
   "boom_t": 6.0,
   "boom_back": 12.0,
-  "pad": 27.32,
+  "pad": 32.0,
   "horn_bolt_circle": 14.0,
   "m3_clear": 3.4,
-  "m25_clear": 2.9,
-  "tip_hole_s": 20.32,
+  "tip_pitch": 10.0,
   "boss_d": 8.4,
   "boss_h": 5.0,
   "magnet_d": 6.0,
@@ -133,7 +132,7 @@
    ]
   },
   {
-   "id": "tip_holes",
+   "id": "tip_grid",
    "op": "cut",
    "plane": {
     "z": "boom_t"
@@ -143,30 +142,17 @@
    "profile": [
     {
      "circle": {
-      "d": "m25_clear",
-      "cx": "radius + 1*tip_hole_s/2",
-      "cy": "1*tip_hole_s/2"
-     }
-    },
-    {
-     "circle": {
-      "d": "m25_clear",
-      "cx": "radius + 1*tip_hole_s/2",
-      "cy": "-1*tip_hole_s/2"
-     }
-    },
-    {
-     "circle": {
-      "d": "m25_clear",
-      "cx": "radius + -1*tip_hole_s/2",
-      "cy": "1*tip_hole_s/2"
-     }
-    },
-    {
-     "circle": {
-      "d": "m25_clear",
-      "cx": "radius + -1*tip_hole_s/2",
-      "cy": "-1*tip_hole_s/2"
+      "d": "m3_clear",
+      "cx": "radius - tip_pitch",
+      "cy": "-tip_pitch"
+     },
+     "pattern": {
+      "grid": {
+       "nx": 3,
+       "ny": 3,
+       "dx": "tip_pitch",
+       "dy": "tip_pitch"
+      }
      }
     }
    ]

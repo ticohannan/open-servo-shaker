@@ -25,7 +25,7 @@ put the value in `design.py` and run it again.
 | `board_t` | 1.6 | *assumed* | board thickness |
 | `board_hole_dy` | 17 | *assumed* | spacing of the module's mounting holes across |
 | `chip_h` | 1.5 | *assumed* | height of the chip above the board |
-| `tip_hole_s` | 20.32 | *assumed* | square hole spacing of a 1 x 1 inch sensor board |
+| `tip_hole_s` | 20.32 | *assumed* | square hole spacing of a 1 x 1 inch sensor board, for its adapter plate |
 
 Heights above the stand's top face that follow from these (*calculated*):
 

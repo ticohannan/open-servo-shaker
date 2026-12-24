@@ -5,7 +5,9 @@
   "TOP": 48.0,
   "BOOM_Z": 18.0,
   "CHIP_Z": 30.5,
-  "SERVO_Z": 20.0
+  "SERVO_Z": 20.0,
+  "RADIUS": 50.0,
+  "BOOM_T": 6.0
  },
  "components": [
   {
@@ -34,6 +36,17 @@
     "TOP + BOOM_Z"
    ],
    "color": "#E0A030"
+  },
+  {
+   "id": "adapter",
+   "part": "adapter_plate_1in",
+   "ref": "stand",
+   "at": [
+    "RADIUS",
+    0,
+    "TOP + BOOM_Z + BOOM_T"
+   ],
+   "color": "#8060B0"
   },
   {
    "id": "bracket",
@@ -67,6 +80,16 @@
     0,
     0,
     25
+   ]
+  },
+  {
+   "components": [
+    "adapter"
+   ],
+   "move": [
+    0,
+    0,
+    45
    ]
   },
   {
