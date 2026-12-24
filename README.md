@@ -4,14 +4,14 @@ A hobby servo swings an arm as a sine of chosen amplitude and frequency, 0.1 to 
 
 It is not a vibration shaker: a servo does not reach the frequencies of machinery. See [what this does not show](docs/guide.md#6-what-this-does-not-show).
 
-**State:** the Python package and the board-independent part of the firmware are tested on a PC. The sketch has been compiled for the Mega 2560 and the Uno; it has not been compiled for the Teensy 4.1 and has not run on any board. Nothing has been built or measured yet.
+**State:** the Python package and the board-independent part of the firmware are tested on a PC, and the sketch compiles for the Mega 2560, the Uno and the Teensy 4.1 with each angle-sensor setting. It has not run on any board. Nothing has been built or measured yet.
 
 ## What is here
 
 | Part | Where | What it does |
 | --- | --- | --- |
 | Firmware | `firmware/servo_shaker/` | One sketch for an Arduino Mega 2560 (or Uno) and a Teensy 4.1. Swings the servo with pulses 300 times a second in steps of 0.5 µs or finer, and prints the commanded angle and, with a sensor on the shaft, the measured one |
-| Python package | `servoshaker/` | What a sensor on the arm should read; checks that set measurements beside that; the servo's gain and lag from the controller's log. Takes plain arrays; needs only numpy |
+| Python package | `servoshaker/` | What a sensor on the arm should read; checks that set measurements beside that; the servo's gain and lag from the controller's log or from a video; first estimates of the arm's bending frequency. Takes plain arrays; needs only numpy |
 | Guide | [docs/guide.md](docs/guide.md) | Formulas, operating points, how to use the sketch and the checks |
 | Wiring | [docs/wiring.md](docs/wiring.md) | Supply, fuse, switch, pins for each board |
 | Angle sensor | [docs/angle-sensing.md](docs/angle-sensing.md) | Ways to measure the shaft's real angle, and which the firmware reads |

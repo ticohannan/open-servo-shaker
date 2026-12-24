@@ -20,6 +20,7 @@
 //   slope <us_per_deg>                               pulse width per degree, after measuring it (docs/guide.md)
 //   log <n>                                          print every n-th pulse while swinging (default 3)
 //   flash                                            light the sync LED for 0.1 s and print the k it began at
+//                                                    (it also lights by itself from a swing's first pulse and from its end)
 //   status                                           print the first line again
 // While it swings it prints: k,cmd_deg,pulse_us,angle_raw
 //   k          servo pulses since the board started; time is k / update_hz on this board's clock
@@ -41,8 +42,8 @@
 
 #if ANGLE_SOURCE == ANGLE_AS5600
 #include <Wire.h>
-const uint8_t AS5600_ADDRESS = 0x36;      // assumed until checked against the ams OSRAM AS5600 data sheet,
-const uint8_t AS5600_RAW_ANGLE = 0x0C;    // as is this register: 12 bits in two bytes, high byte first
+const uint8_t AS5600_ADDRESS = 0x36;      // documented: ams AS5600 data sheet v1-06, as is the raw angle's
+const uint8_t AS5600_RAW_ANGLE = 0x0C;    // register: bits 11 to 8 at 0x0C, bits 7 to 0 at 0x0D
 #endif
 
 #define SHAKER_VERSION "0.1"
@@ -175,7 +176,7 @@ void loop() {
     Serial.println(angle);
   }
   if (core.takeDone()) {
-    Serial.print(F("# done k="));
+    Serial.print(F("# done k="));               // the LED lights again from this k
     Serial.println(core.k());
   }
 }

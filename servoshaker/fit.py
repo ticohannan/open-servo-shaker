@@ -53,3 +53,30 @@ def time_offset_ms(phase_a_rad: float, phase_b_rad: float, frequency_hz: float) 
     to agree within half a period."""
     diff = (phase_b_rad - phase_a_rad + np.pi) % (2 * np.pi) - np.pi
     return float(diff / (2 * np.pi * frequency_hz) * 1000.0)
+
+
+def flash_edges(t, brightness, gap_s: float = 0.5) -> list:
+    """The times at which a light came on, from its brightness in each frame of a video (the mean of
+    the pixels around the sync LED).
+
+    The first frame that is brighter than dark caught the light for part of its exposure; how bright it
+    is against a fully lit frame says for what share, and the light is placed that share of a frame
+    period before the frame's time. This is exact for a camera that exposes for the whole frame period
+    and stamps a frame at the end of its exposure; a shorter exposure or another stamp moves the answer
+    by up to one frame period, which is the uncertainty to carry. Flashes closer than ``gap_s`` to the
+    one before are dropped."""
+    t, b = np.asarray(t, dtype=float), np.asarray(brightness, dtype=float)
+    if len(t) < 4 or np.ptp(b) <= 0:
+        return []
+    low, high = np.percentile(b, 10), np.percentile(b, 99.5)
+    if high - low < 6 * np.std(b[b <= np.percentile(b, 50)]) or high <= low:
+        return []
+    level = (b - low) / (high - low)
+    out = []
+    for i in np.flatnonzero((level[:-1] < 0.15) & (level[1:] >= 0.15)) + 1:
+        # this frame's share of light, plus the frame before when that one caught the very start
+        share = float(np.clip(level[i], 0.0, 1.0) + np.clip(level[i - 1], 0.0, 1.0))
+        at = float(t[i] - share * (t[i] - t[i - 1]))
+        if not out or at - out[-1] >= gap_s:
+            out.append(at)
+    return out

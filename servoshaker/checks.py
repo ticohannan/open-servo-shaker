@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .fit import find_frequency, fit_circle, harmonics, time_offset_ms
+from .fit import find_frequency, fit_circle, flash_edges, harmonics, time_offset_ms
 from .kinematics import expected, pendulum_hz
 
 
@@ -104,30 +104,50 @@ def check_accelerometer(t, acc_g, radius_m: float, swing_deg: float, frequency_h
             "radius_m": radius_m, "plane": plane}
 
 
-def tag_swing(t, x_px, y_px, frequency_hz: float, radius_m: float | None = None, fixed: bool = False) -> dict:
+def tag_swing(t, x_px, y_px, frequency_hz: float, radius_m: float | None = None, fixed: bool = False, pivot_px=None) -> dict:
     """The swing as a camera saw it, from the picture positions of a mark on the arm (an AprilTag's centre).
 
     The positions lie on an arc; a circle through them gives the pivot and the radius in pixels, and
     the angle about the pivot against time gives the swing's frequency, amplitude and phase. The camera
-    has to look along the shaft, or the arc is foreshortened and the amplitude comes out wrong. Returns
-    ``frequency_hz``, ``swing_deg``, ``phase_rad`` (counted from t = 0), ``centre_deg``, ``pivot_px``,
-    ``radius_px``, ``frames``, ``residual_deg`` (how far the angle strays from a sine with its second and
-    third orders) and, with ``radius_m``, ``px_per_m``. ``fixed`` keeps ``frequency_hz`` as given, for
-    comparing phases with a fit made elsewhere at that frequency.
+    has to look along the shaft, or the arc is foreshortened and the amplitude comes out wrong.
+
+    A short arc does not fix its own circle: below about ±15 degrees give ``pivot_px``, the shaft's
+    place in the picture, found once from a wide slow sweep (``fit.fit_circle`` over the mark's positions
+    while the arm goes from ``to -40`` to ``to 40``) with the camera left where it is. Or skip positions
+    altogether and fit the tag's own rotation with ``angle_swing``.
+
+    Returns ``frequency_hz``, ``swing_deg``, ``phase_rad`` (counted from t = 0), ``centre_deg``,
+    ``pivot_px``, ``radius_px``, ``frames``, ``residual_deg`` (how far the angle strays from a sine with
+    its second and third orders) and, with ``radius_m``, ``px_per_m``. ``fixed`` keeps ``frequency_hz``
+    as given, for comparing phases with a fit made elsewhere at that frequency.
     """
     t, x, y = np.asarray(t, dtype=float), np.asarray(x_px, dtype=float), np.asarray(y_px, dtype=float)
     if len(t) < 16:
         raise ValueError("fewer than 16 frames with the mark in them")
-    cx, cy, r = fit_circle(x, y)
-    angle = np.unwrap(np.arctan2(x - cx, y - cy))               # from straight down in the picture
-    f = frequency_hz if fixed else find_frequency(t, angle, frequency_hz)
-    fit = harmonics(t, angle, f)
-    out = {"frequency_hz": f, "swing_deg": float(np.degrees(fit["amplitude"][0, 0])), "phase_rad": float(fit["phase_rad"][0, 0]),
-           "centre_deg": float(np.degrees(fit["mean"][0])), "pivot_px": (cx, cy), "radius_px": r, "frames": int(len(t)),
-           "residual_deg": float(np.degrees(fit["residual_rms"][0]))}
+    if pivot_px is None:
+        cx, cy, r = fit_circle(x, y)
+    else:
+        cx, cy = float(pivot_px[0]), float(pivot_px[1])
+        r = float(np.hypot(x - cx, y - cy).mean())
+    angle = np.degrees(np.unwrap(np.arctan2(x - cx, y - cy)))   # from straight down in the picture
+    out = angle_swing(t, angle, frequency_hz, fixed)
+    out.update({"pivot_px": (cx, cy), "radius_px": r})
     if radius_m:
         out["px_per_m"] = r / radius_m
     return out
+
+
+def angle_swing(t, angle_deg, frequency_hz: float, fixed: bool = False) -> dict:
+    """A sine fitted to any measured angle against time: a tag's own rotation in the picture, a shaft
+    sensor's reading, an angle found by hand. Returns ``frequency_hz``, ``swing_deg``, ``phase_rad``
+    (counted from t = 0), ``centre_deg``, ``frames`` and ``residual_deg``."""
+    t, angle = np.asarray(t, dtype=float), np.asarray(angle_deg, dtype=float)
+    if len(t) < 16:
+        raise ValueError("fewer than 16 frames with the mark in them")
+    f = frequency_hz if fixed else find_frequency(t, angle, frequency_hz)
+    fit = harmonics(t, angle, f)
+    return {"frequency_hz": f, "swing_deg": float(fit["amplitude"][0, 0]), "phase_rad": float(fit["phase_rad"][0, 0]),
+            "centre_deg": float(fit["mean"][0]), "frames": int(len(t)), "residual_deg": float(fit["residual_rms"][0])}
 
 
 def camera_offset_ms(t_gyro, rate_dps, t_camera, x_px, y_px, frequency_hz: float) -> dict:
@@ -170,3 +190,54 @@ def response(t, command_deg, angle_deg, frequency_hz: float) -> dict:
             "lag_ms": float(lag / (2 * np.pi * f) * 1000.0), "swing_deg": a_got, "commanded_deg": a_cmd,
             "third_order": float(got["amplitude"][2, 0] / a_got) if a_got else float("nan"),
             "residual_deg": float(got["residual_rms"][0])}
+
+
+def camera_response(t, led, frequency_hz: float, commanded_deg: float, seconds: float, x_px=None, y_px=None, pivot_px=None,
+                    angle_deg=None, sign: int | None = None, cycles_off: float = 1.5) -> dict:
+    """How the arm followed the command, from a video alone: a mark on the arm and the sync LED in one picture.
+
+    ``t``: frame times. ``led``: the LED's brightness in each frame. The arm's angle comes either from
+    ``angle_deg`` (the tag's own rotation in each frame) or from the mark's position ``x_px``, ``y_px``
+    with ``pivot_px`` (see ``tag_swing`` for why a small swing needs the pivot). The sketch lights the
+    LED from a swing's first pulse and again from its end, ``seconds`` later on the controller's clock
+    (``ran_s`` in the parsed log); the two flashes put the frames on that clock, whatever the camera's
+    own clock does. ``frequency_hz`` and ``commanded_deg`` are the swing as the sketch confirmed it.
+
+    Returns ``gain``, ``lag_ms``, ``lag_deg`` (positive: the arm is late), ``swing_deg``,
+    ``residual_deg``, ``frames``, ``flashes`` and ``camera_clock`` (camera seconds per controller
+    second). The lag is good to about one frame period (``fit.flash_edges``): use a high frame rate,
+    and the shaft sensor where finer is needed. A camera sees the arm from one side or the other, which
+    turns the angle's sign round: pass ``sign`` (+1 or -1, found once by holding ``to 20`` and looking
+    which way the angle went), or leave it out and the lag is taken as the smaller of the two, with
+    ``blind_to_ms`` saying what that cannot tell apart. With one flash only (a video that ends early)
+    the camera's clock is taken as right.
+    """
+    t = np.asarray(t, dtype=float)
+    flashes = flash_edges(t, led)
+    if not flashes:
+        raise ValueError("no flash of the sync LED found in the brightness given")
+    scale = 1.0
+    if len(flashes) >= 2:
+        scale = (flashes[1] - flashes[0]) / seconds
+        if abs(scale - 1.0) > 0.02:
+            raise ValueError("the two flashes are not one swing apart: wrong swing, or a flash missed")
+    on_controller = (t - flashes[0]) / scale
+    edge = cycles_off / frequency_hz
+    keep = (on_controller >= edge) & (on_controller <= seconds - edge)
+    if angle_deg is not None:
+        seen = angle_swing(on_controller[keep], np.asarray(angle_deg, dtype=float)[keep], frequency_hz, fixed=True)
+    elif x_px is not None and y_px is not None:
+        seen = tag_swing(on_controller[keep], np.asarray(x_px, dtype=float)[keep], np.asarray(y_px, dtype=float)[keep], frequency_hz,
+                         fixed=True, pivot_px=pivot_px)
+    else:
+        raise ValueError("give angle_deg, or x_px and y_px")
+    phase = seen["phase_rad"] + (np.pi if sign is not None and sign < 0 else 0.0)
+    out = {"frequency_hz": frequency_hz, "swing_deg": seen["swing_deg"], "gain": seen["swing_deg"] / commanded_deg,
+           "residual_deg": seen["residual_deg"], "frames": seen["frames"], "camera_clock": scale, "flashes": len(flashes)}
+    if sign is None:
+        lag = (-phase + np.pi / 2) % np.pi - np.pi / 2
+        out["blind_to_ms"] = 500.0 / frequency_hz
+    else:
+        lag = (-phase + np.pi) % (2 * np.pi) - np.pi
+    out["lag_deg"], out["lag_ms"] = float(np.degrees(lag)), float(lag / (2 * np.pi * frequency_hz) * 1000.0)
+    return out

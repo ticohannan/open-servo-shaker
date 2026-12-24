@@ -2,7 +2,7 @@
 
 | Here | From | Commit | Changes |
 | --- | --- | --- | --- |
-| `servoshaker/kinematics.py`, `fit.py`, `checks.py` | `host/rigkit/swingarm.py` in [ticohannan/shipboard-compute-vibration](https://github.com/ticohannan/shipboard-compute-vibration) | 0460efe | Split into three modules. The checks take plain arrays in place of that project's run files and return rows in place of pandas tables. `gyro_swing`, `response` and `swing_summary` are new |
+| `servoshaker/kinematics.py`, `fit.py`, `checks.py` | `host/rigkit/swingarm.py` in [ticohannan/shipboard-compute-vibration](https://github.com/ticohannan/shipboard-compute-vibration) | 0460efe | Split into three modules. The checks take plain arrays in place of that project's run files and return rows in place of pandas tables. `gyro_swing`, `angle_swing`, `response`, `camera_response`, `flash_edges` and `swing_summary` are new, and so is `servoshaker/boom.py` |
 | `servoshaker/practice.py` | `make_swing` in `host/rigkit/practice.py`, same repository | 0460efe | Returns arrays and the controller's log text; writes no files and no video |
 | `tests/test_kinematics.py`, `tests/test_checks.py` | `host/tests/test_swingarm.py`, same repository | 0460efe | Adapted to the functions above; tests for the log and the servo's response added |
 | `firmware/servo_shaker/` | `firmware/teensy/servo_swing/servo_swing.ino`, same repository | 0460efe | Rewritten: Mega 2560 and Uno added, pulses from a hardware timer 300 times a second, moves at limited speed, angle sensor, sync LED, a board-independent part with a PC test |

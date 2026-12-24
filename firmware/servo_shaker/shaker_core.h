@@ -25,7 +25,7 @@ struct ShakerSettings {
   float maxPeakDps = 300.0f;           // swings faster than this at their fastest are refused: 65 % of the no-load
                                        // 460 deg/s at 5 V (calculated from 0.13 s per 60 degrees, same sheet)
   float moveDps = 60.0f;               // speed of "to" and "center" moves (assumed: slow enough not to jerk the arm)
-  float ledSeconds = 0.1f;             // the sync LED is on this long from a swing's first pulse
+  float ledSeconds = 0.1f;             // the sync LED is on this long from a swing's first pulse, and again from its end
 };
 
 enum ShakerReply {
@@ -102,6 +102,7 @@ class ShakerCore {
         target_ = centre_;
         state_ = HOLD;
         done_ = true;
+        ledSteps_ = ledStepCount();     // a second flash from the step after the swing's last pulse
       } else {
         // The amplitude grows over the first cycle and shrinks over the last, so the arm is not jerked.
         float ramp = (float)n / stepsPerCycle_, tail = (float)(total_ - n) / stepsPerCycle_;

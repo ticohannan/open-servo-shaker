@@ -28,8 +28,10 @@ def parse(text: str) -> dict:
     """The log as ``{"info": {...}, "swings": [...], "notes": [...]}``.
 
     ``info``: the sketch's first line (``board``, ``update_hz``, ``us_per_deg``, ``angle``, ...). Each
-    swing: ``amplitude_deg``, ``frequency_hz``, ``seconds`` as the sketch confirmed them, ``k0``, and
-    arrays ``k``, ``t_s`` (from the swing's first pulse), ``cmd_deg``, ``pulse_us``, ``angle_raw``.
+    swing: ``amplitude_deg``, ``frequency_hz``, ``seconds`` as the sketch confirmed them, ``k0``,
+    ``k_done`` and ``ran_s`` (the pulse count at which it ended and the time it really ran; absent from a
+    log cut short), and arrays ``k``, ``t_s`` (from the swing's first pulse), ``cmd_deg``, ``pulse_us``,
+    ``angle_raw``.
     ``notes``: every other ``#`` line.
     """
     info, swings, notes, rows, current = {}, [], [], None, None
@@ -58,6 +60,10 @@ def parse(text: str) -> dict:
                 current = {"amplitude_deg": float(started[1]), "frequency_hz": float(started[2]), "seconds": float(started[3]),
                            "k0": int(pairs.get("k0", 0)), "log_every": int(pairs.get("every", 1))}
             else:
+                if current is not None and "k_done" not in current and re.match(r"#\s*done\b", line) and "k" in pairs:
+                    current["k_done"] = int(pairs["k"])
+                    rate = float(info.get("update_hz", 0) or 0)
+                    current["ran_s"] = (current["k_done"] - current["k0"]) / rate if rate else float("nan")
                 notes.append(line.lstrip("# "))
         elif current is not None and line[0].isdigit():
             parts = line.split(",")

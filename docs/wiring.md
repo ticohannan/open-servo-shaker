@@ -51,6 +51,19 @@ The pins are set in `firmware/servo_shaker/board.h`.
 
 - Measure r from the shaft's axis to the sensor chip, not to the board's edge: every acceleration scales with it.
 - A stiff, light arm (aluminium bar or tube, or a printed beam) on a metal servo horn that clamps the spline. Play between horn and shaft is crossed at every reversal: in an arm joint with these servos it measured 1.6 to 1.8° (*measured* with a camera, horn and bracket included; rot3u-finalproject, `studies/arm-precision/docs/observations.md`, 2026-12-08).
-- The arm's first bending frequency has to sit well above the swing, or the sensor reads the arm ringing. A short boom is stiffer.
+- The arm's first bending frequency has to sit well above the swing, or the sensor reads the arm ringing: ten times the highest swing frequency is a common margin (*assumed*), so 100 Hz for a 10 Hz swing. `servoshaker.boom` gives first estimates for a solid rectangular bar clamped at the horn with the sensor as a point mass at its end. With a 30 g sensor and cable (*assumed*), all *calculated* from handbook stiffness (*assumed*):
+
+  | Bar, wide side along the swing | Length | Bends at, along the swing | Along the shaft | Bar's mass |
+  | --- | --- | --- | --- | --- |
+  | Aluminium 12.7 × 3.2 mm | 0.05 m | 855 Hz | 215 Hz | 5 g |
+  | Aluminium 12.7 × 3.2 mm | 0.10 m | 296 Hz | 75 Hz | 11 g |
+  | Aluminium 12.7 × 3.2 mm | 0.30 m | 53 Hz | 13 Hz | 33 g |
+  | Aluminium 25.4 × 3.2 mm | 0.30 m | 136 Hz | 17 Hz | 66 g |
+  | PLA 15 × 5 mm, printed solid | 0.05 m | 287 Hz | 96 Hz | 5 g |
+  | PLA 15 × 5 mm, printed solid | 0.10 m | 100 Hz | 33 Hz | 9 g |
+  | PLA 15 × 5 mm, printed solid | 0.30 m | 18 Hz | 6 Hz | 28 g |
+
+  A printed bar is enough up to about 0.10 m; a 0.30 m boom has to be metal, and a flat bar that long stays soft along the shaft, so a tube or an angle section is the better long boom. Turned the wrong way (thin side along the swing) the 0.10 m aluminium bar drops from 296 to 75 Hz. A real arm with holes, a clamp and less than solid infill is softer than these: tap the arm with the sensor mounted and read the ringing from its record before trusting a boom near the limit.
+- The swing itself hardly loads the arm: ±5° at 5 Hz on the 0.10 m aluminium bar asks 0.03 N·m (0.3 kg·cm) of the servo and stresses the bar to 0.3 MPa, against a strength of some 280 MPa, and bends the tip by 0.003 mm (*calculated*, `boom.swing_load`). Stiffness sets the arm's section, not strength.
 - Tie the sensor's cable to the arm near the axis, so it bends in one place and does not pull on the sensor.
 - Clamp the servo to a heavy base, so the base does not rock.

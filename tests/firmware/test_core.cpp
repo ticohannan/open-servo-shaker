@@ -28,7 +28,10 @@ int main() {
       if (deg.size() >= 5000) break;
     }
     CHECK(deg.size() == 1201 && c.state() == ShakerCore::HOLD && near(c.deg(), 0, 1e-6));
-    CHECK(rows == 400 && ledOn == 30);                 // every third pulse; LED for 0.1 s from the first
+    CHECK(rows == 400 && ledOn == 31);                 // every third pulse; LED for 0.1 s from the first, and on again at the end
+    int after = 0;
+    for (int i = 0; i < 100; i++) { c.step(); after += c.ledOn(); }
+    CHECK(after == 29);                                // 30 steps in all from the swing's end
     CHECK(near(deg[0], 0, 1e-6));
     float peakFirst = 0, peakMid = 0, biggestStep = 0;
     for (size_t i = 0; i < deg.size(); i++) {

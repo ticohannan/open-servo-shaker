@@ -41,7 +41,7 @@ Swings of ±2° and less are mostly dead band and play, so the useful top of the
 | 0.30 m | ±30° | 1 Hz | 0.63 g | 188 °/s |
 | 0.30 m | ±30° | 0.5 Hz | 0.16 g | 94 °/s |
 
-`servoshaker.swing_summary(r, A, f)` gives a row for any choice and `servoshaker.servo_limits(A, f)` says whether the servo's speed allows it. A short boom suits the high end (stiffer, so it rings higher); a long boom triples the signal between 0.5 and 1 Hz.
+`servoshaker.swing_summary(r, A, f)` gives a row for any choice and `servoshaker.servo_limits(A, f)` says whether the servo's speed allows it. A short boom suits the high end (stiffer, so it rings higher); a long boom triples the signal between 0.5 and 1 Hz. [wiring.md](wiring.md), section 4, has first estimates of how stiff a boom has to be.
 
 ## 3. The sketch
 
@@ -74,7 +74,7 @@ It refuses a swing that goes beyond 45° from the centre, has fewer than ten pul
 | `pulse_us` | The pulse width sent |
 | `angle_raw` | The shaft sensor's reading in counts, taken in the same pulse period; −1 without a sensor ([angle-sensing.md](angle-sensing.md)) |
 
-The pulses come 300 times a second ([DS] allows 50 to 330), so a 5 Hz swing has 60 steps per cycle. The sine comes from a 32-bit phase counter, so its frequency does not drift over a long swing; the line that confirms a swing gives the frequency really made. On a Mega or Uno a commanded angle leaves the pin exactly one pulse period (3.3 ms) after its `k`; on a Teensy between zero and one period. The board's clock is as good as its resonator or crystal, which is not known until it is compared with another clock: the sync LED lights for 0.1 s from each swing's first pulse so that a camera, or a logger watching the LED, can tie its own time to `k`.
+The pulses come 300 times a second ([DS] allows 50 to 330), so a 5 Hz swing has 60 steps per cycle. The sine comes from a 32-bit phase counter, so its frequency does not drift over a long swing; the line that confirms a swing gives the frequency really made. On a Mega or Uno a commanded angle leaves the pin exactly one pulse period (3.3 ms) after its `k`; on a Teensy between zero and one period. The board's clock is as good as its resonator or crystal, which is not known until it is compared with another clock: the sync LED lights for 0.1 s from each swing's first pulse and again from its end, so that a camera, or a logger watching the LED, can tie its own time to `k` and find its own clock's rate against the board's.
 
 `servoshaker.log.capture(port, seconds, send="swing 5 5 20\n")` reads the text from the port and `servoshaker.log.parse` turns it into arrays.
 
@@ -104,7 +104,24 @@ got["gain"], got["lag_ms"], got["third_order"], got["residual_deg"]
 | `third_order` above a few percent | The speed limit: the sine is turning into a triangle. Lower f or A |
 | `residual_deg` large against the swing | Steps, play or a loose horn |
 
-A table of these over 0.2 to 10 Hz at ±3°, ±5° and ±10°, with the arm and sensor mounted, sets the range in which the shaker can be used. Without an angle sensor the same table can be made from a gyroscope on the arm (`checks.gyro_swing`) for the amplitude, but not for the lag.
+A table of these over 0.2 to 10 Hz at ±3°, ±5° and ±10°, with the arm and sensor mounted, sets the range in which the shaker can be used.
+
+**Without an angle sensor: a video.** Film the arm along the shaft with a tag on it and the sync LED in the same picture, at the highest frame rate the camera has. From each frame take the tag's rotation (or its centre) and the mean brightness of the pixels around the LED:
+
+```python
+swing = log.parse(text)["swings"][0]
+got = checks.camera_response(t_frames, led_brightness, swing["frequency_hz"], swing["amplitude_deg"], swing["ran_s"],
+                             angle_deg=tag_rotation_deg, sign=+1)
+got["gain"], got["lag_ms"], got["camera_clock"]
+```
+
+The LED's two flashes, one swing apart on the board's clock, put every frame on that clock, so the camera's own clock error drops out (`camera_clock` reports it). Three things to know:
+
+- The lag is good to about one frame period (4 ms at 240 frames a second), because where in its exposure a camera stamps a frame is not known. The gain does not depend on that.
+- A camera looks at the arm from one side or the other, which turns the angle's sign round. Hold `to 20` once, see which way the measured angle went, and pass `sign`. Without it the lag is ambiguous by half a period.
+- A short arc does not fix its own circle. For swings under about ±15° use the tag's own rotation (`angle_deg`), or give the shaft's place in the picture (`pivot_px`), found from one wide slow sweep with the camera left where it is.
+
+A gyroscope on the arm (`checks.gyro_swing`) gives the amplitude too, on the logger's clock, but not the lag.
 
 ## 5. The checks
 
@@ -157,4 +174,4 @@ Both see the same sine; the difference of the two fitted phases, turned into tim
 
 ## 7. Without hardware
 
-`servoshaker.practice.make_swing()` returns a made-up swing (an inertial sensor, an accelerometer, a camera's view of a tag, and the controller's log with a 12-bit shaft sensor) in which the arm reaches 90 % of the command, lags it by 30 ms, and the camera's clock is 60 ms late. The tests run every check above against it.
+`servoshaker.practice.make_swing()` returns a made-up swing (an inertial sensor, an accelerometer, a camera's view of a tag, and the controller's log with a 12-bit shaft sensor) in which the arm reaches 90 % of the command, lags it by 30 ms, and the camera's clock is 60 ms late. `make_camera_run()` returns a made-up video with the LED's two flashes and a camera clock that runs fast. The tests run every check above against them.

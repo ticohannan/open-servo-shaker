@@ -54,3 +54,33 @@ def make_swing(radius_m: float = 0.10, amplitude_deg: float = 5.0, frequency_hz:
     lines.append(f"# done k={k0 + int(seconds * update_hz)}")
     return {"simulated": True, "imu": imu, "accelerometer": accelerometer, "camera": camera, "log": "\n".join(lines) + "\n",
             "truth": truth}
+
+
+def make_camera_run(amplitude_deg: float = 5.0, frequency_hz: float = 5.0, seconds: float = 20.0, follow: float = 0.9,
+                    lag_s: float = 0.03, camera_fps: float = 120.0, camera_clock: float = 1.0002, camera_start_s: float = 3.7,
+                    side: int = 1, update_hz: float = 299.985, seed: int = 0) -> dict:
+    """A video of a swing as a phone would record it, reduced to what ``checks.camera_response`` takes:
+    frame times on the camera's own clock (which starts ``camera_start_s`` before the swing and runs
+    ``camera_clock`` times as fast as the controller's), the mark's position, and the sync LED's
+    brightness with its two flashes. The arm grows into the swing over the first cycle and out of it
+    over the last, reaches ``follow`` times the command and lags it by ``lag_s``. ``side``: -1 for a
+    camera that looks at the arm from behind. Returns ``camera`` (``t``, ``x_px``, ``y_px``, ``led``, and
+    ``angle_deg``, the tag's own rotation in the picture) and ``truth``."""
+    rng = np.random.default_rng(seed)
+    total = round(seconds * update_hz) / update_hz                   # the swing ends on a whole pulse
+    tc = np.arange(-1.0, total + 1.0, 1.0 / camera_fps)              # controller time of each frame
+    ramp = np.clip(np.minimum(tc * frequency_hz, (total - tc) * frequency_hz), 0.0, 1.0)
+    theta = np.radians(side * ramp * follow * amplitude_deg * np.sin(2 * np.pi * frequency_hz * (tc - lag_s)))
+    pivot, radius = (320.0, 40.0), 220.0
+    lit = ((tc >= 0) & (tc < 0.1)) | ((tc >= total) & (tc < total + 0.1))
+    # a frame gathers light over the period before its time: the frame in which the LED comes on is partly lit
+    before = tc - 1.0 / camera_fps
+    share = np.clip((tc - np.where(tc >= total, total, 0.0)) * camera_fps, 0.0, 1.0)
+    partly = ((before < 0) & (tc >= 0)) | ((before < total) & (tc >= total))
+    led = 20.0 + 200.0 * np.where(partly, share, lit.astype(float)) + rng.standard_normal(len(tc))
+    camera = {"t": camera_start_s + (tc + 1.0) * camera_clock, "x_px": pivot[0] + radius * np.sin(theta) + 0.1 * rng.standard_normal(len(tc)),
+              "y_px": pivot[1] + radius * np.cos(theta) + 0.1 * rng.standard_normal(len(tc)), "led": led,
+              "angle_deg": 12.0 + np.degrees(theta) + 0.05 * rng.standard_normal(len(tc))}
+    return {"simulated": True, "camera": camera,
+            "truth": {"commanded_deg": amplitude_deg, "frequency_hz": frequency_hz, "seconds": total, "follow": follow, "lag_s": lag_s,
+                      "camera_clock": camera_clock, "side": side, "pivot_px": pivot}}
