@@ -1,5 +1,7 @@
 # Wiring
 
+![Wiring for an Arduino Mega 2560: servo on its own supply through a switch and a fuse, signal on D11, common ground, encoder on D20 and D21](wiring.svg)
+
 Nothing here has been built. Sources: **[DS]** DSSERVO DS3235 data sheet, copy in `datasheets/ds3235/`. Other numbers are marked *assumed* or *calculated*.
 
 ## 1. Servo

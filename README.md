@@ -13,7 +13,9 @@ It is not a vibration shaker: a servo does not reach the frequencies of machiner
 | Firmware | `firmware/servo_shaker/` | One sketch for an Arduino Mega 2560 (or Uno) and a Teensy 4.1. Swings the servo with pulses 300 times a second in steps of 0.5 µs or finer, and prints the commanded angle and, with a sensor on the shaft, the measured one |
 | Python package | `servoshaker/` | What a sensor on the arm should read; checks that set measurements beside that; the servo's gain and lag from the controller's log or from a video; first estimates of the arm's bending frequency. Takes plain arrays; needs only numpy |
 | Guide | [docs/guide.md](docs/guide.md) | Formulas, operating points, how to use the sketch and the checks |
-| Wiring | [docs/wiring.md](docs/wiring.md) | Supply, fuse, switch, pins for each board |
+| Wiring | [docs/wiring.md](docs/wiring.md) | Diagram, supply, fuse, switch, pins for each board |
+| First run | [docs/first-run.md](docs/first-run.md) | The order of work for the first session with hardware |
+| Printed parts | [cad/](cad/README.md) | Stand, arms and encoder bracket as part specs, with the dimensions still to be measured |
 | Angle sensor | [docs/angle-sensing.md](docs/angle-sensing.md) | Ways to measure the shaft's real angle, and which the firmware reads |
 | Servo data sheet | `datasheets/ds3235/` | DSSERVO DS3235, unmodified, with its source |
 
@@ -39,7 +41,7 @@ result = checks.check_imu(imu["t"], imu["acc_g"], imu["gyro_dps"], radius_m=0.10
 result["swing_deg"], result["rows"]
 ```
 
-With hardware: wire it as in [docs/wiring.md](docs/wiring.md), load `firmware/servo_shaker/servo_shaker.ino` from the Arduino IDE, open the serial monitor at 115200 and send `swing 5 5 20`. Read [the guide](docs/guide.md) first: the arm moves fast, and a DS3235 does not let go when the pulses stop.
+With hardware: follow [docs/first-run.md](docs/first-run.md). In short: wire it as in [docs/wiring.md](docs/wiring.md), load `firmware/servo_shaker/servo_shaker.ino` from the Arduino IDE, open the serial monitor at 115200 and send `swing 5 0.5 10`; then `python -m servoshaker run --port <port> --out runs/first` runs a table of swings and reports how the arm followed. Read [the guide](docs/guide.md) first: the arm moves fast, and a DS3235 does not let go when the pulses stop.
 
 ## The idea in one table
 

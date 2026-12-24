@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" role="img" aria-label="Wiring: the servo is powered from its own supply through a switch and a fuse, shares ground with the Mega, and takes its signal from pin D11; the encoder is on the Mega's I2C pins." fill="none" stroke="#1c2530" stroke-width="1.5" font-family="ui-monospace, Menlo, Consolas, monospace">
+<rect x="0" y="0" width="900" height="480" fill="#ffffff" stroke="none"/>
+<g font-size="13" font-weight="600" fill="#1c2530" stroke="none">
+<text x="30" y="48">Servo supply</text><text x="340" y="208">Mega 2560</text><text x="680" y="48">DS3235 servo</text><text x="680" y="300">AS5600 board</text>
+</g>
+<rect x="30" y="60" width="130" height="110" rx="4"/><rect x="340" y="220" width="170" height="200" rx="4"/>
+<rect x="680" y="60" width="180" height="130" rx="4"/><rect x="680" y="312" width="180" height="120" rx="4"/><rect x="340" y="446" width="170" height="26" rx="4"/>
+<g font-size="12" fill="#1c2530" stroke="none">
+<text x="40" y="118">5 to 6 V</text><text x="40" y="134">3 A or more</text>
+<text x="150" y="94" text-anchor="end">+</text><text x="150" y="144" text-anchor="end">−</text>
+<text x="500" y="254" text-anchor="end">D11</text><text x="350" y="279">GND</text><text x="500" y="304" text-anchor="end">D13: LED on board</text>
+<text x="500" y="344" text-anchor="end">5V</text><text x="500" y="364" text-anchor="end">GND</text><text x="500" y="384" text-anchor="end">D20 SDA</text><text x="500" y="404" text-anchor="end">D21 SCL</text>
+<text x="436" y="464" text-anchor="middle">laptop, USB</text>
+<text x="690" y="94">red  +</text><text x="690" y="129">brown  −</text><text x="690" y="164">orange  signal</text>
+<text x="690" y="346">VCC</text><text x="690" y="371">GND</text><text x="690" y="396">SDA</text><text x="690" y="421">SCL</text>
+</g>
+<g stroke="#a23a2a" stroke-width="2"><path d="M160 90H196"/><path d="M196 90l22 -10"/><path d="M220 90H246"/><rect x="246" y="82" width="44" height="16" rx="3"/><path d="M290 90H680"/></g>
+<circle cx="196" cy="90" r="2.5" fill="#1c2530"/><circle cx="220" cy="90" r="2.5" fill="#1c2530"/>
+<g font-size="11" fill="#1c2530" stroke="none"><text x="208" y="72" text-anchor="middle">switch</text><text x="268" y="76" text-anchor="middle">fuse 5 A</text></g>
+<path d="M160 140H600V125H680" stroke-width="2"/>
+<path d="M300 140V275H340"/><circle cx="300" cy="140" r="3" fill="#1c2530"/>
+<path d="M640 90V104M630 104H650M630 111H650M640 111V125"/><circle cx="640" cy="90" r="2.5" fill="#1c2530"/><circle cx="640" cy="125" r="2.5" fill="#1c2530"/>
+<text x="624" y="112" text-anchor="end" font-size="11" fill="#1c2530" stroke="none">1000 µF</text>
+<path d="M510 250H560V160H680" stroke="#b86a00" stroke-width="2"/>
+<path d="M510 340H600V342H680"/><path d="M510 360H590V367H680"/><path d="M510 380H580V392H680"/><path d="M510 400H570V417H680"/>
+<path d="M425 420V446"/>
+<g font-size="11" fill="#1c2530" stroke="none">
+<text x="312" y="158">common ground: supply −, servo −, Mega GND</text>
+<text x="524" y="330">5 V boards only</text><text x="566" y="244" fill="#b86a00">signal</text>
+</g>
+</svg>

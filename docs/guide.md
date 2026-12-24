@@ -104,7 +104,7 @@ got["gain"], got["lag_ms"], got["third_order"], got["residual_deg"]
 | `third_order` above a few percent | The speed limit: the sine is turning into a triangle. Lower f or A |
 | `residual_deg` large against the swing | Steps, play or a loose horn |
 
-A table of these over 0.2 to 10 Hz at ±3°, ±5° and ±10°, with the arm and sensor mounted, sets the range in which the shaker can be used.
+A table of these over 0.2 to 10 Hz at ±3°, ±5° and ±10°, with the arm and sensor mounted, sets the range in which the shaker can be used. `python -m servoshaker run --port <port> --out <folder>` runs that table and prints it (`servoshaker.bench`); `python -m servoshaker plan` shows the swings first.
 
 **Without an angle sensor: a video.** Film the arm along the shaft with a tag on it and the sync LED in the same picture, at the highest frame rate the camera has. From each frame take the tag's rotation (or its centre) and the mean brightness of the pixels around the LED:
 
