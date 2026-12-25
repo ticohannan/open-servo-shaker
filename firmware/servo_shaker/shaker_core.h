@@ -25,11 +25,12 @@ struct ShakerSettings {
   float maxPeakDps = 300.0f;           // swings faster than this at their fastest are refused: 65 % of the no-load
                                        // 460 deg/s at 5 V (calculated from 0.13 s per 60 degrees, same sheet)
   float moveDps = 60.0f;               // speed of "to" and "center" moves (assumed: slow enough not to jerk the arm)
+  uint8_t filter = 3;                  // the angle sensor's slow filter, where it has one: 3 is the shortest (as5600.h)
   float ledSeconds = 0.1f;             // the sync LED is on this long from a swing's first pulse, and again from its end
 };
 
 enum ShakerReply {
-  REPLY_NONE, REPLY_SWING, REPLY_TO, REPLY_CENTER, REPLY_STOP, REPLY_SLOPE, REPLY_LOG, REPLY_STATUS, REPLY_FLASH,
+  REPLY_NONE, REPLY_SWING, REPLY_TO, REPLY_CENTER, REPLY_STOP, REPLY_SLOPE, REPLY_LOG, REPLY_STATUS, REPLY_FLASH, REPLY_FILTER,
   REFUSED_RANGE,      // amplitude, frequency or seconds outside what the settings allow
   REFUSED_SPEED,      // the swing's fastest rate is above maxPeakDps
   REFUSED_BUSY,       // a swing or a move is under way: "stop" first
@@ -80,6 +81,12 @@ class ShakerCore {
       if (a[0] < 1.0f || a[0] > 100.0f) return REFUSED_VALUE;
       logEvery_ = (uint16_t)a[0];
       return REPLY_LOG;
+    }
+    if (!strcmp(word, "filter") && n == 1) {
+      if (state_ != HOLD) return REFUSED_BUSY;
+      if (a[0] < 0.0f || a[0] > 3.0f || a[0] != floorf(a[0])) return REFUSED_VALUE;
+      settings.filter = (uint8_t)a[0];
+      return REPLY_FILTER;
     }
     if (!strcmp(word, "flash")) { ledSteps_ = ledStepCount() + 1; return REPLY_FLASH; }
     if (!strcmp(word, "status")) return REPLY_STATUS;

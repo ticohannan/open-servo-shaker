@@ -19,6 +19,8 @@
 //   stop                                             end a swing over one more cycle, or halt a move
 //   slope <us_per_deg>                               pulse width per degree, after measuring it (docs/guide.md)
 //   log <n>                                          print every n-th pulse while swinging (default 3)
+//   filter <0..3>                                    the AS5600's filter: 3 (as shipped) follows the shaft within 0.3 ms,
+//                                                    0 is the chip's own default: 2.2 ms, a third of the noise
 //   flash                                            light the sync LED for 0.1 s and print the k it began at
 //                                                    (it also lights by itself from a swing's first pulse and from its end)
 //   status                                           print the first line again
@@ -59,6 +61,12 @@ static bool sensorRead(uint8_t reg, uint8_t *out, uint8_t n) {
   for (uint8_t i = 0; i < n; i++) out[i] = Wire.read();
   return true;
 }
+static bool sensorWrite(uint8_t reg, uint8_t value) {
+  Wire.beginTransmission(AS5600_ADDRESS);
+  Wire.write(reg);
+  Wire.write(value);
+  return Wire.endTransmission() == 0;
+}
 #elif ANGLE_SOURCE == ANGLE_AS5600_SOFT
 #if !defined(SOFT_SDA_PIN)
 #error "ANGLE_AS5600_SOFT is for the 5 V boards (Mega, Uno). On a 3.3 V board use ANGLE_AS5600."
@@ -76,6 +84,23 @@ struct SoftPins {
   static bool sda() { return digitalRead(SOFT_SDA_PIN) == HIGH; }
 };
 static bool sensorRead(uint8_t reg, uint8_t *out, uint8_t n) { return SoftI2C<SoftPins>::readRegisters(AS5600_ADDRESS, reg, out, n); }
+static bool sensorWrite(uint8_t reg, uint8_t value) { return SoftI2C<SoftPins>::writeRegister(AS5600_ADDRESS, reg, value); }
+#endif
+
+#if defined(ANGLE_IS_AS5600)
+// The chip's slow filter: set it when want is 0 to 3, and return what the chip then holds, or -1 when it
+// did not answer. This is the only place the sketch writes to the chip, and the only register it writes:
+// a setting the chip forgets without power. The commands that store anything for good are never sent.
+static int sensorFilter(int want) {
+  uint8_t conf = 0;
+  if (!sensorRead(AS5600_CONF_HIGH, &conf, 1)) return -1;
+  if (want >= 0 && as5600Filter(conf) != want) {
+    if (!sensorWrite(AS5600_CONF_HIGH, as5600WithFilter(conf, (uint8_t)want))) return -1;
+    delay(2);                             // a new setting acts 1 ms after it is written (same data sheet)
+    if (!sensorRead(AS5600_CONF_HIGH, &conf, 1)) return -1;
+  }
+  return as5600Filter(conf);
+}
 #endif
 
 #define SHAKER_VERSION "0.1"
@@ -97,6 +122,10 @@ void angleBegin() {
   digitalWrite(SOFT_SCL_PIN, LOW);
   pinMode(SOFT_SDA_PIN, INPUT);
   pinMode(SOFT_SCL_PIN, INPUT);
+#endif
+#if defined(ANGLE_IS_AS5600)
+  delay(10);                              // the chip is ready 10 ms after power (same data sheet)
+  sensorFilter(core.settings.filter);
 #endif
 }
 
@@ -128,6 +157,8 @@ void printInfo() {
     Serial.print(as5600Magnet(status));
     Serial.print(F(" agc="));
     Serial.print(gain);
+    Serial.print(F(" filter="));          // as the chip holds it now, not as asked
+    Serial.print(sensorFilter(-1));
   } else {
     Serial.print(F("silent"));
   }
@@ -173,12 +204,20 @@ void reply(ShakerReply r) {
       Serial.print(F("# flash k="));
       Serial.println(core.k() + 1);
       break;
+    case REPLY_FILTER:
+#if defined(ANGLE_IS_AS5600)
+      Serial.print(F("# filter="));
+      Serial.println(sensorFilter(core.settings.filter));    // -1: the chip did not answer
+#else
+      Serial.println(F("# filter: this build reads no AS5600"));
+#endif
+      break;
     case REPLY_STATUS: printInfo(); break;
     case REFUSED_RANGE: Serial.println(F("# refused: amplitude, frequency or seconds out of range (45 deg from the centre at most, ten pulses per cycle at least)")); break;
     case REFUSED_SPEED: Serial.println(F("# refused: too fast for the servo at its fastest point (2 pi f A above 300 deg/s)")); break;
     case REFUSED_BUSY: Serial.println(F("# refused: moving; send stop first")); break;
     case REFUSED_VALUE: Serial.println(F("# refused: value out of range")); break;
-    default: Serial.println(F("# commands: swing <deg> <hz> <seconds> | to <deg> | center | stop | slope <us_per_deg> | log <n> | flash | status")); break;
+    default: Serial.println(F("# commands: swing <deg> <hz> <seconds> | to <deg> | center | stop | slope <us_per_deg> | log <n> | filter <0..3> | flash | status")); break;
   }
 }
 

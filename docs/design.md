@@ -81,6 +81,8 @@ The same processor that makes each pulse reads the shaft's angle in the same pul
 
 An AS5600 magnetic encoder: a small magnet turns with the arm above a chip that stays still. 12 bits a turn, 0.088° a count (*calculated*), half the servo's own step. No friction, almost no inertia, and nothing to couple in line with a shaft that comes out on one side only. The alternatives are in [angle-sensing.md](angle-sensing.md), section 1; the board in hand and how it meets a 5 V controller are in sections 5 there and in [controllers-and-voltages.md](controllers-and-voltages.md).
 
+The chip filters its readings, and as delivered that filter delays them by about 2 ms, which would sit inside every lag measured. The sketch sets the chip's shortest filter at each start and prints what the chip then holds; the other way, subtracting an assumed delay afterwards, fails without showing it ([AS5600 notes](as5600-notes.md), section 12).
+
 Its ±1° linearity over a turn is a system figure that depends on centring. Over a few degrees of swing the error is a slope and a curve, to be checked against gravity and against the camera before the encoder serves as a reference.
 
 ## 8. The arm and the stand

@@ -79,7 +79,7 @@ CONF, two bytes (page 19):
 | 12:10 | FTH, fast filter threshold | Slow filter only, or a threshold of 6 to 24 counts above which the fast filter takes over |
 | 13 | WD, watchdog | Off or on: drops to the slowest low-power mode when the angle stays within 4 counts for a minute |
 
-As delivered every bit is zero: always on, no hysteresis, voltage output over the full supply, slowest filter, no fast filter, no watchdog. The sketch changes none of them.
+As delivered every bit is zero: always on, no hysteresis, voltage output over the full supply, slowest filter, no fast filter, no watchdog. The sketch changes the slow filter and nothing else (section 12).
 
 ## 6. Timing and noise
 
@@ -90,7 +90,7 @@ As delivered every bit is zero: always on, no hysteresis, voltage output over th
 | 4× | 0.55 ms | 0.030° | 28 |
 | 2× | 0.286 ms | 0.043° | 7, 8, 28 |
 
-The chip takes a new sample every 150 µs (page 7). What follows for the shaker: with the filter as delivered, the reading trails the shaft by a time of the order of 2 ms, which is part of every lag measured through it. At 5 Hz that is about 4° of phase (*calculated*: 360° × 5 Hz × 2.2 ms). It is the same at every amplitude, so it can be measured once and taken off, or shortened by writing the SF bits, which the sketch does not do yet.
+The chip takes a new sample every 150 µs (page 7). What follows for the shaker: with the filter as delivered, the reading trails the shaft by a time of the order of 2 ms, which is part of every lag measured through it. The sketch therefore sets the shortest filter at each start: section 12.
 
 ## 7. The magnet
 
@@ -132,8 +132,33 @@ The steel screw under the magnet in this design, and the servo's motor nearby, a
 | Writing 0x40 to register 0xFF | Stores the range and the settings for good | Once. The range is stored only if no zero has been stored before | 21, 24 |
 | With PGO at ground: OUT held at ground for 100 ms, then again after turning the magnet | Stores zero and end for good through the pin | Once | 23 |
 
-The sketch never writes to the chip. On a board that ties PGO to ground, as the one in hand does, the third row is why OUT is left unconnected and never allowed to touch ground. Even then the raw angle the sketch reads is not changed.
+The sketch sends none of these: its one write is a settings byte that the chip forgets without power (section 12). On a board that ties PGO to ground, as the one in hand does, the third row is why OUT is left unconnected and never allowed to touch ground. Even then the raw angle the sketch reads is not changed.
 
 ## 11. The package
 
 SOIC-8: body 4.9 × 3.9 mm, 6.0 mm over the leads, 1.27 mm between leads, 1.75 mm high at most, 0.10 to 0.25 mm clear of the board (page 35). The top is marked AS5600 with a date and lot code (page 36). The design takes the chip's face as 1.75 mm above the board.
+
+## 12. Why the sketch shortens the chip's filter
+
+As delivered the chip's slow filter settles 2.2 ms after a step, and that delay is inside every lag measured through the encoder: about 4° of phase at 5 Hz, 8° at 10 Hz (*calculated*: 360° × f × 2.2 ms). There were two ways to deal with it.
+
+| | Shorten the filter in the chip (chosen) | Leave it, subtract the delay afterwards |
+| --- | --- | --- |
+| Delay left in the data | About 0.29 ms: 0.5° at 5 Hz, 1° at 10 Hz | About 2.2 ms: 4° at 5 Hz, 8° at 10 Hz |
+| What a correction would rest on | Almost nothing is left to correct | A number the data sheet does not give: it states the time to settle after a step, not the delay of a sine |
+| Noise in each reading | 0.043° RMS | 0.015° RMS |
+| Does the noise matter | Little: it is half of one count, and each result is a fit over many cycles | No |
+| What can go wrong | The write fails and the filter stays slow | The assumed delay is off, and every lag is off by the same hidden amount |
+| How that shows | The setting is read back from the chip and printed in the first line of every log | Only against a second reference, such as a camera |
+| Firmware | Writes one settings byte to the chip | Writes nothing |
+| After power is cut | The chip goes back to slow; the sketch sets it again at each start | Nothing to redo |
+
+The first column was chosen because its failure is visible in the data and the other's is not. What keeps it safe:
+
+- The sketch writes one byte, the upper settings byte (register 0x07), and changes only its two filter bits. The chip forgets it without power. The commands that store anything for good (section 10) are never sent, and a test runs the write against a made-up chip and checks that nothing else was touched.
+- `filter=` in the first line, and in `status`, is what the chip holds when asked, not what was requested. `report` carries it into its table, so lags taken with different settings are not mixed unnoticed.
+- `filter 0` to `filter 3` changes it between swings. 3 is the shortest and the sketch's choice at start; 0 is the chip's own default.
+
+The two settings also measure each other: the same swing run with `filter 0` and with `filter 3` differs in lag by the filter's real delay for a sine. That is worth doing once on the bench, and its result belongs in the [results](results.md).
+
+The fast filter (the FTH bits), which switches filters by how fast the angle changes, is left off: a filter that changes with the signal would put a step in the lag somewhere in the middle of the table of swings.

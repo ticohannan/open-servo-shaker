@@ -97,14 +97,15 @@ def summarise(out_dir, counts_per_turn: int = 4096, sign: float = 1.0) -> list:
     """One row per swing in ``out_dir``: what was asked, the frequency made, and, where the log has a
     shaft sensor's readings, ``gain``, ``lag_ms``, ``lag_deg``, ``third_order`` and ``residual_deg``
     (``checks.response`` over the stretch at full amplitude) and ``missed``, the number of readings the
-    sensor did not answer in that stretch. Also written as ``summary.csv`` there."""
+    sensor did not answer in that stretch, and ``filter``, the angle sensor's filter setting as the log's
+    first line gives it (lags measured with different settings differ by the filter's own delay). Also written as ``summary.csv`` there."""
     out_dir = Path(out_dir)
     rows = []
     for path in sorted(out_dir.glob("*.log")):
         parsed = log.parse(path.read_text(encoding="ascii", errors="replace"))
         refused = any(note.startswith("refused") for note in parsed["notes"])
         for swing in parsed["swings"] or ([None] if refused else []):
-            row = {"file": path.name, "note": "refused" if swing is None else ""}
+            row = {"file": path.name, "note": "refused" if swing is None else "", "filter": parsed["info"].get("filter", "")}
             if swing is not None:
                 row.update({"amplitude_deg": swing["amplitude_deg"], "frequency_hz": swing["frequency_hz"], "ran_s": swing.get("ran_s", float("nan")),
                             "peak_rate_dps": servo_limits(swing["amplitude_deg"], swing["frequency_hz"])["peak_rate_dps"]})
@@ -125,7 +126,7 @@ def summarise(out_dir, counts_per_turn: int = 4096, sign: float = 1.0) -> list:
                         row.update({k: got[k] for k in ("gain", "lag_ms", "lag_deg", "third_order", "residual_deg")})
                         row["note"] = f"{row['missed']} missed" if row["missed"] else ""
             rows.append(row)
-    columns = ["file", "amplitude_deg", "frequency_hz", "ran_s", "peak_rate_dps", "gain", "lag_ms", "lag_deg", "third_order", "residual_deg", "missed", "note"]
+    columns = ["file", "amplitude_deg", "frequency_hz", "ran_s", "peak_rate_dps", "gain", "lag_ms", "lag_deg", "third_order", "residual_deg", "missed", "filter", "note"]
     with open(out_dir / "summary.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=columns)
         writer.writeheader()

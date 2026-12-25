@@ -109,6 +109,14 @@ int main() {
     for (int i = 0; i < 100; i++) { c.step(); on += c.ledOn(); }
     CHECK(on == 30);
   }
+  {                                                    // the sensor's filter setting
+    ShakerCore c(hz);
+    CHECK(c.settings.filter == 3);
+    CHECK(c.handle("filter 0") == REPLY_FILTER && c.settings.filter == 0);
+    CHECK(c.handle("filter 4") == REFUSED_VALUE && c.handle("filter 1.5") == REFUSED_VALUE && c.handle("filter -1") == REFUSED_VALUE);
+    CHECK(c.settings.filter == 0);
+    CHECK(c.handle("swing 5 1 5") == REPLY_SWING && c.handle("filter 3") == REFUSED_BUSY && c.settings.filter == 0);
+  }
   std::printf(failures ? "%d check(s) failed\n" : "all checks passed\n", failures);
   return failures ? 1 : 0;
 }

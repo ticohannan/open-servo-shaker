@@ -62,8 +62,8 @@ The angle becomes a pulse width as centre + slope × angle: 1500 µs and 11.11 �
 | --- | --- |
 | Out of range | A swing or move that would go more than 45° from the centre, or outside 500 to 2500 µs; a frequency above a tenth of the pulse rate (30 Hz); zero or negative values |
 | Too fast | 2πf·A above 300 °/s |
-| Busy | `swing` or `slope` while moving or swinging: send `stop` first |
-| Value out of range | `slope` outside 2 to 30 µs per degree; `log` outside 1 to 100 |
+| Busy | `swing`, `slope` or `filter` while moving or swinging: send `stop` first |
+| Value out of range | `slope` outside 2 to 30 µs per degree; `log` outside 1 to 100; `filter` not 0, 1, 2 or 3 |
 
 The 45°, 300 °/s and 60 °/s are settings in `shaker_core.h` (*assumed* limits for an arm).
 
@@ -72,7 +72,7 @@ The 45°, 300 °/s and 60 °/s are settings in `shaker_core.h` (*assumed* limits
 At 115200 baud. Lines beginning with `#` are information; the rest are rows.
 
 ```
-# open-servo-shaker 0.1 board=mega2560 update_hz=299.9850 us_per_deg=11.111 angle=as5600 angle_bits=12 magnet=ok agc=121 k=0 late=0
+# open-servo-shaker 0.1 board=mega2560 update_hz=299.9850 us_per_deg=11.111 angle=as5600 angle_bits=12 magnet=ok agc=121 filter=3 k=0 late=0
 # swing 5.00 deg at 5.0000 Hz for 20.0 s, k0=1234 every=3 centre_deg=0.00
 k,cmd_deg,pulse_us,angle_raw
 1234,0.000,1500.0,2051
@@ -89,6 +89,8 @@ k,cmd_deg,pulse_us,angle_raw
 | `angle_raw` | The shaft sensor's counts, read in the same period; −1 without a sensor or when a read failed |
 
 With an AS5600 the first line, and `status` at any time, also say what the chip sees of its magnet, read at that moment: `magnet=ok`, `weak` (too far), `strong` (too near), `none` (not detected) or `silent` (the chip did not answer), and `agc=`, the gain the chip has settled on. The gap is right when `agc` sits near the middle of its range; later revisions of the chip's sheet give that range as 0 to 255 on 5 V and 0 to 128 on 3.3 V (not in the copy stored here; *assumed* until read off the board).
+
+`filter=` is the chip's slow filter as the chip holds it at that moment: 3 settles in 0.29 ms, 0 in 2.2 ms. The sketch sets 3 at each start, because the filter's delay is inside every lag measured through the encoder; `filter 0` to `filter 3` changes it between swings. Why, and what was weighed: [AS5600 notes](as5600-notes.md), section 12.
 
 `k0` is the swing's first pulse and `# done k=` the period after its last: the sync LED lights for 0.1 s from each. `flash` lights it on request and prints the k it began at. `servoshaker.log.parse` turns this text into arrays.
 

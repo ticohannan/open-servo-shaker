@@ -12,6 +12,7 @@
 const uint8_t AS5600_ADDRESS = 0x36;
 const uint8_t AS5600_STATUS = 0x0B;       // bit 5 MD magnet detected, bit 4 ML too weak, bit 3 MH too strong
 const uint8_t AS5600_RAW_ANGLE = 0x0C;    // bits 11 to 8 here, bits 7 to 0 at 0x0D: unscaled, unfiltered by the range settings
+const uint8_t AS5600_CONF_HIGH = 0x07;    // settings, upper byte: bits 1 and 0 are SF, the slow filter. Not kept without power.
 const uint8_t AS5600_AGC = 0x1A;          // gain the chip has settled on: mid-range is the gap to aim for
 
 // What the STATUS byte says about the magnet, as the word printed in the sketch's first line.
@@ -21,6 +22,11 @@ inline const char *as5600Magnet(uint8_t status) {
   if (status & 0x08) return "strong";
   return "ok";
 }
+
+// The slow filter, as the number the sketch prints and takes: 0 settles in 2.2 ms (as delivered, least
+// noise: 0.015 degrees RMS), 1 in 1.1 ms, 2 in 0.55 ms, 3 in 0.286 ms (0.043 degrees RMS). Same data sheet.
+inline uint8_t as5600Filter(uint8_t confHigh) { return confHigh & 0x03; }
+inline uint8_t as5600WithFilter(uint8_t confHigh, uint8_t filter) { return (uint8_t)((confHigh & 0xFC) | (filter & 0x03)); }
 
 inline long as5600Angle(const uint8_t *two) { return ((long)(two[0] & 0x0F) << 8) | two[1]; }
 
@@ -69,6 +75,14 @@ struct SoftI2C {
       ok = write((uint8_t)((address << 1) | 1));
     }
     for (uint8_t i = 0; ok && i < n; i++) out[i] = read(i + 1 < n);
+    stop();
+    return ok;
+  }
+
+  // One byte into a register. The sketch uses this for the settings byte alone (AS5600_CONF_HIGH).
+  static bool writeRegister(uint8_t address, uint8_t reg, uint8_t value) {
+    start();
+    bool ok = write((uint8_t)(address << 1)) && write(reg) && write(value);
     stop();
     return ok;
   }

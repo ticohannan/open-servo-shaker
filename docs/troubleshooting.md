@@ -29,6 +29,7 @@ What each fault should look like and where to look. None of this has been seen o
 | --- | --- | --- |
 | First line says `magnet=silent` | The chip does not answer at all | As the next row |
 | First line says `magnet=none`, `weak` or `strong` | No magnet, too far, or too near | Send `status` while changing the washers under the bracket's foot until it says `ok` and `agc` is near mid-range |
+| First line says `filter=0` although the sketch asks for 3, or `filter=-1` | The write to the chip failed, or the chip lost power and the sketch did not restart | Send `filter 3` and read the reply; lags taken at `filter=0` include about 2 ms more delay |
 | Last column always −1 | The chip does not answer: no supply, SDA and SCL swapped, wrong pins for the `ANGLE_SOURCE` chosen | The multimeter checks of [controllers-and-voltages.md](controllers-and-voltages.md), section 10 |
 | −1 now and then | Marginal levels or noise on the I2C lines | Shorter wires, away from the servo's leads; measure the 3.3 V and 5 V pins; a level shifter for full margin. The analysis leaves those readings out and `report` counts them in its `missed` column; more than a fifth missed and it gives no gain for that swing |
 | The same number whatever the angle | Magnet missing, far too distant, or magnetised through its thickness | A magnet magnetised across its diameter, 0.5 to 3 mm from the chip |

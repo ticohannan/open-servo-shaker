@@ -22,7 +22,8 @@ struct Chip {
   bool mSda = true, mScl = true, cSda = true;
   bool scl = true, sda = true;
   enum Phase { IDLE, RECEIVE, ACK, SEND, MASTER_ACK } phase = IDLE;
-  bool addressed = false, reading = false, firstByte = false;
+  bool addressed = false, reading = false, firstByte = false, pointerSet = false;
+  int written[8], writes = 0;               // which registers were written to
   uint8_t shift = 0, pointer = 0, out = 0;
   int bits = 0, sendBit = 0;
   int starts = 0, stops = 0, clocks = 0;
@@ -40,7 +41,7 @@ struct Chip {
     bool newScl = mScl, newSda = mSda && cSda;
     if (!present) cSda = true;
     if (scl && newScl && sda != newSda) {                 // data moved with the clock high
-      if (!newSda) { starts++; phase = RECEIVE; bits = 0; shift = 0; firstByte = true; addressed = false; cSda = true; }
+      if (!newSda) { starts++; phase = RECEIVE; bits = 0; shift = 0; firstByte = true; addressed = false; pointerSet = false; cSda = true; }
       else { stops++; phase = IDLE; cSda = true; }
       sda = mSda && cSda;
       return;
@@ -57,8 +58,16 @@ struct Chip {
           addressed = (shift >> 1) == address;
           reading = shift & 1;
           if (addressed) { cSda = false; phase = ACK; } else phase = IDLE;
-        } else {
+        } else if (!pointerSet) {
           pointer = shift;
+          pointerSet = true;
+          cSda = false;
+          phase = ACK;
+        } else {                                          // a byte written into the register the pointer names
+          if (writes < 8) written[writes] = pointer;
+          writes++;
+          reg[pointer] = shift;
+          pointer = (uint8_t)(pointer + 1);
           cSda = false;
           phase = ACK;
         }
@@ -113,6 +122,21 @@ int main() {
     uint8_t status = 0, gain = 0;
     CHECK(I2C::readRegisters(AS5600_ADDRESS, AS5600_STATUS, &status, 1) && status == 0x20);
     CHECK(I2C::readRegisters(AS5600_ADDRESS, AS5600_AGC, &gain, 1) && gain == 117);
+  }
+  {                                                      // the filter setting: one byte into one register, the rest of it kept
+    Chip c;
+    chip = &c;
+    c.reg[AS5600_CONF_HIGH] = 0x24;                      // other settings in the same byte, filter 0
+    uint8_t conf = 0;
+    CHECK(I2C::readRegisters(AS5600_ADDRESS, AS5600_CONF_HIGH, &conf, 1) && as5600Filter(conf) == 0);
+    CHECK(I2C::writeRegister(AS5600_ADDRESS, AS5600_CONF_HIGH, as5600WithFilter(conf, 3)));
+    CHECK(c.reg[AS5600_CONF_HIGH] == 0x27 && c.writes == 1 && c.written[0] == AS5600_CONF_HIGH);
+    CHECK(c.reg[0xFF] == 0);                             // the register whose commands store for good: never touched
+    CHECK(I2C::readRegisters(AS5600_ADDRESS, AS5600_CONF_HIGH, &conf, 1) && as5600Filter(conf) == 3);
+    CHECK(c.phase == Chip::IDLE && c.mSda && c.mScl && c.sda && c.scl);
+    CHECK(as5600WithFilter(0xFF, 0) == 0xFC && as5600WithFilter(0x00, 2) == 0x02 && as5600WithFilter(0x00, 7) == 0x03);
+    c.present = false;
+    CHECK(!I2C::writeRegister(AS5600_ADDRESS, AS5600_CONF_HIGH, 0x03) && c.mSda && c.mScl);
   }
   {                                                      // no chip, a chip at another address: a short try, no answer, bus left free
     Chip c;

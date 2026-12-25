@@ -47,7 +47,7 @@ def main() -> None:
              "([Firmware](firmware.md), section 7)", "",
              "| Item | Read |", "| --- | --- |",
              f"| `board=` | {BLANK} |", f"| `update_hz=` | {BLANK} |", f"| `magnet=` (ok, weak, strong, none, silent) | {BLANK} |",
-             f"| `agc=` at the gap as built | {BLANK} |", f"| Washers under the bracket's foot | {BLANK} |", f"| `agc=` after adjusting | {BLANK} |", "",
+             f"| `filter=` (3 expected) | {BLANK} |", f"| `agc=` at the gap as built | {BLANK} |", f"| Washers under the bracket's foot | {BLANK} |", f"| `agc=` after adjusting | {BLANK} |", "",
              "## 4. Pulse width per degree", "",
              "([First run](first-run.md), section 4)", "",
              "| Try | `slope` sent (µs per degree) | Angle between `to 30` and `to -30` (degrees) |", "| --- | --- | --- |",
@@ -61,7 +61,7 @@ def main() -> None:
              "`python -m servoshaker run --port ____ --out runs/____ --slope ____`, then `report runs/____ --plot runs/____/response.svg`.", "",
              "| | |", "| --- | --- |",
              f"| Folder of the run | {BLANK} |", f"| Arm (length, sensor on it) | {BLANK} |", f"| Shaft upright or level | {BLANK} |",
-             f"| `late=` after the run | {BLANK} |", f"| Swings refused or cut short | {BLANK} |", f"| Readings missed | {BLANK} |",
+             f"| `late=` after the run | {BLANK} |", f"| Lag at ±5°, 5 Hz with `filter 0`, then with `filter 3` (ms) | {BLANK} |", f"| Swings refused or cut short | {BLANK} |", f"| Readings missed | {BLANK} |",
              f"| Anything heard or seen (buzz, heat, a loose screw) | {BLANK} |", ""]
     (ROOT / "docs" / "bench-sheet.md").write_text("\n".join(rows), encoding="utf-8")
     print("wrote docs/bench-sheet.md")

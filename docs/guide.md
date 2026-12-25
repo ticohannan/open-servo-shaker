@@ -55,6 +55,7 @@ Swings of ±2° and less are mostly dead band and play, so the useful top of the
 | `stop` | Ends a swing over one more cycle, or halts a move |
 | `slope 10.4` | Sets the pulse width per degree, in µs |
 | `log 1` | Prints every pulse while swinging (as shipped: every third) |
+| `filter <0..3>` | With an AS5600: the chip's filter. 3, set at each start, follows the shaft within 0.3 ms; 0 is the chip's default, 2.2 ms and a third of the noise. The reply is what the chip then holds ([why](as5600-notes.md)) |
 | `flash` | Lights the sync LED for 0.1 s and prints the pulse count it began at |
 | `status` | Prints the first line again |
 

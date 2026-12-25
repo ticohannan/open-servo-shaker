@@ -44,7 +44,7 @@ These carry the design and have not been measured on this rig:
 4. Does the horn's steel screw under the magnet disturb the encoder?
 5. Is a longer arm for the low end worth a third print, or does the tilt test cover it?
 6. The finite-element check of the arm holds it rigidly at the hole walls. How do real screws and a printed part's layers change the picture?
-7. The encoder's filter delays its reading by about 2 ms as delivered. Measure it and take it off, or shorten it in the chip's settings?
+7. The encoder's filter is set to its shortest, about 0.3 ms. What is its real delay for a sine at each setting? The same swing with `filter 0` and `filter 3` gives the difference.
 
 ## 4. What comes next
 
