@@ -26,7 +26,7 @@ The servo's command is not what the arm did. This page lists the ways to measure
 
 The reading is taken in the same pulse period as the command it is printed beside. `servoshaker.log.angle_deg` turns the counts into degrees and `servoshaker.checks.response` gives the arm's gain and lag against the command.
 
-**The AS5600** (*documented*: ams AS5600 data sheet v1-00, 2014-08-11, copy in `datasheets/as5600/`):
+**The AS5600** (*documented*: ams AS5600 data sheet v1-00, 2014-08-11, copy in `datasheets/as5600/`; more from it in [AS5600 notes](as5600-notes.md)):
 
 | Item | Value |
 | --- | --- |

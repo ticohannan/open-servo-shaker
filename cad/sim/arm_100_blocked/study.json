@@ -1,0 +1,48 @@
+{
+ "name": "arm_100_blocked",
+ "brief": {
+  "purpose": "explore",
+  "question": "How much do the horn's screw holes raise the stress in the 100 mm arm when it is blocked with the servo at stall, and when its tip is pushed along the shaft? The beam formulas of docs/arm-analysis.md leave the holes out and allow a factor of 3 for them."
+ },
+ "part": {
+  "spec": "../../specs/boom_100.json"
+ },
+ "material": {
+  "custom": {
+   "e_mpa": 3000.0,
+   "nu": 0.36,
+   "rho_kg_m3": 1240,
+   "yield_mpa": 40,
+   "source": "assumed: handbook values for PLA printed solid, as in servoshaker/boom.py; isotropic, which a printed part is not"
+  }
+ },
+ "regions": {
+  "horn_holes": {"type": "cylinder", "d": 3.4, "within": {"x": [-9, 9], "y": [-9, 9]}},
+  "tip_end": {"normal": "+x", "at": "xmax"},
+  "skin": [{"normal": "+z", "at": "zmax"}, {"normal": "-z", "at": "zmin"}, {"normal": "+y", "at": "ymax"}, {"normal": "-y", "at": "ymin"}]
+ },
+ "load_cases": {
+  "stall": {
+   "fixtures": [{"type": "fixed", "on": "horn_holes"}],
+   "loads": [{"type": "force", "on": "tip_end", "n": 24.52, "dir": [0, 1, 0],
+              "note": "29 kg-cm (documented: DS3235 sheet, stall at 5 V) = 2.844 N.m, as a force on the tip's end face 116 mm from the shaft"}],
+   "note": "arm blocked at its tip, servo at stall; the four horn screws hold the arm (held rigidly at the hole walls: harsher than screws and a clamped face)"
+  },
+  "push": {
+   "fixtures": [{"type": "fixed", "on": "horn_holes"}],
+   "loads": [{"type": "force", "on": "tip_end", "n": 10.0, "dir": [0, 0, -1], "note": "assumed handling load, along the shaft"}],
+   "note": "a push on the tip in the arm's thin direction"
+  }
+ },
+ "mesh": {"start_mm": 4, "refine_ratio": 1.5, "levels": 3},
+ "probes": {
+  "holes": {"region": "horn_holes", "stat": "max"},
+  "skin": {"region": "skin", "stat": "max"},
+  "tip": {"region": "tip_end", "stat": "mean"}
+ },
+ "studies": [
+  {"id": "stall", "type": "static", "load_case": "stall"},
+  {"id": "push", "type": "static", "load_case": "push"}
+ ],
+ "criteria": []
+}

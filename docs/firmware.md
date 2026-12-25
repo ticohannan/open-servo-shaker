@@ -9,6 +9,7 @@ How the sketch in [`firmware/servo_shaker/`](https://github.com/ticohannan/open-
 | `servo_shaker.ino` | The loop, the serial port, the angle sensor |
 | `board.h` | Pins and timers, one section for Mega and Uno and one for Teensy 4.1 |
 | `shaker_core.h` | Commands, limits and the angle to command at each pulse. Uses nothing from Arduino, so `tests/firmware/test_core.cpp` runs it on a PC |
+| `as5600.h` | The encoder's registers, what its status means, and I2C done by hand. Also free of Arduino: `tests/firmware/test_as5600.cpp` runs it against a made-up chip on a made-up bus |
 
 ## 2. Settings before loading
 
@@ -71,7 +72,7 @@ The 45°, 300 °/s and 60 °/s are settings in `shaker_core.h` (*assumed* limits
 At 115200 baud. Lines beginning with `#` are information; the rest are rows.
 
 ```
-# open-servo-shaker 0.1 board=mega2560 update_hz=299.9850 us_per_deg=11.111 angle=as5600 angle_bits=12 k=0 late=0
+# open-servo-shaker 0.1 board=mega2560 update_hz=299.9850 us_per_deg=11.111 angle=as5600 angle_bits=12 magnet=ok agc=121 k=0 late=0
 # swing 5.00 deg at 5.0000 Hz for 20.0 s, k0=1234 every=3 centre_deg=0.00
 k,cmd_deg,pulse_us,angle_raw
 1234,0.000,1500.0,2051
@@ -87,6 +88,8 @@ k,cmd_deg,pulse_us,angle_raw
 | `pulse_us` | The pulse width written |
 | `angle_raw` | The shaft sensor's counts, read in the same period; −1 without a sensor or when a read failed |
 
+With an AS5600 the first line, and `status` at any time, also say what the chip sees of its magnet, read at that moment: `magnet=ok`, `weak` (too far), `strong` (too near), `none` (not detected) or `silent` (the chip did not answer), and `agc=`, the gain the chip has settled on. The gap is right when `agc` sits near the middle of its range; later revisions of the chip's sheet give that range as 0 to 255 on 5 V and 0 to 128 on 3.3 V (not in the copy stored here; *assumed* until read off the board).
+
 `k0` is the swing's first pulse and `# done k=` the period after its last: the sync LED lights for 0.1 s from each. `flash` lights it on request and prints the k it began at. `servoshaker.log.parse` turns this text into arrays.
 
 ## 8. Starting and stopping
@@ -97,7 +100,7 @@ k,cmd_deg,pulse_us,angle_raw
 
 ## 9. The encoder over two ordinary pins
 
-`ANGLE_AS5600_SOFT` does I2C in the sketch. Each pin is either an input (the line is let go and the encoder board's resistor pulls it up to 3.3 V) or an output at low. It is never an output at high. After letting a line go the sketch waits 4 µs for it to rise. A reading is one write of the register's address and one read of two bytes, about 45 clock pulses, about 1 ms (*calculated* from typical Arduino call times; to be measured). If the chip does not answer, the read ends early with −1 and the swing goes on.
+`ANGLE_AS5600_SOFT` does I2C in the sketch. Each pin is either an input (the line is let go and the encoder board's resistor pulls it up to 3.3 V) or an output at low. It is never an output at high. After letting a line go the sketch waits 4 µs for it to rise. A reading is one write of the register's address and one read of two bytes, about 45 clock pulses, about 1 ms (*calculated* from typical Arduino call times; to be measured). If the chip does not answer, the read ends early with −1 and the swing goes on. The same code runs in the repository's tests against a made-up chip that follows the data sheet's bus rules: every bit pattern of the angle comes back right, a missing chip costs ten clock pulses, and the bus is left free each time (*simulated*; the electrical side, levels and rise times, is not in that test).
 
 ## 10. Building
 

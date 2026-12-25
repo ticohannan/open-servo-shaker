@@ -25,10 +25,15 @@ def main(argv=None) -> int:
     p.add_argument("folder")
     p.add_argument("--counts-per-turn", type=int, default=4096, help="of the shaft sensor (4096 for an AS5600 over I2C)")
     p.add_argument("--sign", type=float, default=1.0, help="-1 if the sensor counts the other way")
+    p.add_argument("--plot", metavar="FILE", help="also draw gain and lag against frequency (.svg or .png; needs matplotlib)")
     args = parser.parse_args(argv)
 
     if args.command == "report":
-        print(bench.table(bench.summarise(args.folder, args.counts_per_turn, args.sign)))
+        rows = bench.summarise(args.folder, args.counts_per_turn, args.sign)
+        print(bench.table(rows))
+        if args.plot:
+            bench.plot(rows, args.plot)
+            print("wrote", args.plot)
         return 0
     plan = bench.default_plan(args.amplitudes, args.frequencies, cycles=args.cycles)
     if args.command == "plan":

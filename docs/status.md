@@ -12,7 +12,9 @@ What exists, how far each piece has been taken, and what is still open. As of th
 | Arm stiffness estimates (`boom`) and the [arm analysis](arm-analysis.md) | Yes | Against beam formulas | No |
 | Firmware: commands, limits, the sine | Yes | The board-independent part on a PC | No |
 | Firmware: pulse, timers, pins | Yes | Compiles for Mega, Uno and Teensy 4.1 | No |
-| Firmware: encoder over two ordinary pins | Yes | Compiles for Mega and Uno | No |
+| Firmware: encoder over two ordinary pins | Yes | Compiles for Mega and Uno; its bus code run on a PC against a made-up chip | No |
+| Arm at the horn's holes, blocked and pushed | Yes | Finite elements, CalculiX: [arm analysis](arm-analysis.md), section 8 | No |
+| Files to print (`cad/print/`) | Yes | From sizes that are partly assumed: not to be printed yet | No |
 | Printed parts | Drawn | Assemblies checked for interference | Not printed |
 | Wiring | Drawn | | Not built |
 | Encoder mounting | Drawn around the seller's photo of the board | | Board not yet in hand |
@@ -41,7 +43,8 @@ These carry the design and have not been measured on this rig:
 3. How much of the 1.6 to 1.8° of play measured elsewhere is in the servo itself, and how much in the horn?
 4. Does the horn's steel screw under the magnet disturb the encoder?
 5. Is a longer arm for the low end worth a third print, or does the tilt test cover it?
-6. Is a finite-element check of the arm and bracket needed once the sizes are real, or do the beam formulas and a tap test settle it?
+6. The finite-element check of the arm holds it rigidly at the hole walls. How do real screws and a printed part's layers change the picture?
+7. The encoder's filter delays its reading by about 2 ms as delivered. Measure it and take it off, or shorten it in the chip's settings?
 
 ## 4. What comes next
 

@@ -24,12 +24,15 @@ Code, part specs and data sheets: [github.com/ticohannan/open-servo-shaker](http
 | [Wiring](wiring.md) | Diagram, supply, fuse, switch, pins for each board |
 | [Controllers and voltages](controllers-and-voltages.md) | Which controller goes with which encoder connection, which combinations to avoid, and why |
 | [Measuring the shaft's angle](angle-sensing.md) | The options, what the firmware reads, the encoder board in hand |
+| [AS5600 notes](as5600-notes.md) | What this project takes from the encoder chip's data sheet: pins, limits, registers, timing, magnet |
 
 ## Run it
 
 | Page | What it covers |
 | --- | --- |
 | [First run](first-run.md) | The order of work for the first time with hardware |
+| [Bench sheet](bench-sheet.md) | One sheet to print and fill in: caliper, multimeter, first readings |
+| [Results](results.md) | Empty until the first run; what will go there |
 | [Firmware](firmware.md) | Where the pulse comes from, what happens each period, what it prints and refuses |
 | [Software](software.md) | The Python package, by task |
 | [Python reference](reference.md) | Every function, with its arguments |

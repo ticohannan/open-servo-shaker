@@ -24,6 +24,7 @@ It is not a vibration shaker: a servo does not reach the frequencies of machiner
 | Arm analysis | [docs/arm-analysis.md](docs/arm-analysis.md) | Stiffness, deflection and stress of every arm drawn and proposed, by material, length and load case |
 | Firmware, software | [docs/firmware.md](docs/firmware.md), [docs/software.md](docs/software.md), [docs/reference.md](docs/reference.md) | How the sketch works; the Python package by task; every function |
 | When something is wrong | [docs/troubleshooting.md](docs/troubleshooting.md) | What each fault should look like |
+| AS5600 notes, bench sheet, results | [docs/as5600-notes.md](docs/as5600-notes.md), [docs/bench-sheet.md](docs/bench-sheet.md), [docs/results.md](docs/results.md) | The encoder chip's facts in one place; a sheet to fill in at the bench; where results will go |
 | State | [docs/status.md](docs/status.md) | What is written, tested and run, and what is still assumed |
 | First run | [docs/first-run.md](docs/first-run.md) | The order of work for the first session with hardware |
 | Printed parts | [cad/](cad/README.md) | Stand, arms and encoder bracket as part specs, with the dimensions still to be measured |

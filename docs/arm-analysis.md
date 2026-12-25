@@ -166,3 +166,24 @@ Swinging barely loads the arm. The stall case does not depend on length: the ser
 - **A 10 N push on the tip** stresses the thin direction about as much (3.0 MPa) and bends the tip 0.7 mm.
 - **Longer arms need a deeper section or metal.** The frequency falls with length to the power 1.5 for a given tip mass; the tables show which alternatives stay above 100 Hz.
 - **Not covered:** the horn's screws and the plastic around them, fatigue over many swings, creep of a loaded printed part, heat from the servo, and the thin direction's response to the servo's own vibration.
+
+## 8. Finite-element check at the horn's holes
+
+### arm_100_blocked
+
+How much do the horn's screw holes raise the stress in the 100 mm arm when it is blocked with the servo at stall, and when its tip is pushed along the shaft? The beam formulas of docs/arm-analysis.md leave the holes out and allow a factor of 3 for them.
+
+*Simulated*: CalculiX, second-order tetrahedra, on the solid of `cad/specs/boom_100.json`, linear and isotropic with E = 3 GPa and Poisson's ratio 0.36 (*assumed*). The arm is held rigidly at the walls of the four horn holes, which is harsher than screws and a clamped face. Study: [`cad/sim/arm_100_blocked/study.json`](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/sim/arm_100_blocked/study.json).
+
+| Case | Mesh size | Elements | Peak stress at the holes | Peak stress on the outer faces | Tip moves |
+| --- | --- | --- | --- | --- | --- |
+| stall: 24.52 N on the tip's end face | 4 mm | 8240 | 5.0 MPa | 5.0 MPa | 0.62 mm |
+| stall: 24.52 N on the tip's end face | 2.67 mm | 13676 | 4.1 MPa | 4.1 MPa | 0.62 mm |
+| stall: 24.52 N on the tip's end face | 1.78 mm | 29413 | 4.1 MPa | 4.1 MPa | 0.62 mm |
+| push: 10 N on the tip's end face | 4 mm | 8240 | 7.7 MPa | 7.6 MPa | 0.89 mm |
+| push: 10 N on the tip's end face | 2.67 mm | 13676 | 8.0 MPa | 7.3 MPa | 0.89 mm |
+| push: 10 N on the tip's end face | 1.78 mm | 29413 | 8.0 MPa | 8.0 MPa | 0.89 mm |
+
+At the finest mesh the peak at the holes is stall: 4.1 MPa, 9.8 times under the 40 MPa taken; push: 8.0 MPa, 5.0 times under the 40 MPa taken. The peak changes little between the last two meshes, so it is a property of the model and not of the mesh. Set these beside the beam stresses of section 6 for the same arm: the ratio is what the holes add, in place of the factor of 3 allowed there. The loads act on the tip's end face, 16 mm beyond the sensor's place, so the force for the stall case is the stall torque over that longer arm.
+
+Not in this model: the layers of a printed part, the screws and the horn's face, the magnet's boss as a notch, and anything that changes with time.

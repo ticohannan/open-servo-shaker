@@ -48,6 +48,8 @@ python -m servoshaker run --port COM5 --out runs/first      # run it; one log fi
 python -m servoshaker report runs/first                     # the table again from the files
 ```
 
+`report <folder> --plot response.svg` also draws gain and lag against frequency (needs matplotlib). Readings the encoder did not answer are left out and counted in the table's `missed` column.
+
 `plan` and `run` take `--amplitudes`, `--frequencies` and `--cycles`; `run` takes `--slope` (pulse width per degree, once measured) and `--log-every`; `report` takes `--counts-per-turn` and `--sign`. Swings the servo's speed does not allow are left out of the table. Ctrl-C sends `stop` before leaving.
 
 The same by hand:
@@ -59,6 +61,12 @@ swing = log.parse(text)["swings"][0]
 keep = log.steady(swing)                                    # without the first and last cycles
 angle = log.angle_deg(swing["angle_raw"])                   # counts to degrees
 checks.response(swing["t_s"][keep], swing["cmd_deg"][keep], angle[keep], swing["frequency_hz"])
+```
+
+Before the encoder serves as a reference, set it beside gravity: shaft level, the arm held at several angles with `to`, one mean per hold.
+
+```python
+checks.against_gravity(sensor_deg, along_g, outward_g)     # slope 1, a zero offset, and what a straight line leaves
 ```
 
 ## 5. A sensor on the arm

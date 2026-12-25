@@ -80,13 +80,17 @@ def angle_deg(angle_raw, counts_per_turn: int = 4096, sign: float = 1.0):
     """The shaft sensor's counts as degrees about their own mean, unwrapped across the sensor's zero.
     ``counts_per_turn``: 4096 for a 12-bit magnetic encoder over a full turn; for a potentiometer on an
     analog input use counts over its electrical travel, scaled to a turn (for example 1024 * 360 / 300
-    for a 300 degree potentiometer on a 10-bit input). ``sign``: -1 if the sensor counts the other way."""
+    for a 300 degree potentiometer on a 10-bit input). ``sign``: -1 if the sensor counts the other way.
+
+    A reading of -1 is one the sensor did not answer: it comes back as NaN and the rest are unwrapped
+    across it. A log in which every reading is -1 has no angle sensor and raises ValueError."""
     raw = np.asarray(angle_raw, dtype=float)
-    if (raw < 0).any():
+    ok = raw >= 0
+    if not ok.any():
         raise ValueError("no angle sensor in this log (angle_raw is -1)")
-    turns = np.unwrap(raw * (2 * np.pi / counts_per_turn)) / (2 * np.pi)
-    deg = sign * 360.0 * turns
-    return deg - deg.mean()
+    deg = np.full(raw.shape, np.nan)
+    deg[ok] = sign * 360.0 * np.unwrap(raw[ok] * (2 * np.pi / counts_per_turn)) / (2 * np.pi)
+    return deg - np.nanmean(deg)
 
 
 def steady(swing: dict, cycles_off: float = 1.5) -> np.ndarray:

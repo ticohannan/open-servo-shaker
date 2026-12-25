@@ -177,9 +177,12 @@ def response(t, command_deg, angle_deg, frequency_hz: float) -> dict:
     arm is late), ``swing_deg`` and ``commanded_deg`` (amplitudes), ``third_order`` (share of third-order
     content in the measured angle: the speed limit turning the sine into a triangle) and ``residual_deg``
     (what a sine with its second and third orders leaves: steps, play, noise). Use a stretch of whole
-    cycles at full amplitude, after the first cycle.
+    cycles at full amplitude, after the first cycle. Samples whose measured angle is NaN (readings the
+    sensor did not answer) are left out.
     """
-    t = np.asarray(t, dtype=float)
+    t, command_deg, angle_deg = (np.asarray(x, dtype=float) for x in (t, command_deg, angle_deg))
+    ok = np.isfinite(angle_deg)
+    t, command_deg, angle_deg = t[ok], command_deg[ok], angle_deg[ok]
     if len(t) < 16:
         raise ValueError("fewer than 16 samples")
     f = find_frequency(t, np.asarray(command_deg, dtype=float), frequency_hz)
@@ -190,6 +193,35 @@ def response(t, command_deg, angle_deg, frequency_hz: float) -> dict:
             "lag_ms": float(lag / (2 * np.pi * f) * 1000.0), "swing_deg": a_got, "commanded_deg": a_cmd,
             "third_order": float(got["amplitude"][2, 0] / a_got) if a_got else float("nan"),
             "residual_deg": float(got["residual_rms"][0])}
+
+
+def against_gravity(sensor_deg, along_g, outward_g=None) -> dict:
+    """The shaft sensor against gravity, with the shaft level and the arm at rest at several angles.
+
+    Step the arm with ``to`` over the range in use and hold at each angle; give one value per hold:
+    ``sensor_deg``, the shaft sensor's angle (``servoshaker.log.angle_deg`` or the mean of it), and
+    ``along_g``, the mean reading of an accelerometer on the arm along the direction of swing, in g.
+    At rest that reading is sin of the arm's angle from straight down. With ``outward_g`` (the reading
+    along the arm, outward) the angle comes from both axes and does not depend on the accelerometer's
+    scale; without it, from ``along_g`` alone, which needs angles well inside 90 degrees.
+
+    Returns ``slope`` (gravity's degrees per sensor degree: 1 for a sensor whose scale is right, -1 for
+    one that counts the other way), ``offset_deg`` (where the sensor's zero lies from straight down),
+    ``residual_rms_deg`` and ``residual_max_deg`` (what a straight line leaves: the sensor's error of
+    shape over this range, with the accelerometer's noise and misalignment in it), ``residual_deg`` (per
+    hold) and ``n``.
+    """
+    sensor, along = np.asarray(sensor_deg, dtype=float), np.asarray(along_g, dtype=float)
+    if len(sensor) != len(along) or len(sensor) < 3:
+        raise ValueError("at least three holds, one sensor angle and one reading each")
+    if outward_g is None:
+        gravity = np.degrees(np.arcsin(np.clip(along, -1.0, 1.0)))
+    else:
+        gravity = np.degrees(np.arctan2(along, -np.asarray(outward_g, dtype=float)))
+    slope, offset = np.polyfit(sensor, gravity, 1)
+    left = gravity - (offset + slope * sensor)
+    return {"slope": float(slope), "offset_deg": float(-offset / slope), "residual_rms_deg": float(np.sqrt(np.mean(left**2))),
+            "residual_max_deg": float(np.max(np.abs(left))), "residual_deg": left, "n": int(len(sensor))}
 
 
 def camera_response(t, led, frequency_hz: float, commanded_deg: float, seconds: float, x_px=None, y_px=None, pivot_px=None,

@@ -69,7 +69,9 @@ A 3 mm plate that bolts to four holes of the tip's grid and carries a 1 × 1 inc
 
 [With the 100 mm arm](viewer/?part=shaker_100) · [with the 50 mm arm](viewer/?part=shaker_050): the whole rig, to turn, pull apart, swing and lay on its side.
 
-The parts are written as dimensioned specs, not as mesh files: every size comes from one table in [`cad/design.py`](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/design.py), which writes the specs in [`cad/specs/`](https://github.com/ticohannan/open-servo-shaker/tree/main/cad/specs). Change a size in the table, run the script, and every part and both assemblies follow. How they are previewed and built: [`cad/README.md`](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/README.md).
+Files to print, an STL and a STEP of each part, are in [`cad/print/`](https://github.com/ticohannan/open-servo-shaker/tree/main/cad/print). They follow the present sizes, which are partly guessed: measure first (section 3).
+
+The parts are written as dimensioned specs: every size comes from one table in [`cad/design.py`](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/design.py), which writes the specs in [`cad/specs/`](https://github.com/ticohannan/open-servo-shaker/tree/main/cad/specs). Change a size in the table, run the script, and every part and both assemblies follow. How they are previewed and built: [`cad/README.md`](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/README.md).
 
 ## 3. Measure before printing
 

@@ -96,7 +96,8 @@ def run_plan(port: str, plan, out_dir, baud: int = 115200, slope_us_per_deg: flo
 def summarise(out_dir, counts_per_turn: int = 4096, sign: float = 1.0) -> list:
     """One row per swing in ``out_dir``: what was asked, the frequency made, and, where the log has a
     shaft sensor's readings, ``gain``, ``lag_ms``, ``lag_deg``, ``third_order`` and ``residual_deg``
-    (``checks.response`` over the stretch at full amplitude). Also written as ``summary.csv`` there."""
+    (``checks.response`` over the stretch at full amplitude) and ``missed``, the number of readings the
+    sensor did not answer in that stretch. Also written as ``summary.csv`` there."""
     out_dir = Path(out_dir)
     rows = []
     for path in sorted(out_dir.glob("*.log")):
@@ -112,14 +113,19 @@ def summarise(out_dir, counts_per_turn: int = 4096, sign: float = 1.0) -> list:
                     row["note"] = "cut short"
                 elif keep.sum() < 16:
                     row["note"] = "too short to fit"
-                elif (swing["angle_raw"] < 0).any():
+                elif (swing["angle_raw"] < 0).all():
                     row["note"] = "no angle sensor"
                 else:
-                    got = checks.response(swing["t_s"][keep], swing["cmd_deg"][keep], log.angle_deg(swing["angle_raw"][keep], counts_per_turn, sign),
-                                          swing["frequency_hz"])
-                    row.update({k: got[k] for k in ("gain", "lag_ms", "lag_deg", "third_order", "residual_deg")})
+                    row["missed"] = int((swing["angle_raw"][keep] < 0).sum())       # readings the sensor did not answer
+                    if row["missed"] > 0.2 * keep.sum():
+                        row["note"] = "too many missed readings"
+                    else:
+                        got = checks.response(swing["t_s"][keep], swing["cmd_deg"][keep],
+                                              log.angle_deg(swing["angle_raw"][keep], counts_per_turn, sign), swing["frequency_hz"])
+                        row.update({k: got[k] for k in ("gain", "lag_ms", "lag_deg", "third_order", "residual_deg")})
+                        row["note"] = f"{row['missed']} missed" if row["missed"] else ""
             rows.append(row)
-    columns = ["file", "amplitude_deg", "frequency_hz", "ran_s", "peak_rate_dps", "gain", "lag_ms", "lag_deg", "third_order", "residual_deg", "note"]
+    columns = ["file", "amplitude_deg", "frequency_hz", "ran_s", "peak_rate_dps", "gain", "lag_ms", "lag_deg", "third_order", "residual_deg", "missed", "note"]
     with open(out_dir / "summary.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=columns)
         writer.writeheader()
@@ -139,3 +145,44 @@ def table(rows) -> str:
                      f"{cell(r, 'gain', '{:.3f}'):>6} {cell(r, 'lag_ms', '{:.1f}'):>7} {cell(r, 'lag_deg', '{:.1f}'):>8} "
                      f"{cell(r, 'third_order', '{:.3f}'):>6} {cell(r, 'residual_deg', '{:.3f}'):>9}  {r.get('note', '')}")
     return "\n".join(lines)
+
+
+def plot(rows, path, title: str = "How the arm followed the command") -> None:
+    """The rows of ``summarise`` as two panels against frequency, gain above and lag below, one line per
+    amplitude. Written to ``path`` (.svg or .png). Needs matplotlib."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import FuncFormatter
+
+    good = [r for r in rows if isinstance(r.get("gain"), float) and not np.isnan(r["gain"])]
+    if not good:
+        raise ValueError("no swing in these rows has a gain: no angle sensor, or nothing ran to its end")
+    ink, muted, grid = "#191919", "#666666", "#e4e4e4"
+    colours = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+    amplitudes = sorted({r["amplitude_deg"] for r in good})
+    if len(amplitudes) > len(colours):
+        raise ValueError(f"more than {len(colours)} amplitudes: plot them in groups")
+    fig, axes = plt.subplots(2, 1, figsize=(7.6, 6.4), sharex=True)
+    for ax, key, label in ((axes[0], "gain", "Gain: measured swing / commanded"), (axes[1], "lag_ms", "Lag behind the command (ms)")):
+        for colour, amplitude in zip(colours, amplitudes):
+            pts = sorted((r["frequency_hz"], r[key]) for r in good if r["amplitude_deg"] == amplitude)
+            ax.plot([p[0] for p in pts], [p[1] for p in pts], "-o", color=colour, linewidth=2, markersize=6, markeredgecolor="white", markeredgewidth=1.2,
+                    label=f"±{amplitude:g}°")
+        ax.set_xscale("log")
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+        ax.set_ylabel(label, color=muted)
+        ax.grid(True, which="major", color=grid, linewidth=0.8)
+        ax.set_axisbelow(True)
+        ax.tick_params(colors=muted, length=0)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        for side in ("left", "bottom"):
+            ax.spines[side].set_color(grid)
+    axes[0].axhline(1.0, color=muted, linewidth=1, linestyle=(0, (4, 3)))
+    axes[0].legend(frameon=False, fontsize=9, title="Commanded swing", title_fontsize=9)
+    axes[1].set_xlabel("Swing frequency (Hz)", color=muted)
+    axes[0].set_title(title, loc="left", fontsize=11.5, color=ink)
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)

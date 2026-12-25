@@ -23,6 +23,18 @@ python tools/build_docs.py <sw-claude-kit>
 
 That writes the specs and `MEASURE.md` again, a 3D view of every part and assembly for the site (`docs/viewer/parts/`), the [arm analysis](../docs/arm-analysis.md) with its plots, and the Python reference, and records what they were made from. The repository's tests fail while the design and those pages disagree. To propose another arm, add a row to `ARM_VARIANTS` in `design.py`; to add a part, write its function there and add it to `main()`.
 
+## Finite-element studies
+
+`sim/<study>/study.json` is a study in the kit's format; `summary.json` beside it is what a run gave, and the [arm analysis](../docs/arm-analysis.md) prints it. To run one again after the arm has changed (needs Gmsh and CalculiX):
+
+```
+cd <sw-claude-kit>
+python -m swbridge.ccxrun <this repo>/cad/sim/arm_100_blocked/study.json
+python <this repo>/tools/build_docs.py <sw-claude-kit>
+```
+
+The page says so when a study is older than its part.
+
 ## How these are made
 
 `design.py` holds every dimension in one table and writes the specs, in the partspec format of [sw-claude-kit](https://github.com/ticohannan/sw-claude-kit), which previews them with build123d and can build them as native SolidWorks parts. To change a dimension, change it in `design.py` and run:

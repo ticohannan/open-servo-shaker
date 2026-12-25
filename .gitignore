@@ -5,3 +5,5 @@ build/
 dist/
 _internal/
 handoff_check.json
+cad/sim/*/_ccx/
+cad/sim/*/results_ccx.json

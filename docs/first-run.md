@@ -32,9 +32,10 @@ The order of work for the first session with hardware, each step building on the
 ## 5. Encoder
 
 1. Set `ANGLE_SOURCE` in the sketch and load it: `ANGLE_AS5600_SOFT` for a 3.3 V board on a Mega's D22 and D23, `ANGLE_AS5600` on a Teensy or behind a level shifter. The first line now says `angle=as5600`.
-2. `swing 5 0.5 10`: the last column changes smoothly. A constant −1 means the board does not answer: wiring, supply, address.
-3. Gap: with the arm at rest, the last column should not jump by more than a count or two. If it does, or reads the same number whatever the angle, the magnet is too far, too near or off the axis: add or remove washers under the bracket's foot.
-4. Against gravity, shaft horizontal, an accelerometer on the arm: step with `to -40`, `to -30`, … `to 40`, hold each for 5 s, and set the encoder's angle beside asin of the accelerometer's reading along the swing. The two should differ by a constant and no more than a few tenths of a degree across the range.
+2. Read the first line: `magnet=ok`, and `agc` near the middle of its range. If not, add or remove washers under the bracket's foot and send `status` again.
+3. `swing 5 0.5 10`: the last column changes smoothly. A constant −1 means the board does not answer: wiring, supply, address.
+4. Gap: with the arm at rest, the last column should not jump by more than a count or two. If it does, or reads the same number whatever the angle, the magnet is too far, too near or off the axis: add or remove washers under the bracket's foot.
+5. Against gravity, shaft horizontal, an accelerometer on the arm: step with `to -40`, `to -30`, … `to 40`, hold each for 5 s, and set the encoder's angle beside asin of the accelerometer's reading along the swing (`servoshaker.checks.against_gravity` does the comparison). The two should differ by a constant and no more than a few tenths of a degree across the range.
 
 ## 6. The table
 

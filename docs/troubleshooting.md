@@ -27,8 +27,10 @@ What each fault should look like and where to look. None of this has been seen o
 
 | Seen | Likely cause | Do |
 | --- | --- | --- |
+| First line says `magnet=silent` | The chip does not answer at all | As the next row |
+| First line says `magnet=none`, `weak` or `strong` | No magnet, too far, or too near | Send `status` while changing the washers under the bracket's foot until it says `ok` and `agc` is near mid-range |
 | Last column always −1 | The chip does not answer: no supply, SDA and SCL swapped, wrong pins for the `ANGLE_SOURCE` chosen | The multimeter checks of [controllers-and-voltages.md](controllers-and-voltages.md), section 10 |
-| −1 now and then | Marginal levels or noise on the I2C lines | Shorter wires, away from the servo's leads; measure the 3.3 V and 5 V pins; a level shifter for full margin. `servoshaker.log.angle_deg` refuses a log that contains a −1, so drop those rows first |
+| −1 now and then | Marginal levels or noise on the I2C lines | Shorter wires, away from the servo's leads; measure the 3.3 V and 5 V pins; a level shifter for full margin. The analysis leaves those readings out and `report` counts them in its `missed` column; more than a fifth missed and it gives no gain for that swing |
 | The same number whatever the angle | Magnet missing, far too distant, or magnetised through its thickness | A magnet magnetised across its diameter, 0.5 to 3 mm from the chip |
 | Jumps of many counts at rest | Magnet too far or too weak, or off the axis | Fewer washers under the bracket's foot; centre the chip by the sight hole |
 | The angle swings the wrong way against the command | DIR, or simply which side the chip looks from | `sign=-1` in the analysis, or DIR to 3.3 V instead of ground |

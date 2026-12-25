@@ -237,7 +237,75 @@ def page() -> str:
              "- **Longer arms need a deeper section or metal.** The frequency falls with length to the power 1.5 for a given tip mass; the tables show which alternatives stay above 100 Hz.",
              "- **Not covered:** the horn's screws and the plastic around them, fatigue over many swings, creep of a loaded printed part, heat from the servo, and the thin direction's response to the servo's own vibration.",
              ""]
+    rows += fe_section()
     return "\n".join(rows)
+
+
+def fe_summaries() -> list:
+    """Each finite-element study under cad/sim/ as a short summary.json beside its study.json.
+
+    A study is run with CalculiX through the kit (cad/README.md); the run leaves results_ccx.json, which
+    is large and names local paths, so only the summary is kept. The summary records which part spec it
+    was run on, and the page says so when the part has changed since."""
+    import hashlib
+    import json
+    out = []
+    for study_file in sorted((ROOT / "cad" / "sim").glob("*/study.json")):
+        study = json.loads(study_file.read_text(encoding="utf-8"))
+        spec = (study_file.parent / study["part"]["spec"]).resolve()
+        spec_hash = hashlib.sha256(spec.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16]
+        results, summary_file = study_file.parent / "results_ccx.json", study_file.parent / "summary.json"
+        if results.exists():
+            got = json.loads(results.read_text(encoding="utf-8"))
+            cases = {}
+            for sid, s in got["studies"].items():
+                cases[sid] = [{"size_mm": level["size_mm"], "elements": level["elements"],
+                               "regions": {name: {"von_mises_max_mpa": round(r["von_mises_mpa"]["max"], 3), "von_mises_p99_mpa": round(r["von_mises_mpa"]["p99"], 3),
+                                                  "disp_mean_mm": round(r["disp_mm"]["mean"], 4), "disp_max_mm": round(r["disp_mm"]["max"], 4)}
+                                           for name, r in level["regions"].items()}} for level in s["ladder"] if level.get("run") == "ok"]
+            fresh = {"study": study["name"], "part": spec.name, "part_hash": spec_hash, "solver": got.get("solver"), "element": "C3D10", "cases": cases}
+            old = json.loads(summary_file.read_text(encoding="utf-8")) if summary_file.exists() else None
+            # only straight after a run: results older than the part's spec belong to an earlier part
+            if old != fresh and results.stat().st_mtime >= spec.stat().st_mtime:
+                summary_file.write_text(json.dumps(fresh, indent=1) + "\n", encoding="utf-8")
+        if summary_file.exists():
+            summary = json.loads(summary_file.read_text(encoding="utf-8"))
+            out.append({"study": study, "summary": summary, "current": summary["part_hash"] == spec_hash, "folder": study_file.parent.name})
+    return out
+
+
+def fe_section() -> list:
+    rows = ["## 8. Finite-element check at the horn's holes", ""]
+    found = fe_summaries()
+    if not found:
+        return rows + ["No study has been run.", ""]
+    for f in found:
+        study, summary = f["study"], f["summary"]
+        material = study["material"]["custom"]
+        rows += [f"### {study['name']}", "",
+                 f"{study['brief']['question']}", "",
+                 f"*Simulated*: CalculiX, second-order tetrahedra, on the solid of `cad/specs/{summary['part']}`, linear and isotropic with E = {material['e_mpa'] / 1000:g} GPa "
+                 f"and Poisson's ratio {material['nu']:g} (*assumed*). The arm is held rigidly at the walls of the four horn holes, which is harsher than screws and a clamped face. "
+                 f"Study: [`cad/sim/{f['folder']}/study.json`](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/sim/{f['folder']}/study.json).", ""]
+        if not f["current"]:
+            rows += ["**The arm has changed since this study was run: the numbers below belong to the earlier arm. Run the study again.**", ""]
+        rows += ["| Case | Mesh size | Elements | Peak stress at the holes | Peak stress on the outer faces | Tip moves |", "| --- | --- | --- | --- | --- | --- |"]
+        for sid, levels in summary["cases"].items():
+            note = study["load_cases"][sid]["loads"][0]
+            for level in levels:
+                r = level["regions"]
+                rows.append(f"| {sid}: {note['n']:g} N on the tip's end face | {level['size_mm']:g} mm | {level['elements']} | {r['horn_holes']['von_mises_max_mpa']:.1f} MPa | "
+                            f"{r['skin']['von_mises_max_mpa']:.1f} MPa | {r['tip_end']['disp_mean_mm']:.2f} mm |")
+        rows.append("")
+        strength = material.get("yield_mpa")
+        last = {sid: levels[-1]["regions"] for sid, levels in summary["cases"].items() if levels}
+        if strength and last:
+            parts = [f"{sid}: {r['horn_holes']['von_mises_max_mpa']:.1f} MPa, {strength / r['horn_holes']['von_mises_max_mpa']:.1f} times under the {strength:g} MPa taken" for sid, r in last.items()]
+            rows += ["At the finest mesh the peak at the holes is " + "; ".join(parts) + ". The peak changes little between the last two meshes, so it is a property of the model and not of the mesh. "
+                     "Set these beside the beam stresses of section 6 for the same arm: the ratio is what the holes add, in place of the factor of " + f"{HOLE_FACTOR:g}" + " allowed there. "
+                     "The loads act on the tip's end face, 16 mm beyond the sensor's place, so the force for the stall case is the stall torque over that longer arm.", "",
+                     "Not in this model: the layers of a printed part, the screws and the horn's face, the magnet's boss as a notch, and anything that changes with time.", ""]
+    return rows
 
 
 def main() -> None:

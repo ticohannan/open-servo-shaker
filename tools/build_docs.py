@@ -4,7 +4,7 @@
     python tools/build_docs.py <path to sw-claude-kit>
 
 In order: the part specs and the measuring list (cad/design.py), a 3D view of every part and assembly
-(cad/mesh.py, which needs the kit), the arm analysis and its plots (tools/arm_analysis.py), and the
+(cad/mesh.py, which needs the kit), the arm analysis and its plots (tools/arm_analysis.py), the bench sheet (tools/bench_sheet.py), and the
 Python reference (tools/make_reference.py). It then records what it was made from in docs/generated.json;
 tests/test_docs_current.py fails when the design or the beam formulas have changed since.
 
@@ -36,7 +36,7 @@ def inputs() -> dict:
 
 
 def main(kit: str) -> None:
-    for command in (["cad/design.py"], ["cad/mesh.py", kit], ["tools/arm_analysis.py"], ["tools/make_reference.py"]):
+    for command in (["cad/design.py"], ["cad/mesh.py", kit], ["tools/arm_analysis.py"], ["tools/bench_sheet.py"], ["tools/make_reference.py"]):
         subprocess.run([sys.executable, *command], cwd=ROOT, check=True)
     for picture in (ROOT / "cad" / "drafts").glob("*/*.png"):          # flat pictures, where the kit's previews exist
         name = picture.parent.name if picture.name == "preview.png" else picture.stem.replace("_default", "")
