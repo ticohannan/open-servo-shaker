@@ -73,7 +73,7 @@ def main(kit: str) -> None:
         old.unlink()
     prints = HERE / "print"
     prints.mkdir(exist_ok=True)
-    for old in list(prints.glob("*.stl")) + list(prints.glob("*.step")):
+    for old in list(prints.glob("*.stl")) + list(prints.glob("*.step")) + list(prints.glob("*.3mf")):
         old.unlink()
     written = []
     for path in sorted((HERE / "specs").glob("*.json")):

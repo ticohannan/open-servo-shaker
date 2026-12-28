@@ -4,11 +4,11 @@ First layout of the shaker's mechanical parts. Nothing has been printed, and mos
 
 | Part | Spec | What it is |
 | --- | --- | --- |
-| Stand | `specs/stand.json` | A table the servo hangs through, on two legs with feet for bolts or clamps. Laid on its long side, the shaft is horizontal. Printed upside down, no supports |
+| Stand | `specs/stand.json` | A table the servo hangs through, on two legs with feet for bolts or clamps. Laid on its long side, the shaft is horizontal. Printed on its long side, supports inside the servo's opening |
 | Arm, 100 mm | `specs/boom_100.json` | A 20 × 10 mm bar bolted on the horn, wide side along the swing, with a boss over the shaft that holds the encoder's magnet and, at its tip, a 32 mm pad with a 3 × 3 grid of M3 holes at 10 mm, its middle hole 100 mm from the shaft |
-| Adapter plate, 1 inch board | `specs/adapter_plate_1in.json` | A 3 mm plate that bolts to four holes of the grid and carries a 1 × 1 inch sensor board on four M2.5 holes |
+| Adapter plates | `specs/adapter_iis3dwb.json`, `adapter_adxl375.json`, `adapter_lsm6dsv16x.json` | 6 or 8 mm plates held on the tip's grid by sunk M3 screws; each carries one sensor board on screws into nuts held under the plate |
 | Arm, 50 mm | `specs/boom_050.json` | The same with the grid's middle at 50 mm, for the top of the frequency range |
-| Encoder bracket | `specs/encoder_bracket.json` | A post behind the servo with an arm over the shaft; the AS5600 board hangs under it on four M3 screws and spacers, chip down, 0.8 mm above the magnet. Printed on its side, no supports |
+| Encoder bracket | `specs/encoder_bracket.json` | A post behind the servo with an arm over the shaft; the AS5600 board hangs under it on four M3 screws and spacers, chip down, 0.8 mm above the magnet. Printed on its back, no supports |
 | Board spacer | `specs/board_spacer.json` | Four 3 mm tubes between the board and the bracket: room for the solder joints and wires on the board's back. M3 nuts or washers do the same |
 | Servo, encoder board | `specs/servo_stub.json`, `specs/board_stub.json` | Plain blocks standing in for the bought parts, to check clearances |
 | Assemblies | `specs/shaker_100.asm.json`, `specs/shaker_050.asm.json` | Where each part sits; checked for interference |

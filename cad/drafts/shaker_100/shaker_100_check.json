@@ -351,16 +351,16 @@
     ]
    },
    "volumes": {
-    "stand": 98059.422,
+    "stand": 98019.838,
     "servo": 32576.028,
-    "boom": 28342.737,
-    "adapter": 2883.787,
-    "bracket": 37982.004,
+    "boom": 29563.249,
+    "adapter": 5303.613,
+    "bracket": 37971.008,
     "board": 787.82,
-    "spacer1": 72.312,
-    "spacer2": 72.312,
-    "spacer3": 72.312,
-    "spacer4": 72.312
+    "spacer1": 69.013,
+    "spacer2": 69.013,
+    "spacer3": 69.013,
+    "spacer4": 69.013
    },
    "interference": {
     "ok": true,
@@ -371,5 +371,35 @@
   }
  },
  "ok": true,
- "linked": {}
+ "linked": {},
+ "bom": [
+  {
+   "part": "stand",
+   "quantity": 1
+  },
+  {
+   "part": "servo_stub",
+   "quantity": 1
+  },
+  {
+   "part": "boom_100",
+   "quantity": 1
+  },
+  {
+   "part": "adapter_iis3dwb",
+   "quantity": 1
+  },
+  {
+   "part": "encoder_bracket",
+   "quantity": 1
+  },
+  {
+   "part": "board_stub",
+   "quantity": 1
+  },
+  {
+   "part": "board_spacer",
+   "quantity": 4
+  }
+ ]
 }

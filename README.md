@@ -21,6 +21,7 @@ It is not a vibration shaker: a servo does not reach the frequencies of machiner
 | Controllers and voltages | [docs/controllers-and-voltages.md](docs/controllers-and-voltages.md) | Which controller goes with which encoder connection, which combinations to avoid, and why |
 | Design and reasons | [docs/design.md](docs/design.md) | What it is for, the requirements, and why each part is the way it is |
 | Parts and assembly | [docs/parts.md](docs/parts.md) | What to buy, print and measure, and the order of assembly |
+| Printing, measurements | [docs/printing.md](docs/printing.md), [docs/measurements.md](docs/measurements.md) | One file with every part on one bed and how to print it; the caliper readings the parts are drawn from |
 | Arm analysis | [docs/arm-analysis.md](docs/arm-analysis.md) | Stiffness, deflection and stress of every arm drawn and proposed, by material, length and load case |
 | Firmware, software | [docs/firmware.md](docs/firmware.md), [docs/software.md](docs/software.md), [docs/reference.md](docs/reference.md) | How the sketch works; the Python package by task; every function |
 | When something is wrong | [docs/troubleshooting.md](docs/troubleshooting.md) | What each fault should look like |

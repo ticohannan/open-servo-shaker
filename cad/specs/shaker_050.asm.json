@@ -40,7 +40,7 @@
   },
   {
    "id": "adapter",
-   "part": "adapter_plate_1in",
+   "part": "adapter_iis3dwb",
    "ref": "stand",
    "at": [
     "RADIUS",

@@ -85,7 +85,7 @@ figcaption{font-size:.9rem;color:var(--muted);margin-top:8px;max-width:75ch}
 
   // ?part=<name> shows one part or the other assembly from parts/<name>.json; &embed=1 leaves only the view.
   const titles = {shaker_100: "The rig, 100 mm arm", shaker_050: "The rig, 50 mm arm", stand: "Stand", boom_100: "Arm, 100 mm", boom_050: "Arm, 50 mm",
-    encoder_bracket: "Encoder bracket", board_spacer: "Board spacer", adapter_plate_1in: "Adapter plate, 1 inch board"};
+    encoder_bracket: "Encoder bracket", board_spacer: "Board spacer", adapter_iis3dwb: "Adapter plate, IIS3DWB board", adapter_adxl375: "Adapter plate, ADXL375 board", adapter_lsm6dsv16x: "Adapter plate, LSM6DSV16X board"};
   const query = new URLSearchParams(location.search);
   const asked = (query.get("part") || "").replace(/[^a-z0-9_]/g, "");
   const which = titles[asked] ? asked : "shaker_100";

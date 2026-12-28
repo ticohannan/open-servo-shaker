@@ -1,6 +1,16 @@
 {
- "volume_mm3": 98059.422,
- "area_mm2": 34765.4332,
+ "volume_mm3": 98019.838,
+ "centre_mm": [
+  -10.0778,
+  0.0,
+  27.5817
+ ],
+ "moments_mm5": [
+  65073901.2,
+  281572675.1,
+  286892557.8
+ ],
+ "area_mm2": 34774.858,
  "bbox_mm": [
   -90.13,
   -32.0,
@@ -41,17 +51,17 @@
   {
    "id": "tab_holes",
    "op": "cut",
-   "volume_mm3": 98989.4591
+   "volume_mm3": 98963.0698
   },
   {
    "id": "bracket_holes",
    "op": "cut",
-   "volume_mm3": 98880.5087
+   "volume_mm3": 98840.9246
   },
   {
    "id": "foot_holes",
    "op": "cut",
-   "volume_mm3": 98059.422
+   "volume_mm3": 98019.838
   }
  ]
 }

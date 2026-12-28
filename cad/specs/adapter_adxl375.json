@@ -1,0 +1,160 @@
+{
+ "name": "adapter_adxl375",
+ "units": "mm",
+ "params": {
+  "pad": 32.0,
+  "t": 6.0,
+  "tip_pitch": 10.0,
+  "m3_clear": 3.6,
+  "m2_clear": 2.6,
+  "cb_d": 6.5,
+  "cb_h": 3.4,
+  "m3_nut_af": 5.8,
+  "m3_nut_h": 2.4,
+  "m2_nut_af": 4.4,
+  "m2_nut_h": 1.6
+ },
+ "features": [
+  {
+   "id": "plate",
+   "op": "extrude",
+   "depth": "t",
+   "profile": {
+    "rect": {
+     "w": "pad",
+     "h": "pad",
+     "cx": 0,
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "arm_holes",
+   "op": "cut",
+   "plane": {
+    "z": "t"
+   },
+   "depth": "t",
+   "dir": "-z",
+   "profile": [
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": "1*tip_pitch",
+      "cy": "0*tip_pitch"
+     }
+    },
+    {
+     "circle": {
+      "d": "m3_clear",
+      "cx": "-1*tip_pitch",
+      "cy": "0*tip_pitch"
+     }
+    }
+   ]
+  },
+  {
+   "id": "arm_counterbores",
+   "op": "cut",
+   "plane": {
+    "z": "t"
+   },
+   "depth": "cb_h",
+   "dir": "-z",
+   "profile": [
+    {
+     "circle": {
+      "d": "cb_d",
+      "cx": "1*tip_pitch",
+      "cy": "0*tip_pitch"
+     }
+    },
+    {
+     "circle": {
+      "d": "cb_d",
+      "cx": "-1*tip_pitch",
+      "cy": "0*tip_pitch"
+     }
+    }
+   ]
+  },
+  {
+   "id": "board_holes",
+   "op": "cut",
+   "plane": {
+    "z": "t"
+   },
+   "depth": "t",
+   "dir": "-z",
+   "profile": [
+    {
+     "circle": {
+      "d": "m2_clear",
+      "cx": 6.35,
+      "cy": 10.16
+     }
+    },
+    {
+     "circle": {
+      "d": "m2_clear",
+      "cx": 6.35,
+      "cy": -10.16
+     }
+    },
+    {
+     "circle": {
+      "d": "m2_clear",
+      "cx": -6.35,
+      "cy": 10.16
+     }
+    },
+    {
+     "circle": {
+      "d": "m2_clear",
+      "cx": -6.35,
+      "cy": -10.16
+     }
+    }
+   ]
+  },
+  {
+   "id": "nut_pockets",
+   "op": "cut",
+   "plane": {
+    "z": 0
+   },
+   "depth": "m2_nut_h + 1.8",
+   "dir": "+z",
+   "profile": [
+    {
+     "hex": {
+      "af": "m2_nut_af",
+      "cx": 6.35,
+      "cy": 10.16
+     }
+    },
+    {
+     "hex": {
+      "af": "m2_nut_af",
+      "cx": 6.35,
+      "cy": -10.16
+     }
+    },
+    {
+     "hex": {
+      "af": "m2_nut_af",
+      "cx": -6.35,
+      "cy": 10.16
+     }
+    },
+    {
+     "hex": {
+      "af": "m2_nut_af",
+      "cx": -6.35,
+      "cy": -10.16
+     }
+    }
+   ]
+  }
+ ]
+}

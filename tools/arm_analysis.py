@@ -285,7 +285,7 @@ def fe_section() -> list:
         rows += [f"### {study['name']}", "",
                  f"{study['brief']['question']}", "",
                  f"*Simulated*: CalculiX, second-order tetrahedra, on the solid of `cad/specs/{summary['part']}`, linear and isotropic with E = {material['e_mpa'] / 1000:g} GPa "
-                 f"and Poisson's ratio {material['nu']:g} (*assumed*). The arm is held rigidly at the walls of the four horn holes, which is harsher than screws and a clamped face. "
+                 f"and Poisson's ratio {material['nu']:g} (*assumed*). The arm is held rigidly at the walls of the four horn holes below their counterbores, which is harsher than screws and a clamped face. "
                  f"Study: [`cad/sim/{f['folder']}/study.json`](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/sim/{f['folder']}/study.json).", ""]
         if not f["current"]:
             rows += ["**The arm has changed since this study was run: the numbers below belong to the earlier arm. Run the study again.**", ""]
@@ -301,7 +301,12 @@ def fe_section() -> list:
         last = {sid: levels[-1]["regions"] for sid, levels in summary["cases"].items() if levels}
         if strength and last:
             parts = [f"{sid}: {r['horn_holes']['von_mises_max_mpa']:.1f} MPa, {strength / r['horn_holes']['von_mises_max_mpa']:.1f} times under the {strength:g} MPa taken" for sid, r in last.items()]
-            rows += ["At the finest mesh the peak at the holes is " + "; ".join(parts) + ". The peak changes little between the last two meshes, so it is a property of the model and not of the mesh. "
+            moved = max(abs(levels[-1]["regions"]["horn_holes"]["von_mises_max_mpa"] / levels[-2]["regions"]["horn_holes"]["von_mises_max_mpa"] - 1)
+                        for levels in summary["cases"].values() if len(levels) > 1)
+            settled = ("The peak changes little between the last two meshes, so it is a property of the model and not of the mesh. " if moved < 0.05 else
+                       f"The peak is still rising with a finer mesh (by up to {moved * 100:.0f} % at the last step): it sits on the edge of a rigidly held wall, "
+                       "where this model has a sharp corner and no settled value. Read it as the order of the stress there, not as a number. ")
+            rows += ["At the finest mesh the peak at the holes is " + "; ".join(parts) + ". " + settled +
                      "Set these beside the beam stresses of section 6 for the same arm: the ratio is what the holes add, in place of the factor of " + f"{HOLE_FACTOR:g}" + " allowed there. "
                      "The loads act on the tip's end face, 16 mm beyond the sensor's place, so the force for the stall case is the stall torque over that longer arm.", "",
                      "Not in this model: the layers of a printed part, the screws and the horn's face, the magnet's boss as a notch, and anything that changes with time.", ""]

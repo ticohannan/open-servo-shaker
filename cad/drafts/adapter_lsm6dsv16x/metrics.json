@@ -1,0 +1,62 @@
+{
+ "volume_mm3": 7503.0068,
+ "centre_mm": [
+  0.0,
+  0.1423,
+  3.9211
+ ],
+ "moments_mm5": [
+  695344.3,
+  725600.1,
+  1342158.5
+ ],
+ "area_mm2": 3452.5446,
+ "bbox_mm": [
+  -16.0,
+  -16.0,
+  0.0,
+  16.0,
+  16.0,
+  8.0
+ ],
+ "size_mm": [
+  32.0,
+  32.0,
+  8.0
+ ],
+ "faces": 25,
+ "edges": 57,
+ "valid": true,
+ "steps": [
+  {
+   "id": "plate",
+   "op": "extrude",
+   "volume_mm3": 8192.0
+  },
+  {
+   "id": "arm_holes",
+   "op": "cut",
+   "volume_mm3": 8029.1398
+  },
+  {
+   "id": "arm_counterbores",
+   "op": "cut",
+   "volume_mm3": 7780.6933
+  },
+  {
+   "id": "board_recess",
+   "op": "cut",
+   "volume_mm3": 7655.9021
+  },
+  {
+   "id": "board_holes",
+   "op": "cut",
+   "volume_mm3": 7582.615
+  },
+  {
+   "id": "nut_pockets",
+   "op": "cut",
+   "volume_mm3": 7503.0068
+  }
+ ]
+}

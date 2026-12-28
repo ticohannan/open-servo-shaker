@@ -8,12 +8,15 @@
   "boom_back": 12.0,
   "pad": 32.0,
   "horn_bolt_circle": 14.11,
-  "m3_clear": 3.4,
+  "m3_clear": 3.6,
   "tip_pitch": 10.0,
+  "cb_d": 6.5,
+  "horn_cb_h": 6.0,
+  "hub_d": 30.0,
   "boss_d": 6.37,
   "boss_h": 5.0,
   "magnet_d": 3.97,
-  "magnet_fit": 0.2,
+  "magnet_fit": 0.3,
   "magnet_t": 1.6,
   "head_d": 5.76,
   "head_h": 2.09
@@ -41,6 +44,18 @@
      "w": "pad",
      "h": "pad",
      "cx": "radius",
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "hub",
+   "op": "extrude",
+   "depth": "boom_t",
+   "profile": {
+    "circle": {
+     "d": "hub_d",
+     "cx": 0,
      "cy": 0
     }
    }
@@ -104,29 +119,68 @@
     {
      "circle": {
       "d": "m3_clear",
-      "cx": "1*horn_bolt_circle/2",
-      "cy": "0*horn_bolt_circle/2"
+      "cx": "1*horn_bolt_circle*0.35355339",
+      "cy": "1*horn_bolt_circle*0.35355339"
      }
     },
     {
      "circle": {
       "d": "m3_clear",
-      "cx": "-1*horn_bolt_circle/2",
-      "cy": "0*horn_bolt_circle/2"
+      "cx": "1*horn_bolt_circle*0.35355339",
+      "cy": "-1*horn_bolt_circle*0.35355339"
      }
     },
     {
      "circle": {
       "d": "m3_clear",
-      "cx": "0*horn_bolt_circle/2",
-      "cy": "1*horn_bolt_circle/2"
+      "cx": "-1*horn_bolt_circle*0.35355339",
+      "cy": "1*horn_bolt_circle*0.35355339"
      }
     },
     {
      "circle": {
       "d": "m3_clear",
-      "cx": "0*horn_bolt_circle/2",
-      "cy": "-1*horn_bolt_circle/2"
+      "cx": "-1*horn_bolt_circle*0.35355339",
+      "cy": "-1*horn_bolt_circle*0.35355339"
+     }
+    }
+   ]
+  },
+  {
+   "id": "horn_counterbores",
+   "op": "cut",
+   "plane": {
+    "z": "boom_t"
+   },
+   "depth": "horn_cb_h",
+   "dir": "-z",
+   "profile": [
+    {
+     "circle": {
+      "d": "cb_d",
+      "cx": "1*horn_bolt_circle*0.35355339",
+      "cy": "1*horn_bolt_circle*0.35355339"
+     }
+    },
+    {
+     "circle": {
+      "d": "cb_d",
+      "cx": "1*horn_bolt_circle*0.35355339",
+      "cy": "-1*horn_bolt_circle*0.35355339"
+     }
+    },
+    {
+     "circle": {
+      "d": "cb_d",
+      "cx": "-1*horn_bolt_circle*0.35355339",
+      "cy": "1*horn_bolt_circle*0.35355339"
+     }
+    },
+    {
+     "circle": {
+      "d": "cb_d",
+      "cx": "-1*horn_bolt_circle*0.35355339",
+      "cy": "-1*horn_bolt_circle*0.35355339"
      }
     }
    ]

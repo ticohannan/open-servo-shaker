@@ -50,8 +50,19 @@ BOUGHT = {
     "board_pin_x": (6.7, "calculated", "same photo: the two rows of solder pads are this far either side of the chip"),
     "board_t": (1.6, "assumed", "board thickness"),
     "chip_h": (1.75, "documented", "AS5600 data sheet, SOIC-8 height A, maximum"),
-    # sensor board at the arm's tip
-    "tip_hole_s": (20.32, "assumed", "square hole spacing of a 1 x 1 inch sensor board, for its adapter plate"),
+    # sensor boards that ride on the arm's tip, each on its own adapter plate
+    "iis_board": (24.5, "documented", "STEVAL-MKI208V1K sensor board, square; ST community answer of 2020-09-16 by ST staff, from the board's Gerber files (another answer there gives 25 +-0.5)"),
+    "iis_hole_s": (20.4, "documented", "same answer: its four corner holes, centre to centre, both ways"),
+    "iis_hole_d": (2.0, "documented", "same answer: drilled 2 mm, for M2 screws"),
+    "adxl_lx": (25.4, "documented", "Adafruit 5374 (ADXL375), board outline in Adafruit's Eagle board file, commit 0a0dd06"),
+    "adxl_ly": (17.78, "documented", "same file"),
+    "adxl_hole_dx": (20.32, "documented", "same file: mounting holes at 2.54 and 22.86 mm"),
+    "adxl_hole_dy": (12.7, "documented", "same file: mounting holes at 2.54 and 15.24 mm"),
+    "adxl_hole_d": (2.5, "documented", "same file: 2.5 mm mounting holes"),
+    "micro_lx": (19.05, "documented", "SparkFun Micro 6DoF (LSM6DSV16X, SEN-21336), 0.75 x 0.30 in: SparkFun's board outline drawing"),
+    "micro_ly": (7.62, "documented", "same drawing"),
+    "micro_hole_x": (2.54, "documented", "same drawing: its one mounting hole is 0.10 in from the short edge, on the centre line"),
+    "micro_hole_d": (3.3, "assumed", "that hole's diameter (taken as SparkFun's usual 0.13 in, for an M3 or 4-40 screw): try an M3 screw in it"),
 }
 
 # Choices (not measurements).
@@ -70,13 +81,30 @@ CHOICE = {
     "neck_w": 28.0, "neck_t": 6.0, "post_l": 20.0, "post_x": -52.0, "foot_w": 48.0, "neck_foot_t": 5.0,
     "tip_pitch": 10.0,      # the tip's grid of M3 holes: 3 x 3, for adapter plates
     "tip_pad": 32.0,
-    "adapter_t": 3.0,
-    "m3_clear": 3.4,        # ISO 273 normal fit
-    "m25_clear": 2.9,
+    "adapter_t": 6.0,       # thick enough to sink the heads of the screws that hold a plate on the arm
+    "m3_clear": 3.6,        # ISO 273 coarse fit, not the normal 3.4: printed holes come out 0.1 to 0.5 mm small
+    "m2_clear": 2.6,        # the same for M2
+    "cb_d": 6.5, "cb_h": 3.4,   # counterbore for an M3 socket head (ISO 4762 head: 5.5 across, 3 high)
+    "m3_nut_af": 5.8, "m3_nut_h": 2.4, "m2_nut_af": 4.4, "m2_nut_h": 1.6,   # nut pockets: 5.5 and 4.0 across flats, with room
+    "hub_d": 30.0,          # a round hub around the horn screws: puts back the width their counterbores take out of the bar
+    "horn_cb_h": 6.0,       # the arm's four horn screws sit this deep, so that an M3 x 8 reaches 4 mm into the horn
     "m6_clear": 6.6,
 }
 
 V = {k: v[0] for k, v in BOUGHT.items()} | CHOICE
+
+# How each printed part lies on the printer's bed: the part's own direction that points down, how many
+# to print, and whether it needs supports. tools/print_plate.py lays them out as one file.
+PRINT = {
+    "stand": {"down": "-Y", "count": 1, "supports": "inside the servo's opening only"},
+    "boom_100": {"down": "-Z", "count": 1, "supports": "none"},
+    "boom_050": {"down": "-Z", "count": 1, "supports": "none"},
+    "encoder_bracket": {"down": "-X", "count": 1, "supports": "none"},
+    "board_spacer": {"down": "-Z", "count": 4, "supports": "none"},
+    "adapter_iis3dwb": {"down": "-Z", "count": 1, "supports": "none"},
+    "adapter_adxl375": {"down": "-Z", "count": 1, "supports": "none"},
+    "adapter_lsm6dsv16x": {"down": "-Z", "count": 1, "supports": "none"},
+}
 
 # The arms that are drawn, and others set beside them in docs/arm-analysis.md. To propose another arm,
 # add a row and run tools/build_docs.py. Sizes in mm: length is the shaft's axis to the middle of the
@@ -95,8 +123,8 @@ OUT = Path(__file__).parent / "specs"
 
 
 def stand() -> dict:
-    """A table the servo hangs through, on two legs with feet. Printed upside down, no supports. Laid on
-    its long side (all of that side is one plane) the shaft is horizontal."""
+    """A table the servo hangs through, on two legs with feet. Printed on its long side (all of that side
+    is one plane), with supports inside the servo's opening. Laid on that side in use, the shaft is horizontal."""
     v = V
     cx = -v["axis_off"]                                    # middle of the servo's body, and of the plate
     half = v["plate_l"] / 2
@@ -132,44 +160,84 @@ def boom(name: str, radius: float) -> dict:
     A sensor never bolts to the arm itself: it sits on an adapter plate that picks up the grid, so a
     new sensor needs a new plate and the arm stays as it is. The grid's middle hole is at the radius."""
     v = V
-    horn = [{"circle": {"d": "m3_clear", "cx": f"{c}*horn_bolt_circle/2", "cy": f"{s}*horn_bolt_circle/2"}} for c, s in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+    # the horn's four holes, turned 45 degrees to the arm so that their counterbores stay inside its width
+    horn = [{"circle": {"d": "m3_clear", "cx": f"{c}*horn_bolt_circle*0.35355339", "cy": f"{t}*horn_bolt_circle*0.35355339"}} for c in (1, -1) for t in (1, -1)]
+    horn_cb = [{"circle": {"d": "cb_d", "cx": f"{c}*horn_bolt_circle*0.35355339", "cy": f"{t}*horn_bolt_circle*0.35355339"}} for c in (1, -1) for t in (1, -1)]
     grid = [{"circle": {"d": "m3_clear", "cx": "radius - tip_pitch", "cy": "-tip_pitch"},
              "pattern": {"grid": {"nx": 3, "ny": 3, "dx": "tip_pitch", "dy": "tip_pitch"}}}]
     return {"name": name, "units": "mm",
             "params": {"radius": radius, "boom_w": v["boom_w"], "boom_t": v["boom_t"], "boom_back": v["boom_back"], "pad": v["tip_pad"],
                        "horn_bolt_circle": v["horn_bolt_circle"], "m3_clear": v["m3_clear"], "tip_pitch": v["tip_pitch"],
+                       "cb_d": v["cb_d"], "horn_cb_h": v["horn_cb_h"], "hub_d": v["hub_d"],
                        "boss_d": v["magnet_d"] + 2.4, "boss_h": v["boss_h"],
-                       "magnet_d": v["magnet_d"], "magnet_fit": 0.2, "magnet_t": v["magnet_t"],
+                       "magnet_d": v["magnet_d"], "magnet_fit": 0.3, "magnet_t": v["magnet_t"],
                        "head_d": v["horn_screw_head_d"] + 0.8, "head_h": v["horn_screw_head_h"] + 0.5},
             "features": [
                 {"id": "bar", "op": "extrude", "depth": "boom_t",
                  "profile": {"rect": {"w": "radius + boom_back", "h": "boom_w", "cx": "(radius - boom_back)/2", "cy": 0}}},
                 {"id": "tip_pad", "op": "extrude", "depth": "boom_t", "profile": {"rect": {"w": "pad", "h": "pad", "cx": "radius", "cy": 0}}},
+                {"id": "hub", "op": "extrude", "depth": "boom_t", "profile": {"circle": {"d": "hub_d", "cx": 0, "cy": 0}}},
                 {"id": "magnet_boss", "op": "extrude", "plane": {"z": "boom_t"}, "depth": "boss_h", "profile": {"circle": {"d": "boss_d", "cx": 0, "cy": 0}}},
                 {"id": "magnet_pocket", "op": "cut", "plane": {"z": "boom_t + boss_h"}, "depth": "magnet_t", "dir": "-z",
                  "profile": {"circle": {"d": "magnet_d + magnet_fit", "cx": 0, "cy": 0}}},
                 {"id": "screw_recess", "op": "cut", "plane": {"z": 0}, "depth": "head_h", "dir": "+z", "profile": {"circle": {"d": "head_d", "cx": 0, "cy": 0}}},
                 {"id": "horn_holes", "op": "cut", "plane": {"z": "boom_t"}, "depth": "boom_t", "dir": "-z", "profile": horn},
+                {"id": "horn_counterbores", "op": "cut", "plane": {"z": "boom_t"}, "depth": "horn_cb_h", "dir": "-z", "profile": horn_cb},
                 {"id": "tip_grid", "op": "cut", "plane": {"z": "boom_t"}, "depth": "boom_t", "dir": "-z", "profile": grid},
             ]}
 
 
-def adapter_plate() -> dict:
-    """An adapter for a 1 x 1 inch sensor board: a plate that bolts to four holes of the arm's grid (the
-    middles of its sides) and carries the board on its own four holes. Its middle is over the grid's
-    middle hole, so the sensor's chip can sit at the radius. The pattern for other sensors: copy this
-    function, keep the four grid holes, change the rest."""
+def _plate(name: str, t: float, arm_screws, board_holes, nut_af: str, nut_h: str, extra=()) -> dict:
+    """An adapter plate: the size of the arm's tip pad, held on the tip's grid by M3 socket screws whose
+    heads are sunk into it (a sensor board may lie over them), nuts under the arm. The sensor's own
+    screws go down through the plate into nuts held in hexagonal pockets in the plate's underside, which
+    the arm then covers. Its middle is over the grid's middle hole, where the radius is measured to."""
     v = V
-    grid = [{"circle": {"d": "m3_clear", "cx": f"{c}*tip_pitch", "cy": f"{s}*tip_pitch"}} for c, s in ((1, 0), (-1, 0), (0, 1), (0, -1))]
-    board = [{"circle": {"d": "m25_clear", "cx": f"{c}*tip_hole_s/2", "cy": f"{s}*tip_hole_s/2"}} for c in (1, -1) for s in (1, -1)]
-    return {"name": "adapter_plate_1in", "units": "mm",
-            "params": {"pad": v["tip_pad"], "adapter_t": v["adapter_t"], "tip_pitch": v["tip_pitch"], "tip_hole_s": v["tip_hole_s"],
-                       "m3_clear": v["m3_clear"], "m25_clear": v["m25_clear"]},
-            "features": [
-                {"id": "plate", "op": "extrude", "depth": "adapter_t", "profile": {"rect": {"w": "pad", "h": "pad", "cx": 0, "cy": 0}}},
-                {"id": "grid_holes", "op": "cut", "plane": {"z": "adapter_t"}, "depth": "adapter_t", "dir": "-z", "profile": grid},
-                {"id": "board_holes", "op": "cut", "plane": {"z": "adapter_t"}, "depth": "adapter_t", "dir": "-z", "profile": board},
-            ]}
+    P = {"pad": v["tip_pad"], "t": t, "tip_pitch": v["tip_pitch"], "m3_clear": v["m3_clear"], "m2_clear": v["m2_clear"],
+         "cb_d": v["cb_d"], "cb_h": v["cb_h"] + (t - v["adapter_t"]), "m3_nut_af": v["m3_nut_af"], "m3_nut_h": v["m3_nut_h"],
+         "m2_nut_af": v["m2_nut_af"], "m2_nut_h": v["m2_nut_h"]}
+    hole_d = "m3_clear" if nut_af == "m3_nut_af" else "m2_clear"
+    features = [
+        {"id": "plate", "op": "extrude", "depth": "t", "profile": {"rect": {"w": "pad", "h": "pad", "cx": 0, "cy": 0}}},
+        {"id": "arm_holes", "op": "cut", "plane": {"z": "t"}, "depth": "t", "dir": "-z",
+         "profile": [{"circle": {"d": "m3_clear", "cx": f"{c}*tip_pitch", "cy": f"{k}*tip_pitch"}} for c, k in arm_screws]},
+        {"id": "arm_counterbores", "op": "cut", "plane": {"z": "t"}, "depth": "cb_h", "dir": "-z",
+         "profile": [{"circle": {"d": "cb_d", "cx": f"{c}*tip_pitch", "cy": f"{k}*tip_pitch"}} for c, k in arm_screws]},
+        *extra,
+        {"id": "board_holes", "op": "cut", "plane": {"z": "t"}, "depth": "t", "dir": "-z",
+         "profile": [{"circle": {"d": hole_d, "cx": x, "cy": y}} for x, y in board_holes]},
+        {"id": "nut_pockets", "op": "cut", "plane": {"z": 0}, "depth": f"{nut_h} + 1.8", "dir": "+z",
+         "profile": [{"hex": {"af": nut_af, "cx": x, "cy": y}} for x, y in board_holes]},
+    ]
+    return {"name": name, "units": "mm", "params": P, "features": features}
+
+
+PLUS = ((1, 0), (-1, 0), (0, 1), (0, -1))
+SIDES = ((0, 1), (0, -1))
+
+
+def adapter_iis3dwb() -> dict:
+    """For the IIS3DWB vibration sensor on its STEVAL-MKI208V1K board: four M2 x 6 screws through the
+    board's corner holes. The chip is at the board's middle, so it sits at the radius."""
+    h = V["iis_hole_s"] / 2
+    return _plate("adapter_iis3dwb", V["adapter_t"], PLUS, [(c * h, k * h) for c in (1, -1) for k in (1, -1)], "m2_nut_af", "m2_nut_h")
+
+
+def adapter_adxl375() -> dict:
+    """For the ADXL375 on Adafruit's board 5374: four M2 x 6 screws through its 2.5 mm holes, the
+    board's long side across the arm. Two screws hold the plate, on the arm's centre line."""
+    hx, hy = V["adxl_hole_dy"] / 2, V["adxl_hole_dx"] / 2
+    return _plate("adapter_adxl375", V["adapter_t"], PLUS[:2], [(c * hx, k * hy) for c in (1, -1) for k in (1, -1)], "m2_nut_af", "m2_nut_h")
+
+
+def adapter_lsm6dsv16x() -> dict:
+    """For the LSM6DSV16X on SparkFun's Micro 6DoF board: one M3 x 8 screw through its one hole, and a
+    shallow recess the size of the board that keeps it from turning. The board lies across the arm."""
+    v = V
+    recess = {"id": "board_recess", "op": "cut", "plane": {"z": "t"}, "depth": 0.8, "dir": "-z",
+              "profile": {"rect": {"w": v["micro_ly"] + 0.4, "h": v["micro_lx"] + 0.4, "cx": 0, "cy": 0}}}
+    spec = _plate("adapter_lsm6dsv16x", 8.0, PLUS[:2], [(0, v["micro_hole_x"] - v["micro_lx"] / 2)], "m3_nut_af", "m3_nut_h", extra=(recess,))
+    return spec
 
 
 def levels() -> dict:
@@ -183,7 +251,7 @@ def levels() -> dict:
 
 def encoder_bracket() -> dict:
     """A post behind the servo with an arm that reaches over the shaft and holds the encoder board,
-    chip down, above the magnet. Printed on its side, no supports. The board hangs on four M3 screws
+    chip down, above the magnet. Printed on its back, no supports. The board hangs on four M3 screws
     with a spacer on each, which leaves room above the board for its solder joints and wires; the
     wires leave sideways. The holes are oversize: slide the board until the chip is over the shaft
     (the sight hole is on the axis), then tighten. The gap is set with washers under the foot."""
@@ -255,7 +323,7 @@ def assembly(name: str, boom_part: str, radius: float) -> dict:
                 {"id": "stand", "part": "stand", "fixed": True},
                 {"id": "servo", "part": "servo_stub", "ref": "stand", "at": [0, 0, "SERVO_Z"], "color": "#4060C0"},
                 {"id": "boom", "part": boom_part, "ref": "stand", "at": [0, 0, "TOP + BOOM_Z"], "color": "#E0A030"},
-                {"id": "adapter", "part": "adapter_plate_1in", "ref": "stand", "at": ["RADIUS", 0, "TOP + BOOM_Z + BOOM_T"], "color": "#8060B0"},
+                {"id": "adapter", "part": "adapter_iis3dwb", "ref": "stand", "at": ["RADIUS", 0, "TOP + BOOM_Z + BOOM_T"], "color": "#8060B0"},
                 {"id": "bracket", "part": "encoder_bracket", "ref": "stand", "at": [0, 0, "TOP"], "color": "#50A060"},
                 {"id": "board", "part": "board_stub", "ref": "stand", "at": [0, 0, "TOP + CHIP_Z"], "color": "#C04040"},
             ] + [{"id": f"spacer{n}", "part": "board_spacer", "ref": "stand", "at": [c * v["board_hole_s"] / 2, t * v["board_hole_s"] / 2, "TOP + BOARD_TOP"],
@@ -274,7 +342,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("*.json"):
         old.unlink()
-    specs = [stand(), boom("boom_100", V["radius"]), boom("boom_050", 50.0), adapter_plate(), encoder_bracket(), board_spacer(), servo_stub(), board_stub()]
+    specs = [stand(), boom("boom_100", V["radius"]), boom("boom_050", 50.0), adapter_iis3dwb(), adapter_adxl375(), adapter_lsm6dsv16x(), encoder_bracket(), board_spacer(), servo_stub(), board_stub()]
     for spec in specs:
         _write(OUT / f"{spec['name']}.json", json.dumps(spec, indent=1) + "\n")
     for asm in (assembly("shaker_100", "boom_100", V["radius"]), assembly("shaker_050", "boom_050", 50.0)):

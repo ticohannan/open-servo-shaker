@@ -1,8 +1,18 @@
 {
- "volume_mm3": 18342.7368,
- "area_mm2": 7399.3649,
+ "volume_mm3": 19563.2488,
+ "centre_mm": [
+  28.7547,
+  0.0,
+  5.0049
+ ],
+ "moments_mm5": [
+  1495365.3,
+  10930377.6,
+  12086626.5
+ ],
+ "area_mm2": 8125.4169,
  "bbox_mm": [
-  -12.0,
+  -15.0,
   -16.0,
   0.0,
   66.0,
@@ -10,12 +20,12 @@
   15.0
  ],
  "size_mm": [
-  78.0,
+  81.0,
   32.0,
   15.0
  ],
- "faces": 29,
- "edges": 72,
+ "faces": 43,
+ "edges": 102,
  "valid": true,
  "steps": [
   {
@@ -29,29 +39,39 @@
    "volume_mm3": 19440.0
   },
   {
+   "id": "hub",
+   "op": "extrude",
+   "volume_mm3": 21356.6185
+  },
+  {
    "id": "magnet_boss",
    "op": "extrude",
-   "volume_mm3": 19599.3451
+   "volume_mm3": 21515.9636
   },
   {
    "id": "magnet_pocket",
    "op": "cut",
-   "volume_mm3": 19577.4936
+   "volume_mm3": 21493.0515
   },
   {
    "id": "screw_recess",
    "op": "cut",
-   "volume_mm3": 19523.0331
+   "volume_mm3": 21438.5911
   },
   {
    "id": "horn_holes",
    "op": "cut",
-   "volume_mm3": 19159.865
+   "volume_mm3": 21031.4407
+  },
+  {
+   "id": "horn_counterbores",
+   "op": "cut",
+   "volume_mm3": 20479.3372
   },
   {
    "id": "tip_grid",
    "op": "cut",
-   "volume_mm3": 18342.7368
+   "volume_mm3": 19563.2488
   }
  ]
 }

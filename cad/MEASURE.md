@@ -28,7 +28,18 @@ put the value in `design.py` and run it again.
 | `board_pin_x` | 6.7 | *calculated* | same photo: the two rows of solder pads are this far either side of the chip |
 | `board_t` | 1.6 | *assumed* | board thickness |
 | `chip_h` | 1.75 | *documented* | AS5600 data sheet, SOIC-8 height A, maximum |
-| `tip_hole_s` | 20.32 | *assumed* | square hole spacing of a 1 x 1 inch sensor board, for its adapter plate |
+| `iis_board` | 24.5 | *documented* | STEVAL-MKI208V1K sensor board, square; ST community answer of 2020-09-16 by ST staff, from the board's Gerber files (another answer there gives 25 +-0.5) |
+| `iis_hole_s` | 20.4 | *documented* | same answer: its four corner holes, centre to centre, both ways |
+| `iis_hole_d` | 2 | *documented* | same answer: drilled 2 mm, for M2 screws |
+| `adxl_lx` | 25.4 | *documented* | Adafruit 5374 (ADXL375), board outline in Adafruit's Eagle board file, commit 0a0dd06 |
+| `adxl_ly` | 17.78 | *documented* | same file |
+| `adxl_hole_dx` | 20.32 | *documented* | same file: mounting holes at 2.54 and 22.86 mm |
+| `adxl_hole_dy` | 12.7 | *documented* | same file: mounting holes at 2.54 and 15.24 mm |
+| `adxl_hole_d` | 2.5 | *documented* | same file: 2.5 mm mounting holes |
+| `micro_lx` | 19.05 | *documented* | SparkFun Micro 6DoF (LSM6DSV16X, SEN-21336), 0.75 x 0.30 in: SparkFun's board outline drawing |
+| `micro_ly` | 7.62 | *documented* | same drawing |
+| `micro_hole_x` | 2.54 | *documented* | same drawing: its one mounting hole is 0.10 in from the short edge, on the centre line |
+| `micro_hole_d` | 3.3 | *assumed* | that hole's diameter (taken as SparkFun's usual 0.13 in, for an M3 or 4-40 screw): try an M3 screw in it |
 
 Heights above the stand's top face that follow from these (*calculated*):
 

@@ -17,7 +17,7 @@
   }
  },
  "regions": {
-  "horn_holes": {"type": "cylinder", "d": 3.4, "within": {"x": [-9, 9], "y": [-9, 9]}},
+  "horn_holes": {"type": "cylinder", "d": 3.6, "within": {"x": [-9, 9], "y": [-9, 9]}},
   "tip_end": {"normal": "+x", "at": "xmax"},
   "skin": [{"normal": "+z", "at": "zmax"}, {"normal": "-z", "at": "zmin"}, {"normal": "+y", "at": "ymax"}, {"normal": "-y", "at": "ymin"}]
  },

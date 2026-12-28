@@ -22,24 +22,24 @@ A view to turn and pull apart: [3D view](viewer/).
 | Level shifter | Two-channel, for I2C | Only for the hardware I2C pins of a Mega or Uno; not needed on D22 and D23 |
 | Buffer | 74AHCT125, through-hole | Only with a Teensy, for a 5 V servo signal |
 | Sync LED and resistor | Any LED, about 1 kΩ | Only with a Teensy; a Mega uses its on-board LED |
-| Screws | M3: servo tabs, bracket foot, horn, adapter plate, encoder board. M2.5: sensor board. M6 or clamps: feet | Lengths to be set once the parts are measured |
-| Nuts and washers | M3 nuts; M3 washers to set the encoder's gap | |
+| Screws | M3 socket head × 8, × 12 and × 16; M2 socket head × 6; M6 or clamps for the feet | Which goes where: [printing](printing.md), section 4 |
+| Nuts and washers | M3 and M2 nuts; M3 washers to set the encoder's gap | |
 
 ## 2. Printed parts
 
-Each view turns with a drag and zooms with the wheel or a pinch. They are made from the part specs each time the design changes.
+Each view turns with a drag and zooms with the wheel or a pinch. They are made from the part specs each time the design changes. All of them on one bed, ready to print: [printing](printing.md).
 
 ### Stand
 
 <iframe src="viewer/?part=stand&embed=1" title="3D view of the part: Stand" loading="lazy" style="width:100%;height:340px;border:1px solid #cfd6dd;border-radius:6px"></iframe>
 
-A table the servo hangs through by its tabs, on two legs with feet for bolts or clamps. On its long side, the shaft lies level. Printing: upside down, no supports. [The view on its own page](viewer/?part=stand) · [spec](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/specs/stand.json) · [flat picture](img/stand.png)
+A table the servo hangs through by its tabs, on two legs with feet for bolts or clamps. On its long side, the shaft lies level. Printing: on its long side, with supports inside the servo's opening. [The view on its own page](viewer/?part=stand) · [spec](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/specs/stand.json) · [flat picture](img/stand.png)
 
 ### Arm, 100 mm
 
 <iframe src="viewer/?part=boom_100&embed=1" title="3D view of the part: Arm, 100 mm" loading="lazy" style="width:100%;height:340px;border:1px solid #cfd6dd;border-radius:6px"></iframe>
 
-A 20 × 10 mm bar bolted on the horn, wide side along the swing. A boss over the shaft holds the magnet. The tip is a 32 mm pad with a 3 × 3 grid of M3 holes at 10 mm; the grid's middle hole is 100 mm from the shaft. How stiff and strong it is: [arm analysis](arm-analysis.md). Printing: flat, solid infill. [The view on its own page](viewer/?part=boom_100) · [spec](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/specs/boom_100.json) · [flat picture](img/boom_100.png)
+A 20 × 10 mm bar with a round hub that bolts on the horn with four sunk M3 screws, wide side along the swing. A boss over the shaft holds the magnet. The tip is a 32 mm pad with a 3 × 3 grid of M3 holes at 10 mm; the grid's middle hole is 100 mm from the shaft. How stiff and strong it is: [arm analysis](arm-analysis.md). Printing: flat, solid infill. [The view on its own page](viewer/?part=boom_100) · [spec](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/specs/boom_100.json) · [flat picture](img/boom_100.png)
 
 ### Arm, 50 mm
 
@@ -51,7 +51,7 @@ The same with the grid's middle at 50 mm, for the top of the frequency range. Pr
 
 <iframe src="viewer/?part=encoder_bracket&embed=1" title="3D view of the part: Encoder bracket" loading="lazy" style="width:100%;height:340px;border:1px solid #cfd6dd;border-radius:6px"></iframe>
 
-A post behind the servo with an arm over the shaft. The encoder board hangs under it, chip down, on four M3 screws. Printing: on its side, no supports. [The view on its own page](viewer/?part=encoder_bracket) · [spec](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/specs/encoder_bracket.json) · [flat picture](img/encoder_bracket.png)
+A post behind the servo with an arm over the shaft. The encoder board hangs under it, chip down, on four M3 screws. Printing: on its back, no supports. [The view on its own page](viewer/?part=encoder_bracket) · [spec](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/specs/encoder_bracket.json) · [flat picture](img/encoder_bracket.png)
 
 ### Board spacer, four
 
@@ -59,11 +59,23 @@ A post behind the servo with an arm over the shaft. The encoder board hangs unde
 
 3 mm tubes between the encoder board and the bracket: room for solder joints and wires on the board's back. M3 nuts do the same. Printing: flat. [The view on its own page](viewer/?part=board_spacer) · [spec](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/specs/board_spacer.json) · [flat picture](img/board_spacer.png)
 
-### Adapter plate, 1 inch board
+### Adapter plate, IIS3DWB board
 
-<iframe src="viewer/?part=adapter_plate_1in&embed=1" title="3D view of the part: Adapter plate, 1 inch board" loading="lazy" style="width:100%;height:340px;border:1px solid #cfd6dd;border-radius:6px"></iframe>
+<iframe src="viewer/?part=adapter_iis3dwb&embed=1" title="3D view of the part: Adapter plate, IIS3DWB board" loading="lazy" style="width:100%;height:340px;border:1px solid #cfd6dd;border-radius:6px"></iframe>
 
-A 3 mm plate that bolts to four holes of the tip's grid and carries a 1 × 1 inch sensor board on four M2.5 holes. One per kind of sensor. Printing: flat. [The view on its own page](viewer/?part=adapter_plate_1in) · [spec](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/specs/adapter_plate_1in.json) · [flat picture](img/adapter_plate_1in.png)
+For the IIS3DWB vibration sensor on ST's STEVAL-MKI208V1K board: four M2 screws through the board's corner holes into nuts held under the plate. Four sunk M3 screws hold the plate on the tip's grid. The chip is at the board's middle, so it sits at the radius. Printing: flat, solid infill. [The view on its own page](viewer/?part=adapter_iis3dwb) · [spec](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/specs/adapter_iis3dwb.json) · [flat picture](img/adapter_iis3dwb.png)
+
+### Adapter plate, ADXL375 board
+
+<iframe src="viewer/?part=adapter_adxl375&embed=1" title="3D view of the part: Adapter plate, ADXL375 board" loading="lazy" style="width:100%;height:340px;border:1px solid #cfd6dd;border-radius:6px"></iframe>
+
+For the ADXL375 on Adafruit's board 5374, its long side across the arm: four M2 screws through its 2.5 mm holes. Two sunk M3 screws hold the plate. Printing: flat, solid infill. [The view on its own page](viewer/?part=adapter_adxl375) · [spec](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/specs/adapter_adxl375.json) · [flat picture](img/adapter_adxl375.png)
+
+### Adapter plate, LSM6DSV16X board
+
+<iframe src="viewer/?part=adapter_lsm6dsv16x&embed=1" title="3D view of the part: Adapter plate, LSM6DSV16X board" loading="lazy" style="width:100%;height:340px;border:1px solid #cfd6dd;border-radius:6px"></iframe>
+
+For the LSM6DSV16X on SparkFun's Micro 6DoF board, lying across the arm in a shallow recess that keeps it from turning, held by one M3 screw through its one hole. The chip is within half a millimetre of the plate's middle (*calculated* from the board's outline drawing). Printing: flat, solid infill. [The view on its own page](viewer/?part=adapter_lsm6dsv16x) · [spec](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/specs/adapter_lsm6dsv16x.json) · [flat picture](img/adapter_lsm6dsv16x.png)
 
 ### Both rigs
 
@@ -75,7 +87,7 @@ The parts are written as dimensioned specs: every size comes from one table in [
 
 ## 3. Measured, and still to measure
 
-The stand, arms and bracket are drawn around the sizes of the bought parts. Those of the servo, its horn, the magnet and the encoder board's holes were measured with a caliper on 2026-12-28, on a blue DS3235SG and an HW-993 encoder module (*measured*: Tico). Each is taken between two edges a caliper can reach; centre distances follow by subtraction. All of them, with what is left to measure: [`cad/MEASURE.md`](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/MEASURE.md).
+The stand, arms and bracket are drawn around the sizes of the bought parts. Those of the servo, its horn, the magnet and the encoder board's holes were measured with a caliper on 2026-12-28, on a blue DS3235SG and an HW-993 encoder module (*measured*: Tico). Each is taken between two edges a caliper can reach; centre distances follow by subtraction. The readings as taken, with a map of where: [measurements](measurements.md). The table the parts are built from: [`cad/MEASURE.md`](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/MEASURE.md).
 
 | Size | Value | From |
 | --- | --- | --- |
@@ -92,7 +104,7 @@ The stand, arms and bracket are drawn around the sizes of the bought parts. Thos
 | Encoder board's size | 23.2 × 22.7 mm | *documented*: seller's photo; not measured |
 | Servo's body; its tab holes | 40 × 20 mm; 49.5 × 10 mm | *documented*: data sheet; seller's listing; not measured |
 | Encoder board's thickness; top of the servo's case above the tabs | 1.6 mm; 11 mm | *assumed* |
-| Sensor board's hole spacing, for its adapter plate | 20.32 mm square | *assumed*; depends on the sensor |
+| Sensor boards for the tip | [Measurements](measurements.md) | *documented*: their makers' drawings; not measured |
 
 Heights above the stand's top face that follow (*calculated*): underside of the arm 19.9 mm, top of the magnet 34.9 mm, face of the chip 35.7 mm, back of the encoder board 39.05 mm, underside of the bracket's arm 42.05 mm.
 
@@ -107,16 +119,19 @@ Heights above the stand's top face that follow (*calculated*): underside of the 
 
 ## 5. Order of assembly
 
-1. Servo into the stand from above, tabs on the plate, four M3 screws into nuts underneath. Lead towards the side away from the bracket's post.
-2. Wire the servo and the controller ([wiring](wiring.md)) and send `center`. With the servo holding its centre, press the horn on so that one pair of its holes lies along the stand, and fit its centre screw.
-3. Magnet into the arm's boss, flat and centred. A drop of glue if it is loose.
-4. Arm onto the horn with M3 screws into the horn's threaded holes, tip away from the post.
-5. Solder the encoder board's wires (VCC, GND, SDA, SCL, and a link from DIR to GND) on its back. Do the multimeter checks of [controllers-and-voltages.md](controllers-and-voltages.md), section 10, before connecting it.
-6. Board under the bracket's arm, chip down: four M3 screws from above through the bracket, a spacer on each, through the board, nuts below. Leave them loose.
-7. Bracket's foot onto the stand behind the servo with two M3 screws, washers under it as needed for the gap.
-8. Look down the sight hole, slide the board until the chip is over the shaft's axis, tighten.
-9. Sensor on its adapter plate, plate on the tip's grid. Weigh sensor, plate, screws and the moving part of the cable together: that mass goes into `servoshaker.boom`.
+Which screw goes where: [printing](printing.md), section 4.
+
+1. Servo into the stand from above, tabs on the plate, four M3 × 12 screws into nuts underneath. Lead towards the side away from the bracket's post.
+2. Wire the servo and the controller ([wiring](wiring.md)) and send `center`. With the servo holding its centre, press the horn on so that its four holes sit at 45° to the line the arm will take (along the stand, away from the post), and fit its centre screw.
+3. Magnet into the pocket in the arm's boss, flat. A drop of glue if it is loose.
+4. Arm onto the horn with four M3 × 8 screws through the sunk holes of its hub into the horn's threads, tip away from the post. Snug, not hard: the threads are short.
+5. Solder the encoder board's wires (VCC, GND, SDA, SCL, and a link from DIR to GND) on the side away from the chip. Do the multimeter checks of [controllers-and-voltages.md](controllers-and-voltages.md), section 10, before connecting it.
+6. Board under the bracket's arm, chip down: four M3 × 16 screws from below through the board, a spacer on each, up through the bracket, nuts on top. Leave them loose.
+7. Bracket's foot onto the stand behind the servo with two M3 × 16 screws and nuts, no washers under it to begin with.
+8. Look down the sight hole, slide the board until the chip is over the shaft's axis, tighten. Turn the arm by hand through its travel: nothing may touch.
+9. Sensor onto its adapter plate (nuts into the pockets under the plate first), plate onto the tip's grid with M3 × 16 screws, nuts under the arm. Weigh sensor, plate, screws and the moving part of the cable together: that mass goes into `servoshaker.boom`.
 10. Fix the cable to the arm near the shaft, so that it bends in one place and does not tug at the tip.
 11. Bolt or clamp the stand down. A stand that rocks adds its own motion to every reading.
+12. Power up and read the sketch's first line: add washers under the bracket's foot until it says `magnet=ok` with `agc` near mid-range.
 
 Then: [first run](first-run.md).

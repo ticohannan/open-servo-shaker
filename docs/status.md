@@ -14,7 +14,7 @@ What exists, how far each piece has been taken, and what is still open. As of th
 | Firmware: pulse, timers, pins | Yes | Compiles for Mega, Uno and Teensy 4.1 | No |
 | Firmware: encoder over two ordinary pins | Yes | Compiles for Mega and Uno; its bus code run on a PC against a made-up chip | No |
 | Arm at the horn's holes, blocked and pushed | Yes | Finite elements, CalculiX: [arm analysis](arm-analysis.md), section 8 | No |
-| Files to print (`cad/print/`) | Yes | From measured sizes, except the sensor's adapter plate | No |
+| Files to print (`cad/print/`), one plate with everything | Yes | From measured sizes; adapter plates from their boards' makers' drawings | No |
 | Printed parts | Drawn from sizes measured on the servo, horn, magnet and encoder board | Assemblies checked for interference | Not printed |
 | Wiring | Drawn | | Not built |
 | Encoder mounting | Drawn around the seller's photo of the board | | Board not yet in hand |

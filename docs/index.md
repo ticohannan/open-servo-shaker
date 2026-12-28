@@ -19,6 +19,8 @@ Code, part specs and data sheets: [github.com/ticohannan/open-servo-shaker](http
 | Page | What it covers |
 | --- | --- |
 | [3D view](viewer/) | The rig, to turn, pull apart and swing |
+| [Printing](printing.md) | One file with every part on one bed; printer, material, how each part lies, holes and screws |
+| [Measurements](measurements.md) | The caliper readings the parts are drawn from, with a map of where each is taken |
 | [Parts and assembly](parts.md) | What to buy, what to print (each part to turn in 3D), what to measure first, the order of assembly |
 | [The arm: stiffness, deflection, stress](arm-analysis.md) | Plots and tables for every arm drawn and proposed, by material, length and load case |
 | [Wiring](wiring.md) | Diagram, supply, fuse, switch, pins for each board |
