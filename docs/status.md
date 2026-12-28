@@ -14,8 +14,8 @@ What exists, how far each piece has been taken, and what is still open. As of th
 | Firmware: pulse, timers, pins | Yes | Compiles for Mega, Uno and Teensy 4.1 | No |
 | Firmware: encoder over two ordinary pins | Yes | Compiles for Mega and Uno; its bus code run on a PC against a made-up chip | No |
 | Arm at the horn's holes, blocked and pushed | Yes | Finite elements, CalculiX: [arm analysis](arm-analysis.md), section 8 | No |
-| Files to print (`cad/print/`) | Yes | From sizes that are partly assumed: not to be printed yet | No |
-| Printed parts | Drawn | Assemblies checked for interference | Not printed |
+| Files to print (`cad/print/`) | Yes | From measured sizes, except the sensor's adapter plate | No |
+| Printed parts | Drawn from sizes measured on the servo, horn, magnet and encoder board | Assemblies checked for interference | Not printed |
 | Wiring | Drawn | | Not built |
 | Encoder mounting | Drawn around the seller's photo of the board | | Board not yet in hand |
 
@@ -28,8 +28,6 @@ These carry the design and have not been measured on this rig:
 | How the servo follows above a few hertz | Unknown; top of the range taken as about 10 Hz at ±3° to ±5° | The gain and lag table of the first run |
 | Pulse width per degree | 11.11 µs (data sheet); 10.26 to 10.36 µs measured on other hardware | [First run](first-run.md), step 4 |
 | The controller's clock error | Unknown | Against a second clock over a long swing |
-| Most sizes of the servo, horn and magnet | [Parts](parts.md), section 3 | Caliper |
-| Encoder board's hole spacing | 16.2 mm, from a photo | Caliper |
 | Arm's bending frequency | 206 Hz at 100 mm along the swing, 103 Hz along the shaft, from handbook stiffness for printed PLA | A tap test with the sensor mounted |
 | Time for an encoder reading over two ordinary pins | About 1 ms | The `late` count; an oscilloscope if one is at hand |
 | That a 3.3 V high is read reliably on those pins | Inside the data-sheet limits with 0.3 V to spare | Count of −1 readings over a long run |
@@ -48,7 +46,7 @@ These carry the design and have not been measured on this rig:
 
 ## 4. What comes next
 
-1. Measure the bought parts; print the stand, one arm, the bracket and a plate.
+1. Print the stand, one arm, the bracket and the spacers; measure the sensor board and print its plate.
 2. The [first run](first-run.md), in its order.
 3. Replace the assumed numbers above with measured ones, on this site and in the code's defaults.
 4. A first set of real plots: gain and lag against frequency, and one sensor checked end to end.

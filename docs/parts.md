@@ -14,7 +14,7 @@ A view to turn and pull apart: [3D view](viewer/).
 | --- | --- | --- |
 | Servo | DS3235, 180° | A blue coreless DS3235SG matches the data sheet in the repository; a red DS3235MG draws more. Comes with a metal horn |
 | Controller | Arduino Mega 2560 (or Uno), or Teensy 4.1 | [Controllers and voltages](controllers-and-voltages.md) |
-| Encoder board | AS5600 module with its magnet | A 3.3 V board. The magnet must be magnetised across its diameter; the ones sold with the module are |
+| Encoder board | AS5600 module with its magnet (the one in hand is marked HW-993) | A 3.3 V board. The magnet must be magnetised across its diameter; the ones sold with the module are. [Photo and details](angle-sensing.md) |
 | Servo supply | 5 to 6 V, 3 A or more | Its own supply, not the controller's |
 | Fuse and holder | About 5 A, inline | In the servo's positive lead |
 | Switch | Rated for the fuse | In the servo's positive lead, within reach |
@@ -73,27 +73,33 @@ Files to print, an STL and a STEP of each part, are in [`cad/print/`](https://gi
 
 The parts are written as dimensioned specs: every size comes from one table in [`cad/design.py`](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/design.py), which writes the specs in [`cad/specs/`](https://github.com/ticohannan/open-servo-shaker/tree/main/cad/specs). Change a size in the table, run the script, and every part and both assemblies follow. How they are previewed and built: [`cad/README.md`](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/README.md).
 
-## 3. Measure before printing
+## 3. Measured, and still to measure
 
-The stand, arms and bracket are drawn around sizes that are partly guessed. Measure these with a caliper and put them in the table in `cad/design.py`; the full list with present values is [`cad/MEASURE.md`](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/MEASURE.md).
+The stand, arms and bracket are drawn around the sizes of the bought parts. Those of the servo, its horn, the magnet and the encoder board's holes were measured with a caliper on 2026-12-28, on a blue DS3235SG and an HW-993 encoder module (*measured*: Tico). Each is taken between two edges a caliper can reach; centre distances follow by subtraction. All of them, with what is left to measure: [`cad/MEASURE.md`](https://github.com/ticohannan/open-servo-shaker/blob/main/cad/MEASURE.md).
 
-| Measure | Why it matters | Present value |
+| Size | Value | From |
 | --- | --- | --- |
-| Shaft axis from the middle of the servo body's length | Puts the shaft under the encoder | 10 mm, *assumed* |
-| Underside of the mounting tabs to the top face of the horn | Sets the height of the arm, the magnet and the whole bracket | 18 mm, *assumed* |
-| Length over both tabs; tab thickness | The opening and the seats in the stand | 54.5 mm, 2.5 mm, *assumed* |
-| Horn: outside diameter, circle of its threaded holes, head of its centre screw | The arm's bolt pattern and the recess under the magnet | 20 mm, 14 mm, 5.7 × 3.0 mm, *assumed* |
-| Magnet: diameter and thickness | Its pocket in the arm's boss | 6 × 2.5 mm, *assumed* |
-| Encoder board: size, hole spacing, hole size, thickness | The bracket's holes | 23.2 × 22.7 mm (*documented*, seller's photo); 16.2 mm and 3.6 mm (*calculated* from it); 1.6 mm (*assumed*) |
-| Sensor board: hole spacing | Its adapter plate | 20.32 mm square, *assumed* |
-| Mounting holes of the servo's tabs | The stand's four holes | 49.5 × 10 mm, *documented*, seller's listing |
+| Length over both mounting tabs | 54.52 mm | *measured* |
+| Tab thickness | 3.17 mm | *measured* |
+| Underside of the tabs to the bottom of the case | 25.13 mm | *measured*: 28.30 to the tab's top face, less the tab |
+| Underside of the tabs to the top face of the horn | 19.90 mm | *measured*: 45.03 from the case's bottom, less 25.13 |
+| Shaft's axis from the middle of the tabs' length | 10.13 mm | *measured*: 47.31 from a tab's end to the horn's far edge, less half the horn, less half of 54.52 |
+| Horn's outside diameter | 19.84 mm | *measured* |
+| Circle of the horn's four M3 threaded holes | 14.11 mm | *measured*: 16.67 over two opposite holes, less one hole's 2.56 |
+| Head of the horn's centre screw | 4.96 mm across, 1.59 mm high | *measured* |
+| Magnet | 3.97 mm across, 1.60 mm thick | *measured* |
+| Encoder board's corner holes | 4.19 mm across, 15.63 mm apart | *measured*: 19.82 over two neighbouring holes, less one hole |
+| Encoder board's size | 23.2 × 22.7 mm | *documented*: seller's photo; not measured |
+| Servo's body; its tab holes | 40 × 20 mm; 49.5 × 10 mm | *documented*: data sheet; seller's listing; not measured |
+| Encoder board's thickness; top of the servo's case above the tabs | 1.6 mm; 11 mm | *assumed* |
+| Sensor board's hole spacing, for its adapter plate | 20.32 mm square | *assumed*; depends on the sensor |
 
-Heights above the stand's top face that follow from the present values (*calculated*): underside of the arm 18 mm, top of the magnet 33 mm, face of the chip 34.5 mm, back of the encoder board 37.85 mm, underside of the bracket's arm 40.85 mm.
+Heights above the stand's top face that follow (*calculated*): underside of the arm 19.9 mm, top of the magnet 34.9 mm, face of the chip 35.7 mm, back of the encoder board 39.05 mm, underside of the bracket's arm 42.05 mm.
 
 ## 4. Choices in the layout
 
 - **Magnet over a steel screw.** The horn's centre screw sits under the magnet. The boss leaves 5 mm of plastic between them (*assumed* enough; a magnet reading too weak or too strong shows as a jumpy or stuck angle).
-- **Gap.** 1.5 mm from magnet to chip, inside the encoder's 0.5 to 3 mm (*documented*). Set with washers under the bracket's foot.
+- **Gap.** 0.8 mm from magnet to chip with no washers under the bracket's foot, the least it can be: the magnet is small (4 × 1.6 mm), so it starts close, and each washer under the foot adds to it. The encoder's sheet gives 0.5 to 3 mm by the magnet (*documented*); the sketch's `magnet=` and `agc=` say when it is right.
 - **Centring.** The encoder wants the magnet's axis within 0.25 mm of the chip's centre (*documented*). The bracket's four holes are 4 mm for M3 screws, and a 3 mm sight hole sits on the axis: slide the board until the chip is over the shaft, then tighten.
 - **Wires leave sideways.** The encoder board hangs chip-down, so its pads are soldered from the back and the wires run out between the spacers. Pin headers pointing down would be in the arm's path.
 - **Sweep.** The arm reaches 12 mm behind the shaft and the bracket's post starts 42 mm behind it, so the arm clears the post at any angle.

@@ -22,31 +22,31 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-# name: (mm, "documented" | "assumed", source or what to measure)
+# name: (mm, "documented" | "measured" | "calculated" | "assumed", source or what to measure)
 BOUGHT = {
     # DS3235 servo
     "body_l": (40.0, "documented", "DS3235 data sheet, size 40 x 20 x 38.5"),
     "body_w": (20.0, "documented", "DS3235 data sheet"),
     "tab_hole_dx": (49.5, "documented", "seller listing, mounting holes 49.5 x 10"),
     "tab_hole_dy": (10.0, "documented", "seller listing"),
-    "tab_l": (54.5, "assumed", "length over both mounting tabs"),
-    "tab_t": (2.5, "assumed", "thickness of a mounting tab"),
-    "axis_off": (10.0, "assumed", "shaft axis from the middle of the body's length, toward the lead-free end"),
-    "below_tab": (28.0, "assumed", "underside of the tabs to the bottom of the case"),
+    "tab_l": (54.52, "measured", "length over both mounting tabs; Tico, caliper, 2026-12-28"),
+    "tab_t": (3.17, "measured", "thickness of a mounting tab; Tico, caliper, 2026-12-28"),
+    "axis_off": (10.13, "measured", "shaft axis from the middle of the tabs' length (tab end to the horn's far edge 47.31, less half the horn's 19.84, less half of 54.52); Tico, caliper, 2026-12-28"),
+    "below_tab": (25.13, "measured", "underside of the tabs to the bottom of the case (28.30 to the tab's top face, less the tab's 3.17); Tico, caliper, 2026-12-28"),
     "case_top": (11.0, "assumed", "underside of the tabs to the top of the case"),
-    "horn_top": (18.0, "assumed", "underside of the tabs to the top face of the horn, horn pressed on"),
+    "horn_top": (19.9, "measured", "underside of the tabs to the top face of the horn, horn pressed on (45.03 from the case's bottom, less 25.13); Tico, caliper, 2026-12-28"),
     # horn (25 teeth, metal, clamping)
-    "horn_d": (20.0, "assumed", "horn's outside diameter where the arm sits"),
-    "horn_bolt_circle": (14.0, "assumed", "diameter of the circle the horn's threaded holes lie on"),
-    "horn_screw_head_d": (5.7, "assumed", "head of the screw that holds the horn on the shaft"),
-    "horn_screw_head_h": (3.0, "assumed", "its height above the horn's top face"),
+    "horn_d": (19.84, "measured", "horn's outside diameter where the arm sits; Tico, caliper, 2026-12-28"),
+    "horn_bolt_circle": (14.11, "measured", "circle the horn's M3 threaded holes lie on (16.67 over two opposite holes, less one hole's 2.56); Tico, caliper, 2026-12-28"),
+    "horn_screw_head_d": (4.96, "measured", "head of the screw that holds the horn on the shaft; Tico, caliper, 2026-12-28"),
+    "horn_screw_head_h": (1.59, "measured", "its height above the horn's top face (46.62 less 45.03 from the case's bottom); Tico, caliper, 2026-12-28"),
     # AS5600 module and its magnet
-    "magnet_d": (6.0, "assumed", "diameter of the disc magnet that comes with the module"),
-    "magnet_t": (2.5, "assumed", "its thickness"),
+    "magnet_d": (3.97, "measured", "diameter of the disc magnet that came with the module; Tico, caliper, 2026-12-28"),
+    "magnet_t": (1.6, "measured", "its thickness; Tico, caliper, 2026-12-28"),
     "board_lx": (23.2, "documented", "AS5600 module, seller's dimensioned photo (added 2026-12-24): size across the two pin rows"),
     "board_ly": (22.7, "documented", "same photo: size along the pin rows"),
-    "board_hole_s": (16.2, "calculated", "same photo, from its scale: the four corner holes are a 16.2 mm square, within about 0.3; the chip is at its middle"),
-    "board_hole_d": (3.6, "calculated", "same photo: hole diameter, so M3 screws"),
+    "board_hole_s": (15.63, "measured", "AS5600 module: spacing of two neighbouring corner holes (19.82 over both, less one hole's 4.19); the chip is taken to be at the middle; Tico, caliper, 2026-12-28"),
+    "board_hole_d": (4.19, "measured", "AS5600 module: a corner hole's diameter; Tico, caliper, 2026-12-28"),
     "board_pin_x": (6.7, "calculated", "same photo: the two rows of solder pads are this far either side of the chip"),
     "board_t": (1.6, "assumed", "board thickness"),
     "chip_h": (1.75, "documented", "AS5600 data sheet, SOIC-8 height A, maximum"),
@@ -61,7 +61,8 @@ CHOICE = {
     "boom_t": 10.0,        # along the shaft. 10 and not 6: a blocked arm with the servo at stall, and a push on the tip (docs/arm-analysis.md)
     "boom_back": 12.0,      # how far the arm reaches behind the axis
     "boss_h": 5.0,          # plastic between the horn's steel screw and the magnet, with the screw's recess
-    "gap": 1.5,             # magnet to chip; the AS5600 data sheet gives 0.5 to 3 by the magnet
+    "gap": 0.8,             # magnet to chip, with no washers under the bracket's foot: the least gap. The magnet is small
+                            # (4 x 1.6 mm), so it starts close; washers raise it. The AS5600 data sheet gives 0.5 to 3 by the magnet
     "standoff": 3.0,        # spacers between the board and the bracket: room for the solder joints and wires on the board's back
     "board_hole_clear": 4.0,  # oversize, so the board can be slid until the chip is over the shaft (within 0.25 mm, same sheet)
     "plate_l": 116.0, "plate_w": 64.0, "plate_t": 6.0,
@@ -138,7 +139,7 @@ def boom(name: str, radius: float) -> dict:
             "params": {"radius": radius, "boom_w": v["boom_w"], "boom_t": v["boom_t"], "boom_back": v["boom_back"], "pad": v["tip_pad"],
                        "horn_bolt_circle": v["horn_bolt_circle"], "m3_clear": v["m3_clear"], "tip_pitch": v["tip_pitch"],
                        "boss_d": v["magnet_d"] + 2.4, "boss_h": v["boss_h"],
-                       "magnet_d": v["magnet_d"], "magnet_fit": 0.1, "magnet_t": v["magnet_t"],
+                       "magnet_d": v["magnet_d"], "magnet_fit": 0.2, "magnet_t": v["magnet_t"],
                        "head_d": v["horn_screw_head_d"] + 0.8, "head_h": v["horn_screw_head_h"] + 0.5},
             "features": [
                 {"id": "bar", "op": "extrude", "depth": "boom_t",
@@ -263,17 +264,23 @@ def assembly(name: str, boom_part: str, radius: float) -> dict:
             "explode": [{"components": ["boom"], "move": [0, 0, 25]}, {"components": ["adapter"], "move": [0, 0, 45]}, {"components": ["bracket", "board"], "move": [-30, 0, 45]}]}
 
 
+def _write(path, text: str) -> None:
+    """Leaves a file alone when it would not change, so that its date says when the part last changed."""
+    if not path.exists() or path.read_text(encoding="utf-8") != text:
+        path.write_text(text, encoding="utf-8")
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("*.json"):
         old.unlink()
     specs = [stand(), boom("boom_100", V["radius"]), boom("boom_050", 50.0), adapter_plate(), encoder_bracket(), board_spacer(), servo_stub(), board_stub()]
     for spec in specs:
-        (OUT / f"{spec['name']}.json").write_text(json.dumps(spec, indent=1) + "\n", encoding="utf-8")
+        _write(OUT / f"{spec['name']}.json", json.dumps(spec, indent=1) + "\n")
     for asm in (assembly("shaker_100", "boom_100", V["radius"]), assembly("shaker_050", "boom_050", 50.0)):
-        (OUT / f"{asm['name']}.asm.json").write_text(json.dumps(asm, indent=1) + "\n", encoding="utf-8")
+        _write(OUT / f"{asm['name']}.asm.json", json.dumps(asm, indent=1) + "\n")
     rows = ["# Dimensions of bought parts", "",
-            "Written by `design.py` from its table. Measure every row marked *assumed* with a caliper before printing,",
+            "Written by `design.py` from its table. Measure every row marked *assumed* or *calculated* with a caliper before printing,",
             "put the value in `design.py` and run it again.", "", "| Name | mm | | Source, or what to measure |", "| --- | --- | --- | --- |"]
     rows += [f"| `{k}` | {x:g} | *{kind}* | {what} |" for k, (x, kind, what) in BOUGHT.items()]
     lv = levels()

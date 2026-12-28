@@ -3,12 +3,12 @@
  "kind": "assembly",
  "params": {
   "TOP": 48.0,
-  "BOOM_Z": 18.0,
-  "CHIP_Z": 34.5,
-  "SERVO_Z": 20.0,
+  "BOOM_Z": 19.9,
+  "CHIP_Z": 35.699999999999996,
+  "SERVO_Z": 22.87,
   "RADIUS": 100.0,
   "BOOM_T": 10.0,
-  "BOARD_TOP": 37.85
+  "BOARD_TOP": 39.05
  },
  "components": [
   {
@@ -76,8 +76,8 @@
    "part": "board_spacer",
    "ref": "stand",
    "at": [
-    8.1,
-    8.1,
+    7.815,
+    7.815,
     "TOP + BOARD_TOP"
    ],
    "color": "#D0D0D0"
@@ -87,8 +87,8 @@
    "part": "board_spacer",
    "ref": "stand",
    "at": [
-    8.1,
-    -8.1,
+    7.815,
+    -7.815,
     "TOP + BOARD_TOP"
    ],
    "color": "#D0D0D0"
@@ -98,8 +98,8 @@
    "part": "board_spacer",
    "ref": "stand",
    "at": [
-    -8.1,
-    8.1,
+    -7.815,
+    7.815,
     "TOP + BOARD_TOP"
    ],
    "color": "#D0D0D0"
@@ -109,8 +109,8 @@
    "part": "board_spacer",
    "ref": "stand",
    "at": [
-    -8.1,
-    -8.1,
+    -7.815,
+    -7.815,
     "TOP + BOARD_TOP"
    ],
    "color": "#D0D0D0"

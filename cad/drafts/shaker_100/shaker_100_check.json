@@ -33,7 +33,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 20.0,
+   "distance_mm": 22.87,
    "expr": "SERVO_Z"
   },
   {
@@ -62,7 +62,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 66.0,
+   "distance_mm": 67.9,
    "expr": "TOP + BOOM_Z"
   },
   {
@@ -93,7 +93,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 76.0,
+   "distance_mm": 77.9,
    "expr": "TOP + BOOM_Z + BOOM_T"
   },
   {
@@ -151,7 +151,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 82.5,
+   "distance_mm": 83.7,
    "expr": "TOP + CHIP_Z"
   },
   {
@@ -162,7 +162,7 @@
    "axis": "x",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 8.1,
+   "distance_mm": 7.815,
    "expr": null
   },
   {
@@ -173,7 +173,7 @@
    "axis": "y",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 8.1,
+   "distance_mm": 7.815,
    "expr": null
   },
   {
@@ -184,7 +184,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 85.85,
+   "distance_mm": 87.05,
    "expr": "TOP + BOARD_TOP"
   },
   {
@@ -195,7 +195,7 @@
    "axis": "x",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 8.1,
+   "distance_mm": 7.815,
    "expr": null
   },
   {
@@ -206,7 +206,7 @@
    "axis": "y",
    "aligned": true,
    "type": "distance",
-   "distance_mm": -8.1,
+   "distance_mm": -7.815,
    "expr": null
   },
   {
@@ -217,7 +217,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 85.85,
+   "distance_mm": 87.05,
    "expr": "TOP + BOARD_TOP"
   },
   {
@@ -228,7 +228,7 @@
    "axis": "x",
    "aligned": true,
    "type": "distance",
-   "distance_mm": -8.1,
+   "distance_mm": -7.815,
    "expr": null
   },
   {
@@ -239,7 +239,7 @@
    "axis": "y",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 8.1,
+   "distance_mm": 7.815,
    "expr": null
   },
   {
@@ -250,7 +250,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 85.85,
+   "distance_mm": 87.05,
    "expr": "TOP + BOARD_TOP"
   },
   {
@@ -261,7 +261,7 @@
    "axis": "x",
    "aligned": true,
    "type": "distance",
-   "distance_mm": -8.1,
+   "distance_mm": -7.815,
    "expr": null
   },
   {
@@ -272,7 +272,7 @@
    "axis": "y",
    "aligned": true,
    "type": "distance",
-   "distance_mm": -8.1,
+   "distance_mm": -7.815,
    "expr": null
   },
   {
@@ -283,7 +283,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 85.85,
+   "distance_mm": 87.05,
    "expr": "TOP + BOARD_TOP"
   }
  ],
@@ -291,12 +291,12 @@
   "default": {
    "params": {
     "TOP": 48.0,
-    "BOOM_Z": 18.0,
-    "CHIP_Z": 34.5,
-    "SERVO_Z": 20.0,
+    "BOOM_Z": 19.9,
+    "CHIP_Z": 35.7,
+    "SERVO_Z": 22.87,
     "RADIUS": 100.0,
     "BOOM_T": 10.0,
-    "BOARD_TOP": 37.85
+    "BOARD_TOP": 39.05
    },
    "offsets": {
     "stand": [
@@ -307,17 +307,17 @@
     "servo": [
      0.0,
      0.0,
-     20.0
+     22.87
     ],
     "boom": [
      0.0,
      0.0,
-     66.0
+     67.9
     ],
     "adapter": [
      100.0,
      0.0,
-     76.0
+     77.9
     ],
     "bracket": [
      0.0,
@@ -327,36 +327,36 @@
     "board": [
      0.0,
      0.0,
-     82.5
+     83.7
     ],
     "spacer1": [
-     8.1,
-     8.1,
-     85.85
+     7.815,
+     7.815,
+     87.05
     ],
     "spacer2": [
-     8.1,
-     -8.1,
-     85.85
+     7.815,
+     -7.815,
+     87.05
     ],
     "spacer3": [
-     -8.1,
-     8.1,
-     85.85
+     -7.815,
+     7.815,
+     87.05
     ],
     "spacer4": [
-     -8.1,
-     -8.1,
-     85.85
+     -7.815,
+     -7.815,
+     87.05
     ]
    },
    "volumes": {
     "stand": 98059.422,
-    "servo": 34124.115,
-    "boom": 28347.59,
+    "servo": 32576.028,
+    "boom": 28342.737,
     "adapter": 2883.787,
-    "bracket": 37310.004,
-    "board": 810.922,
+    "bracket": 37982.004,
+    "board": 787.82,
     "spacer1": 72.312,
     "spacer2": 72.312,
     "spacer3": 72.312,

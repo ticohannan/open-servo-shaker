@@ -25,10 +25,10 @@ def main() -> None:
             "the caliper rows follow the design.", "",
             "Date: ____________ &nbsp; Servo (colour, marking): ____________________ &nbsp; Controller: ____________ &nbsp; Sketch setting `ANGLE_SOURCE`: ____________", "",
             "## 1. Caliper", "",
-            "Every row marked *assumed* or *calculated*. Afterwards the values go into the table in `cad/design.py`. ([Parts](parts.md), section 3)", "",
+            "The rows not yet measured. Afterwards the values go into the table in `cad/design.py`. ([Parts](parts.md), section 3)", "",
             "| What to measure | Name in `design.py` | Drawn as (mm) | Measured (mm) |", "| --- | --- | --- | --- |"]
     for name, (value, kind, what) in design.BOUGHT.items():
-        if kind != "documented":
+        if kind not in ("documented", "measured"):
             rows.append(f"| {what[0].upper() + what[1:]} | `{name}` | {value:g} | {BLANK} |")
     rows += [f"| Mass of sensor, adapter plate, screws and the moving part of the cable, together (g) | | 30 | {BLANK} |",
              f"| Shaft's axis to the sensor's chip, as mounted | `radius` | {design.CHOICE['radius']:g} | {BLANK} |", "",

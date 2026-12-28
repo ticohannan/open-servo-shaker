@@ -4,13 +4,13 @@
  "params": {
   "body_l": 40.0,
   "body_w": 20.0,
-  "cx": -10.0,
-  "below_tab": 28.0,
-  "tab_l": 54.5,
-  "tab_t": 2.5,
+  "cx": -10.13,
+  "below_tab": 25.13,
+  "tab_l": 54.52,
+  "tab_t": 3.17,
   "case_top": 11.0,
-  "horn_top": 18.0,
-  "horn_d": 20.0
+  "horn_top": 19.9,
+  "horn_d": 19.84
  },
  "features": [
   {

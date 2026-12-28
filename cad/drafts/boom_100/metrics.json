@@ -1,6 +1,6 @@
 {
- "volume_mm3": 28347.5897,
- "area_mm2": 10491.8521,
+ "volume_mm3": 28342.7368,
+ "area_mm2": 10399.3649,
  "bbox_mm": [
   -12.0,
   -16.0,
@@ -31,27 +31,27 @@
   {
    "id": "magnet_boss",
    "op": "extrude",
-   "volume_mm3": 29717.0885
+   "volume_mm3": 29599.3451
   },
   {
    "id": "magnet_pocket",
    "op": "cut",
-   "volume_mm3": 29644.0268
+   "volume_mm3": 29577.4936
   },
   {
    "id": "screw_recess",
    "op": "cut",
-   "volume_mm3": 29527.8861
+   "volume_mm3": 29523.0331
   },
   {
    "id": "horn_holes",
    "op": "cut",
-   "volume_mm3": 29164.7179
+   "volume_mm3": 29159.865
   },
   {
    "id": "tip_grid",
    "op": "cut",
-   "volume_mm3": 28347.5897
+   "volume_mm3": 28342.7368
   }
  ]
 }

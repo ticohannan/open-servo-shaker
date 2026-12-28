@@ -59,18 +59,23 @@ The magnetic encoder over I2C, read by the same controller that makes the pulses
 
 ## 5. The module in hand
 
-A square board sold as "AS5600 magnetic encoder module", with four corner holes, a row of three pads (VCC, OUT, GND) and a row of four (DIR, SCL, SDA, GPO). The seller's pictures are not copied here; what they show:
+A square board marked HW-993, with four corner holes, a row of three pads (VCC, OUT, GND) and a row of four (DIR, SCL, SDA, GPO).
+
+![The HW-993 module: an AS5600 in the middle, two capacitors and R1 above it, three resistors below, pads for VCC, OUT and GND on the left and DIR, SCL, SDA and GPO on the right](img/as5600_module_hw993.jpg)
 
 | Item | Value | Label |
 | --- | --- | --- |
-| Board | 23.2 × 22.7 mm | *documented*: seller's dimensioned photo |
-| Corner holes | A 16.2 mm square, within about 0.3 mm; 3.6 mm across; the chip at its middle | *calculated* from the same photo's scale |
-| Pad rows | 6.7 mm either side of the chip | *calculated*, same photo |
-| Supply | 3.3 V only: a 0 Ω link (R1) joins the chip's VDD5V and VDD3V3 pins | *documented*: seller's schematic and pin picture |
-| Pull-ups | 10 kΩ from SDA and from SCL to the board's supply (R2, R3) | *documented*: seller's schematic |
-| GPO | 1 kΩ to ground (R4) | *documented*: seller's schematic |
+| Board | 23.2 × 22.7 mm | *documented*: seller's dimensioned photo; not measured |
+| Corner holes | 4.19 mm across, 15.63 mm apart; the chip at their middle | *measured*: Tico, caliper, 2026-12-28 (19.82 over two neighbouring holes, less one hole) |
+| Magnet supplied | 3.97 mm across, 1.60 mm thick | *measured*, same day |
+| Pad rows | 6.7 mm either side of the chip | *calculated* from the seller's photo |
+| Supply | 3.3 V only: a 0 Ω part is fitted at R1, which joins the chip's VDD5V and VDD3V3 pins | *documented*: seller's schematic; the part marked 0 is on the board in the photo |
+| Pull-ups | 10 kΩ from SDA and from SCL to the board's supply (R2, R3, marked 01C) | *documented*: seller's schematic; markings from the photo |
+| GPO | 1 kΩ to ground (R4, marked 102) | *documented*: seller's schematic; marking from the photo |
 | DIR | Brought to its pad only; nothing on the board sets it | *documented*: seller's schematic |
-| Capacitors | 100 nF and 10 µF on the supply | *documented*: seller's schematic |
+| Capacitors | 100 nF and 10 µF on the supply (C1, C2) | *documented*: seller's schematic |
+
+The seller's pictures are not copied here; the photo is Tico's.
 
 What follows for wiring, with the reasons and the numbers in [controllers-and-voltages.md](controllers-and-voltages.md):
 
