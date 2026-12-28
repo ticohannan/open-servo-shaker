@@ -87,7 +87,11 @@ CHOICE = {
     "cb_d": 6.5, "cb_h": 3.4,   # counterbore for an M3 socket head (ISO 4762 head: 5.5 across, 3 high)
     "m3_nut_af": 5.8, "m3_nut_h": 2.4, "m2_nut_af": 4.4, "m2_nut_h": 1.6,   # nut pockets: 5.5 and 4.0 across flats, with room
     "hub_d": 30.0,          # a round hub around the horn screws: puts back the width their counterbores take out of the bar
-    "horn_cb_h": 6.0,       # the arm's four horn screws sit this deep, so that an M3 x 8 reaches 4 mm into the horn
+    "horn_seat_h": 1.2,     # a round recess under the hub that fits over the horn's disc: the horn centres the arm, and with it
+                            # the magnet, on the shaft. The screws alone, in clearance holes, would leave about 0.3 mm of play,
+                            # and the encoder wants the magnet's axis within 0.25 mm of the chip's centre
+    "horn_fit": 0.3,        # the recess is this much wider than the horn
+    "horn_cb_h": 4.8,       # the arm's four horn screws sit this deep, so that an M3 x 8 reaches 4 mm into the horn
     "m6_clear": 6.6,
 }
 
@@ -156,7 +160,8 @@ def stand() -> dict:
 
 def boom(name: str, radius: float) -> dict:
     """The arm: a flat bar bolted on the horn, wide side along the swing, a boss over the shaft that
-    holds the encoder's magnet on the axis, and at its tip a square pad with a 3 x 3 grid of M3 holes.
+    holds the encoder's magnet on the axis, a round recess underneath that fits over the horn's disc and
+    centres the arm on the shaft, and at its tip a square pad with a 3 x 3 grid of M3 holes.
     A sensor never bolts to the arm itself: it sits on an adapter plate that picks up the grid, so a
     new sensor needs a new plate and the arm stays as it is. The grid's middle hole is at the radius."""
     v = V
@@ -169,6 +174,7 @@ def boom(name: str, radius: float) -> dict:
             "params": {"radius": radius, "boom_w": v["boom_w"], "boom_t": v["boom_t"], "boom_back": v["boom_back"], "pad": v["tip_pad"],
                        "horn_bolt_circle": v["horn_bolt_circle"], "m3_clear": v["m3_clear"], "tip_pitch": v["tip_pitch"],
                        "cb_d": v["cb_d"], "horn_cb_h": v["horn_cb_h"], "hub_d": v["hub_d"],
+                       "horn_seat_d": v["horn_d"] + v["horn_fit"], "horn_seat_h": v["horn_seat_h"],
                        "boss_d": v["magnet_d"] + 2.4, "boss_h": v["boss_h"],
                        "magnet_d": v["magnet_d"], "magnet_fit": 0.3, "magnet_t": v["magnet_t"],
                        "head_d": v["horn_screw_head_d"] + 0.8, "head_h": v["horn_screw_head_h"] + 0.5},
@@ -180,7 +186,8 @@ def boom(name: str, radius: float) -> dict:
                 {"id": "magnet_boss", "op": "extrude", "plane": {"z": "boom_t"}, "depth": "boss_h", "profile": {"circle": {"d": "boss_d", "cx": 0, "cy": 0}}},
                 {"id": "magnet_pocket", "op": "cut", "plane": {"z": "boom_t + boss_h"}, "depth": "magnet_t", "dir": "-z",
                  "profile": {"circle": {"d": "magnet_d + magnet_fit", "cx": 0, "cy": 0}}},
-                {"id": "screw_recess", "op": "cut", "plane": {"z": 0}, "depth": "head_h", "dir": "+z", "profile": {"circle": {"d": "head_d", "cx": 0, "cy": 0}}},
+                {"id": "horn_seat", "op": "cut", "plane": {"z": 0}, "depth": "horn_seat_h", "dir": "+z", "profile": {"circle": {"d": "horn_seat_d", "cx": 0, "cy": 0}}},
+                {"id": "screw_recess", "op": "cut", "plane": {"z": "horn_seat_h"}, "depth": "head_h", "dir": "+z", "profile": {"circle": {"d": "head_d", "cx": 0, "cy": 0}}},
                 {"id": "horn_holes", "op": "cut", "plane": {"z": "boom_t"}, "depth": "boom_t", "dir": "-z", "profile": horn},
                 {"id": "horn_counterbores", "op": "cut", "plane": {"z": "boom_t"}, "depth": "horn_cb_h", "dir": "-z", "profile": horn_cb},
                 {"id": "tip_grid", "op": "cut", "plane": {"z": "boom_t"}, "depth": "boom_t", "dir": "-z", "profile": grid},
@@ -243,9 +250,10 @@ def adapter_lsm6dsv16x() -> dict:
 def levels() -> dict:
     """Heights above the stand's top face (the underside of the servo's tabs)."""
     v = V
-    magnet_top = v["horn_top"] + v["boom_t"] + v["boss_h"]
+    boom_z = v["horn_top"] - v["horn_seat_h"]          # the arm's underside: its recess sits down over the horn
+    magnet_top = boom_z + v["boom_t"] + v["boss_h"]
     board_under = magnet_top + v["gap"] + v["chip_h"]
-    return {"boom_z": v["horn_top"], "magnet_top": magnet_top, "chip_face": magnet_top + v["gap"], "board_under": board_under,
+    return {"boom_z": boom_z, "magnet_top": magnet_top, "chip_face": magnet_top + v["gap"], "board_under": board_under,
             "board_top": board_under + v["board_t"], "neck_under": board_under + v["board_t"] + v["standoff"]}
 
 

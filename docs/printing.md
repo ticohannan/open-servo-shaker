@@ -23,7 +23,7 @@ Any printer with a bed of 235 × 180 mm or more takes the same plate; a smaller 
 | --- | --- | --- | --- | --- |
 | Stand | 1 | Its long side | Inside the servo's opening: a 41 mm span, 6 mm deep | On its side the stand is one profile from bottom to top. Upright, the top plate would bridge 100 mm between the legs; upside down, the feet would hang in the air |
 | Encoder bracket | 1 | Its back (the face away from the servo) | None | Foot and post share that face; the arm that carries the board rises straight up |
-| Arm, 100 mm | 1 | Flat, magnet's boss up | None | Its lines run along the arm, the strong way |
+| Arm, 100 mm | 1 | Flat, magnet's boss up | None | Its lines run along the arm, the strong way. The recess for the horn is on the bed side: its roof is a 20 mm bridge, 1.2 mm up. If the roof sags, scrape it flat, so the arm sits square on the horn |
 | Arm, 50 mm | 1 | Flat, boss up | None | |
 | Adapter plates, three | 1 each | Flat, counterbores up | None | Nut pockets open onto the bed |
 | Board spacer | 4 | Flat | None | |
@@ -54,7 +54,7 @@ Only M2 and M3 socket-head screws with nuts are needed, in common lengths. Nothi
 | Joint | Screws | Notes |
 | --- | --- | --- |
 | Servo's tabs to the stand | 4 × M3 × 12, nuts | From above; nuts under the stand's top |
-| Arm to the horn | 4 × M3 × 8 | Into the horn's own threads. The heads sit 6 mm deep in the arm, so the screws reach 4 mm into the horn. The horn's holes sit at 45° to the arm |
+| Arm to the horn | 4 × M3 × 8 | Into the horn's own threads. The arm's underside has a round recess 1.2 mm deep that fits over the horn's disc and centres the arm on the shaft; press the arm down onto the horn before the screws go in. The heads sit 4.8 mm deep in the arm, so the screws reach 4 mm into the horn. The horn's holes sit at 45° to the arm |
 | Encoder bracket to the stand | 2 × M3 × 16, nuts | Washers under the foot set the magnet's gap |
 | Encoder board to the bracket | 4 × M3 × 16, nuts | **From below**, heads under the board, a spacer on each between board and bracket, nuts on top of the bracket. Heads below keep clear of the arm; screw ends pointing down would not |
 | Adapter plate to the arm's tip | 4 × M3 × 16 for the IIS3DWB plate, 2 for the others; nuts | Heads sunk in the plate, nuts under the arm |

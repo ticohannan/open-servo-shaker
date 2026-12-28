@@ -110,9 +110,10 @@ Heights above the stand's top face that follow (*calculated*): underside of the 
 
 ## 4. Choices in the layout
 
-- **Magnet over a steel screw.** The horn's centre screw sits under the magnet. The boss leaves 5 mm of plastic between them (*assumed* enough; a magnet reading too weak or too strong shows as a jumpy or stuck angle).
+- **Magnet over a steel screw.** The horn's centre screw sits under the magnet, with about 10 mm of plastic between its head and the magnet (*calculated* from the drawing; *assumed* enough: a magnet reading too weak or too strong shows as a jumpy or stuck angle). The four steel screws that hold the encoder board are about 11 mm from the axis and do not turn with the magnet; nylon or brass screws there take that doubt away.
 - **Gap.** 0.8 mm from magnet to chip with no washers under the bracket's foot, the least it can be: the magnet is small (4 × 1.6 mm), so it starts close, and each washer under the foot adds to it. The encoder's sheet gives 0.5 to 3 mm by the magnet (*documented*); the sketch's `magnet=` and `agc=` say when it is right.
-- **Centring.** The encoder wants the magnet's axis within 0.25 mm of the chip's centre (*documented*). The bracket's four holes are 4 mm for M3 screws, and a 3 mm sight hole sits on the axis: slide the board until the chip is over the shaft, then tighten.
+- **Centring.** The encoder wants the magnet's axis within 0.25 mm of the chip's centre (*documented*). Two things set it. The magnet must turn on the shaft's axis and not circle it: a round recess under the arm's hub, 0.3 mm wider than the horn's 19.84 mm disc, lets the horn centre the arm; the four screws alone, in clearance holes, would leave about 0.3 mm of play. Then the chip must sit over that axis: the bracket's four holes are 4 mm for M3 screws, and a 3 mm sight hole sits on the axis: slide the board until the chip is over the shaft, then tighten.
+- **The magnet's kind.** It must be magnetised across its diameter, not through its faces. Two such discs pull together edge to edge and lie side by side; discs magnetised through their faces stack. The firmware's first line (`magnet=ok`, `weak`, `strong` or `none`) tells the field's strength, not its direction: turn the arm by hand and watch the angle follow.
 - **Wires leave sideways.** The encoder board hangs chip-down, so its pads are soldered from the back and the wires run out between the spacers. Pin headers pointing down would be in the arm's path.
 - **Sweep.** The arm reaches 12 mm behind the shaft and the bracket's post starts 42 mm behind it, so the arm clears the post at any angle.
 - **Radius.** r in every formula is from the shaft's axis to the sensor's chip. The adapter plate puts the chip over the grid's middle hole; measure it anyway.
@@ -124,7 +125,7 @@ Which screw goes where: [printing](printing.md), section 4.
 1. Servo into the stand from above, tabs on the plate, four M3 × 12 screws into nuts underneath. Lead towards the side away from the bracket's post.
 2. Wire the servo and the controller ([wiring](wiring.md)) and send `center`. With the servo holding its centre, press the horn on so that its four holes sit at 45° to the line the arm will take (along the stand, away from the post), and fit its centre screw.
 3. Magnet into the pocket in the arm's boss, flat. A drop of glue if it is loose.
-4. Arm onto the horn with four M3 × 8 screws through the sunk holes of its hub into the horn's threads, tip away from the post. Snug, not hard: the threads are short.
+4. Arm onto the horn: press the recess under its hub down over the horn's disc until the arm sits flat, which centres the magnet on the shaft. Then four M3 × 8 screws through the sunk holes of its hub into the horn's threads, tip away from the post. Snug, not hard: the threads are short.
 5. Solder the encoder board's wires (VCC, GND, SDA, SCL, and a link from DIR to GND) on the side away from the chip. Do the multimeter checks of [controllers-and-voltages.md](controllers-and-voltages.md), section 10, before connecting it.
 6. Board under the bracket's arm, chip down: four M3 × 16 screws from below through the board, a spacer on each, up through the bracket, nuts on top. Leave them loose.
 7. Bracket's foot onto the stand behind the servo with two M3 × 16 screws and nuts, no washers under it to begin with.

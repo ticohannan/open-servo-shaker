@@ -3,12 +3,12 @@
  "kind": "assembly",
  "params": {
   "TOP": 48.0,
-  "BOOM_Z": 19.9,
-  "CHIP_Z": 35.699999999999996,
+  "BOOM_Z": 18.7,
+  "CHIP_Z": 34.5,
   "SERVO_Z": 22.87,
   "RADIUS": 50.0,
   "BOOM_T": 10.0,
-  "BOARD_TOP": 39.05
+  "BOARD_TOP": 37.85
  },
  "components": [
   {

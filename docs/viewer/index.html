@@ -23,65 +23,154 @@ p{margin:0;max-width:65ch}a{color:var(--accent)}.muted{color:var(--muted)}
 <main>
 <header>
 <h1>open-servo-shaker</h1>
-<p class="muted">First layout of the printed parts. Nothing has been printed, and most sizes of the bought parts are placeholders: <a href="https://github.com/ticohannan/open-servo-shaker/blob/main/cad/MEASURE.md">cad/MEASURE.md</a>. <a href="https://github.com/ticohannan/open-servo-shaker">Repository</a>.</p>
+<p class="muted">The printed parts as drawn from the measured sizes, with the wires and where each one goes: <a href="../printing.html">printing</a>, <a href="../wiring.html">wiring</a>, <a href="../measurements.html">measurements</a>. <a href="https://github.com/ticohannan/open-servo-shaker">Repository</a>.</p>
 </header>
 
 <style>
 #stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-#view{display:block;width:100%;height:min(62vh,520px);touch-action:none;cursor:grab}
+#view{display:block;width:100%;height:min(66vh,560px);touch-action:none;cursor:grab}
 .bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);font-size:.9rem}
 .bar button{font:500 .9rem var(--display);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer}
 .bar button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 .bar button:focus-visible,.bar label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .bar label{display:flex;gap:6px;align-items:center}.sw{width:11px;height:11px;border-radius:2px;display:inline-block}
+.bar .group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bar .cap{color:var(--muted);margin-right:2px}
 #hint{position:absolute;left:12px;top:10px;font:400 .8rem var(--mono);color:var(--muted);pointer-events:none}
+#tags{position:absolute;left:0;right:0;top:0;pointer-events:none;overflow:hidden}
+.pin{position:absolute;transform:translate(8px,-50%);font:500 .72rem/1.25 var(--mono);white-space:nowrap;color:var(--ink);background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);border-left:3px solid var(--c,var(--line));border-radius:3px;padding:1px 6px}
+.pin.left{transform:translate(calc(-100% - 8px),-50%);border-left:1px solid var(--line);border-right:3px solid var(--c,var(--line))}
+.pin.axis{border:0;background:none;color:var(--muted);padding:0}
+.pin.pad{border:0;padding:0 3px;font-size:.68rem;color:var(--ink)}
+[hidden]{display:none!important}
 </style>
 <section aria-labelledby="h-3d">
 <h2 id="h-3d">The rig, 100 mm arm</h2>
 <p id="others" class="muted" style="margin-bottom:8px"></p>
 <div id="stage">
-<canvas id="view" aria-label="3D view of the stand, servo, arm, encoder bracket and encoder board"></canvas>
+<canvas id="view" aria-label="3D view of the stand, servo, arm, encoder bracket and board, and a sensor board on its adapter plate, with the wires of the servo, the encoder and the sensor"></canvas>
+<div id="tags" aria-hidden="true"></div>
 <div id="hint">drag to turn · scroll or pinch to zoom · right-drag to pan</div>
-<div class="bar">
-<button id="swing" type="button" aria-pressed="false">Swing the arm ±30°</button>
-<button id="explode" type="button" aria-pressed="false">Pull the parts apart</button>
-<button id="side" type="button" aria-pressed="false">Lay it on its side (shaft horizontal)</button>
+<div class="bar rigonly">
+<span class="group" role="group" aria-label="Sensor board at the arm's tip"><span class="cap">At the tip:</span>
+<button type="button" data-mod="iis3dwb" aria-pressed="true">IIS3DWB</button>
+<button type="button" data-mod="adxl375" aria-pressed="false">ADXL375</button>
+<button type="button" data-mod="lsm6dsv16x" aria-pressed="false">LSM6DSV16X</button>
+<button type="button" data-mod="none" aria-pressed="false">Bare arm</button></span>
+<span class="group"><button id="turn" type="button" aria-pressed="false">Turn the plate 90°</button>
+<button id="side" type="button" aria-pressed="false">Shaft horizontal</button>
+<button id="zoom" type="button" aria-pressed="false">Close-up of the board</button></span>
+</div>
+<div class="bar rigonly">
+<span class="group"><button id="swing" type="button" aria-pressed="false">Swing ±30°</button>
+<button id="explode" type="button" aria-pressed="false">Pull apart</button>
+<button id="wires" type="button" aria-pressed="true">Wires</button>
+<button id="labels" type="button" aria-pressed="true">Pin names</button></span>
 <span id="legend" style="display:flex;flex-wrap:wrap;gap:6px 14px"></span>
 </div>
 </div>
-<p id="caption" class="muted" style="margin-top:8px">Grey stand, printed in one piece: the servo hangs through its top. Amber arm bolted on the horn, with a 3 × 3 grid of M3 holes at its tip and a boss over the shaft that holds the magnet. Violet adapter plate on the grid, here for a 1 inch sensor board: another sensor gets another plate. Green bracket reaching over the shaft from behind, carrying the red encoder board chip-down, just above the magnet.</p>
+<p id="caption" class="muted" style="margin-top:8px">Each wire ends in a tag naming the pin it goes to. Wire routes and lengths are schematic: only the ends are meant. The three grey arrows at the tip are the rig's directions, the same whichever board is fitted. The close-up shows the names of the board's solder pads.</p>
 </section>
 
 <style>
-figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto}
-figure svg{display:block;min-width:760px;width:100%;height:auto;font-family:var(--mono)}
-figcaption{font-size:.9rem;color:var(--muted);margin-top:8px;max-width:75ch}
+#mod{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+#mod ul{margin:0;padding-left:18px;max-width:60ch}#mod li{margin:4px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;border:1px solid var(--line)}
 </style>
+<section id="modsec" aria-labelledby="h-mod">
+<h2 id="h-mod"></h2>
+<div id="mod" aria-live="polite"></div>
+</section>
+
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 (async function () {
-  const names = {stand: "stand", servo: "servo", boom: "arm", adapter: "adapter plate", bracket: "encoder bracket", board: "encoder board", spacers: "spacers"};
-  const canvas = document.getElementById("view");
+  const names = {stand: "stand", servo: "servo", boom: "arm", bracket: "encoder bracket", board: "encoder board", spacers: "spacers"};
+  const WIRE = {black: "#5a6068", red: "#d23b30", blue: "#2f6fd0", yellow: "#d9b300", brown: "#8a5a2b", orange: "#e8801a", grey: "#9aa4b0", ribbon: "#b9c0c8"};
+  const T = '<span class="tag">', TA = '<span class="tag a">';
+  const dot = c => '<span class="dot" style="background:' + WIRE[c] + '"></span>';
+  const qwiic = (v, guide) => [["black", "GND", "GND"], ["red", v, "3.3V"], ["blue", "SDA", "18 (SDA)"], ["yellow", "SCL", "19 (SCL)"]];
+  // board sizes [across the arm's length x, along it y, thickness], in the plate's own frame; pins [x, y] on the board
+  const MODULES = {
+    iis3dwb: {
+      title: "IIS3DWB on ST's STEVAL-MKI208V1K board", mesh: "adapter_iis3dwb", t: 6, board: [24.5, 24.5, 1.6], color: "#2d6a4f", sink: 0,
+      screws: {d: 3.8, at: [[10.2, 10.2], [10.2, -10.2], [-10.2, 10.2], [-10.2, -10.2]]},
+      socket: {at: [-7.5, 0], size: [3, 8.5, 2.4]},
+      leads: [{color: "ribbon", pin: [-7.5, 0], r: 1.6, to: "kit's 12-way cable → ST adapter board → Teensy"}],
+      mount: ["Board to plate: 4 × M2 × 6 through the corner holes, nuts in the pockets under the plate. Put the nuts in before the plate goes on the arm.",
+        "Plate to arm: 4 × M3 × 16 with nuts under the arm, heads sunk in the plate under the board. So the plate goes on the arm first, then the board.",
+        "The chip is at the board's middle, so it sits at the 100 mm radius.",
+        "The plate's four screws let it sit at 0°, 90°, 180° or 270°."],
+      wiring: '<p>The kit\'s cable joins the sensor board to the STEVAL-MKIGIBV2 adapter, which stays off the arm. Wire the adapter\'s DIL24 pins to the Teensy 4.1 ' + T + 'documented</span>:</p>' +
+        '<div class="tw"><table><tr><th>Adapter pin</th><th>Signal</th><th>Teensy 4.1</th></tr>' +
+        '<tr><td class="n">1</td><td>VDD</td><td class="n">3.3V</td></tr><tr><td class="n">2</td><td>VDDIO</td><td class="n">3.3V</td></tr><tr><td class="n">13</td><td>GND</td><td class="n">GND</td></tr>' +
+        '<tr><td class="n">19</td><td>CS</td><td class="n">10</td></tr><tr><td class="n">20</td><td>SCL, SPI clock</td><td class="n">13 (SCK)</td></tr><tr><td class="n">21</td><td>SDA, data in</td><td class="n">11 (MOSI)</td></tr>' +
+        '<tr><td class="n">22</td><td>SDO, data out</td><td class="n">12 (MISO)</td></tr><tr><td class="n">14, 15</td><td>INT1, INT2</td><td class="n">not connected</td></tr></table></div>',
+      notes: ["Adapter pins from ST's manual for the kit; Teensy pins from PJRC's pin card.",
+        "Where the cable's socket sits on the board is " + TA + "assumed</span> here, and the cable's length is not measured: it has to follow the tip through the whole swing without pulling.",
+        "The chip runs on 2.1 to 3.6 V: 3.3 V only."]},
+    adxl375: {
+      title: "ADXL375 on Adafruit's board 5374", mesh: "adapter_adxl375", t: 6, board: [17.78, 25.4, 1.6], color: "#1d3557", sink: 0,
+      screws: {d: 3.8, at: [[6.35, 10.16], [6.35, -10.16], [-6.35, 10.16], [-6.35, -10.16]]},
+      socket: {at: [0, 10.2], size: [6, 4.3, 2.9]},
+      pads: [[-6.35, -6.35, "VIN"], [-6.35, -3.81, "3Vo"], [-6.35, -1.27, "GND"], [-6.35, 1.27, "SCL"], [-6.35, 3.81, "SDA"], [-6.35, 6.35, "INT1"], [6.35, -3.81, "GND"], [6.35, -1.27, "INT2"], [6.35, 1.27, "SDO"], [6.35, 3.81, "CS"]],
+      leads: qwiic("VIN").map((w, i) => ({color: w[0], pin: [-2.25 + 1.5 * i, 12.2], r: 0.6, to: w[1] + " → Teensy " + w[2]})),
+      mount: ["Board to plate: 4 × M2 × 6 through the board's 2.5 mm holes, nuts in the pockets under the plate.",
+        "Plate to arm: 2 × M3 × 16 with nuts under the arm, on the arm's centre line, under the board.",
+        "The board's long side lies across the arm.",
+        "Turned 90°, the plate uses the other two holes of the tip's grid and the board's long side lies along the arm."],
+      wiring: '<p>By the board\'s STEMMA QT socket, with a Qwiic-to-pin cable, no soldering ' + TA + 'proposed</span>:</p>' +
+        '<div class="tw"><table><tr><th>Wire</th><th>Board</th><th>Teensy 4.1</th></tr>' + qwiic("VIN").map(w => '<tr><td>' + dot(w[0]) + w[0] + '</td><td>' + w[1] + '</td><td class="n">' + w[2] + '</td></tr>').join("") + '</table></div>',
+      notes: ["Not tried yet.",
+        "The two rows of pads (VIN, 3Vo, GND, SCL, SDA, INT1 and GND, INT2, SDO, CS) are shown in the view from Adafruit's board file; which long edge each row is on depends on which way round the board is put on."]},
+    lsm6dsv16x: {
+      title: "LSM6DSV16X on SparkFun's Micro 6DoF board", mesh: "adapter_lsm6dsv16x", t: 8, board: [7.62, 19.05, 1.6], color: "#b3261e", sink: 0.8,
+      screws: {d: 5.5, at: [[0, -6.985]]},
+      socket: {at: [0, 6.6], size: [6, 4.3, 2.9]},
+      pads: [[-2.54, -4.445, "GND"], [2.54, -4.445, "INT1"]],
+      leads: qwiic("3.3V").map((w, i) => ({color: w[0], pin: [-2.25 + 1.5 * i, 8.8], r: 0.6, to: w[1] + " → Teensy " + w[2]})),
+      mount: ["Board to plate: 1 × M3 × 8 through the board's one hole, nut in the pocket under the plate. The hole's size is " + TA + "assumed</span>: try the screw in the board first.",
+        "The board lies in a recess 0.8 mm deep that keeps it from turning about its one screw.",
+        "Plate to arm: 2 × M3 × 16 with nuts under the arm.",
+        "The board lies across the arm; turned 90°, along it."],
+      wiring: '<p>By the Qwiic socket, with a Qwiic-to-pin cable ' + T + 'documented</span>:</p>' +
+        '<div class="tw"><table><tr><th>Wire</th><th>Board</th><th>Teensy 4.1</th></tr>' + qwiic("3.3V").map(w => '<tr><td>' + dot(w[0]) + w[0] + '</td><td>' + w[1] + '</td><td class="n">' + w[2] + '</td></tr>').join("") + '</table></div>',
+      notes: ["No pull-ups to add: the board has 2.2 kΩ on SDA and SCL (SparkFun's schematic).",
+        "3.3 V only. If a Qwiic cable was cut to make the lead, check each wire with a meter before power.",
+        "The Qwiic plug is the only thing holding the cable: tie the cable to the arm so the swing does not work the plug loose."]},
+    none: {title: "Bare arm", mount: ["The tip is a 32 mm pad with a 3 × 3 grid of M3 holes, 10 mm apart. Any plate that picks up two or four of them fits."], wiring: "", notes: []}
+  };
+
+  const canvas = document.getElementById("view"), tags = document.getElementById("tags");
   const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 2, 1, 4000);
   camera.up.set(0, 0, 1);
-  camera.position.set(210, -260, 210);
+  camera.position.set(190, -300, 215);
   const controls = new THREE.OrbitControls(camera, canvas);
-  controls.target.set(20, 0, 40);
+  controls.target.set(0, -15, 45);
   controls.enableDamping = true;
   scene.add(new THREE.HemisphereLight(0xffffff, 0x556070, 0.85));
   const sun = new THREE.DirectionalLight(0xffffff, 0.7);
   sun.position.set(150, -200, 400);
   scene.add(sun);
-  const rig = new THREE.Group();
-  scene.add(rig);
-  const arm = new THREE.Group();
-  rig.add(arm);
+  const rig = new THREE.Group(); scene.add(rig);
+  const arm = new THREE.Group(); rig.add(arm);
+  const tip = new THREE.Group(); arm.add(tip);            // at the tip, on the arm's top face
+  const turned = new THREE.Group(); tip.add(turned);      // what turns with the plate
+  const wireGroup = new THREE.Group(); rig.add(wireGroup);
+
+  function solid(geometry, color, edges) {
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({color, roughness: 0.75, metalness: 0.05, flatShading: true})));
+    if (edges !== false) g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 25), new THREE.LineBasicMaterial({color: 0x20262c, transparent: true, opacity: 0.45})));
+    return g;
+  }
+  function box(w, d, h, color, x, y, z) { const g = solid(new THREE.BoxGeometry(w, d, h), color); g.position.set(x, y, z + h / 2); return g; }
+  function cyl(d, h, color, x, y, z) { const g = solid(new THREE.CylinderGeometry(d / 2, d / 2, h, 20), color, false); g.rotation.x = Math.PI / 2; g.position.set(x, y, z + h / 2); return g; }
 
   // ?part=<name> shows one part or the other assembly from parts/<name>.json; &embed=1 leaves only the view.
   const titles = {shaker_100: "The rig, 100 mm arm", shaker_050: "The rig, 50 mm arm", stand: "Stand", boom_100: "Arm, 100 mm", boom_050: "Arm, 50 mm",
@@ -95,18 +184,43 @@ figcaption{font-size:.9rem;color:var(--muted);margin-top:8px;max-width:75ch}
   document.title = "open-servo-shaker, " + titles[which];
   document.getElementById("others").innerHTML = "Other views: " + Object.keys(titles).filter(k => k !== which)
     .map(k => '<a href="?part=' + k + '">' + titles[k] + "</a>").join(" · ");
-  if (!whole) document.querySelector(".bar").hidden = true;
-  if (!whole || embed) for (const e of document.querySelectorAll("header, #caption")) e.hidden = true;
+  if (!whole) for (const e of document.querySelectorAll(".rigonly, #modsec, #caption")) e.hidden = true;
+  if (!whole || embed) for (const e of document.querySelectorAll("header")) e.hidden = true;
   if (embed) {
-    for (const e of document.querySelectorAll("#others, #h-3d")) e.hidden = true;
+    for (const e of document.querySelectorAll("#others, #h-3d, #modsec, #caption")) e.hidden = true;
     document.querySelector("main").style.padding = "0";
-    canvas.style.height = "100vh";
+    canvas.style.height = whole ? "calc(100vh - 150px)" : "100vh";
     document.getElementById("stage").style.border = "0";
   }
+  const load = async name => (await fetch("parts/" + name + ".json")).json();
 
-  const parts = {};
-  const meshes = await (await fetch("parts/" + which + ".json")).json();
-  const box = new THREE.Box3();
+  if (!whole) {                                        // one part: frame it and turn it, nothing else
+    const box = new THREE.Box3();
+    for (const m of await load(which)) {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(m.v, 3));
+      g.setIndex(m.f);
+      const flat = g.toNonIndexed();
+      flat.computeVertexNormals();
+      const group = solid(flat, m.color);
+      group.position.set(m.at[0], m.at[1], m.at[2]);
+      scene.add(group);
+      box.union(new THREE.Box3().setFromObject(group));
+    }
+    const centre = box.getCenter(new THREE.Vector3()), reach = box.getSize(new THREE.Vector3()).length();
+    controls.target.copy(centre);
+    camera.position.set(centre.x + reach * 0.9, centre.y - reach * 1.1, centre.z + reach * 0.9);
+    const fitSize = () => { renderer.setSize(canvas.clientWidth, canvas.clientHeight, false); camera.aspect = canvas.clientWidth / canvas.clientHeight; camera.updateProjectionMatrix(); };
+    addEventListener("resize", fitSize); fitSize();
+    (function turn() { controls.update(); renderer.render(scene, camera); requestAnimationFrame(turn); })();
+    return;
+  }
+
+  const parts = {}, plates = {};
+  const meshes = await load(which);
+  const seat = meshes.find(m => m.id === "adapter");
+  for (const name of ["adapter_iis3dwb", "adapter_adxl375", "adapter_lsm6dsv16x"]) meshes.push(Object.assign((await load(name))[0], {id: name, at: seat.at, color: seat.color}));
+  meshes.splice(meshes.indexOf(seat), 1);
   const legend = document.getElementById("legend");
   for (const m of meshes) {
     const g = new THREE.BufferGeometry();
@@ -114,44 +228,131 @@ figcaption{font-size:.9rem;color:var(--muted);margin-top:8px;max-width:75ch}
     g.setIndex(m.f);
     const flat = g.toNonIndexed();
     flat.computeVertexNormals();
-    const color = m.id === "stand" && whole ? "#9aa4b0" : m.color;
-    const mesh = new THREE.Mesh(flat, new THREE.MeshStandardMaterial({color, roughness: 0.75, metalness: 0.05, flatShading: true}));
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(flat, 25), new THREE.LineBasicMaterial({color: 0x20262c, transparent: true, opacity: 0.45}));
-    const group = new THREE.Group();
-    group.add(mesh, edges);
+    const group = solid(flat, m.id === "stand" ? "#9aa4b0" : m.color);
+    if (m.id.startsWith("adapter_")) { plates[m.id] = group; tip.position.set(m.at[0], m.at[1], m.at[2]); tip.userData.at = m.at; continue; }
     group.position.set(m.at[0], m.at[1], m.at[2]);
     group.userData.at = m.at;
-    const holder = m.id === "boom" || m.id === "adapter" ? arm : rig;      // what turns with the shaft
-    holder.add(group);
+    (m.id === "boom" ? arm : rig).add(group);
     parts[m.id] = group;
-    box.union(new THREE.Box3().setFromObject(group));
-    if (!whole) continue;
     const label = document.createElement("label");
-    label.innerHTML = '<input type="checkbox" checked id="show-' + m.id + '"><span class="sw" style="background:' + color + '"></span>' + names[m.id];
+    label.innerHTML = '<input type="checkbox" checked><span class="sw" style="background:' + m.color + '"></span>' + names[m.id];
     label.querySelector("input").addEventListener("change", e => { group.visible = e.target.checked; });
     legend.appendChild(label);
   }
 
-  if (!whole) {                                        // frame a single part
-    const centre = box.getCenter(new THREE.Vector3()), reach = box.getSize(new THREE.Vector3()).length();
-    controls.target.copy(centre);
-    camera.position.set(centre.x + reach * 0.9, centre.y - reach * 1.1, centre.z + reach * 0.9);
+  // tags: text pinned to a point of the model
+  const pins = [];
+  function tag(text, holder, at, color, cls) {
+    const el = document.createElement("div");
+    el.className = "pin" + (cls ? " " + cls : "");
+    el.textContent = text;
+    if (color) el.style.setProperty("--c", color);
+    tags.appendChild(el);
+    const p = {el, holder, at: new THREE.Vector3(at[0], at[1], at[2]), kind: /pad/.test(cls) ? "pad" : cls === "axis" ? "axis" : "wire"};
+    pins.push(p);
+    return p;
   }
-  const state = {swing: false, explode: 0, explodeTo: 0, side: 0, sideTo: 0};
+  function drop(list) { for (const p of list) { p.el.remove(); pins.splice(pins.indexOf(p), 1); } }
+
+  // wires: from a point that may move (holder's frame) by fixed points of the rig to a tagged end
+  const wires = [];
+  function wire(color, r, holder, start, via, end, text, left) {
+    const mesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({color: WIRE[color], roughness: 0.6}));
+    wireGroup.add(mesh);
+    const w = {mesh, r, holder, start: new THREE.Vector3(...start), via, end: new THREE.Vector3(...end), key: ""};
+    w.tag = tag(text, rig, end, WIRE[color], left ? "left" : "");
+    wires.push(w);
+    return w;
+  }
+  const v3 = new THREE.Vector3();
+  function layWires(force) {
+    rig.updateMatrixWorld(true);
+    for (const w of wires) {
+      const a = rig.worldToLocal(w.holder.localToWorld(v3.copy(w.start))).clone();
+      const key = a.x.toFixed(1) + a.y.toFixed(1) + a.z.toFixed(1);
+      if (key === w.key && !force) continue;
+      w.key = key;
+      const pts = [a, a.clone().add(new THREE.Vector3(0, 0, 5))];
+      for (const p of w.via) pts.push(typeof p === "function" ? rig.worldToLocal(p()).clone() : new THREE.Vector3(...p));
+      pts.push(w.end);
+      w.mesh.geometry.dispose();
+      w.mesh.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.35), 48, w.r, 6, false);
+    }
+  }
+
+  // servo lead and encoder leads: the same whichever sensor board is fitted
+  [["brown", "− → supply − and Mega GND"], ["red", "+ → supply +, by switch and fuse"], ["orange", "signal → Mega D11"]].forEach((s, i) =>
+    wire(s[0], 0.7, rig, [-34, -10 + 0.01 * i, 28], [[-34, -40, 26 + 2 * i], [-55, -62, 14 + 7 * i]], [-78, -76 - 8 * i, 8 + 10 * i], "servo " + s[1], true));
+  const enc = parts.board.userData.at, ez = enc[2] + 3.4;
+  [["red", -2.54, -6.7, "VCC → Mega 3.3V"], ["black", 2.54, -6.7, "GND → Mega GND"], ["blue", 1.27, 6.7, "SDA → Mega D22"], ["yellow", -1.27, 6.7, "SCL → Mega D23"]].forEach((s, i) =>
+    wire(s[0], 0.6, rig, [s[1], s[2], ez], [[s[1] - 14, s[2] * 2.2, ez + 4], [-52, -20 + 5 * i, ez + 6], [-72, -52, 92 + 4 * i]], [-90, -70 - 8 * i, 70 + 10 * i], "encoder " + s[3], true));
+  const link = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-3.81, 6.7, ez), new THREE.Vector3(-9, 2, ez + 4), new THREE.Vector3(-4, -5, ez + 3), new THREE.Vector3(2.54, -6.7, ez)]), 32, 0.5, 6), new THREE.MeshStandardMaterial({color: WIRE.grey}));
+  wireGroup.add(link);
+  const fixedTags = [tag("DIR linked to GND on the board", rig, [4, 16, ez], WIRE.grey, "")];
+  for (const p of [[-2.54, -6.7], [0, -6.7], [2.54, -6.7], [-3.81, 6.7], [-1.27, 6.7], [1.27, 6.7], [3.81, 6.7]]) wireGroup.add(cyl(1.5, 0.5, "#c9a227", p[0], p[1], ez - 0.1));
+
+  // the rig's directions at the tip
+  const axes = new THREE.Group(); tip.add(axes);
+  [[[1, 0, 0], "along the arm (radial)"], [[0, 1, 0], "along the swing (tangential)"], [[0, 0, 1], "along the shaft"]].forEach(a => {
+    const d = new THREE.Vector3(...a[0]);
+    axes.add(new THREE.ArrowHelper(d, new THREE.Vector3(18, -18, 0), 22, 0x8a94a0, 5, 2.5));
+    tag(a[1], tip, [18 + 25 * d.x, -18 + 25 * d.y, 25 * d.z], null, "axis");
+  });
+
+  const state = {swing: false, explode: 0, explodeTo: 0, side: 0, sideTo: 0, turn: 0, turnTo: 0, mod: "iis3dwb"};
+  let modTags = [], modWires = [];
+  function fit(id) {
+    state.mod = id;
+    const M = MODULES[id];
+    while (turned.children.length) turned.remove(turned.children[0]);
+    drop(modTags); modTags = [];
+    for (const w of modWires) { wireGroup.remove(w.mesh); w.mesh.geometry.dispose(); drop([w.tag]); wires.splice(wires.indexOf(w), 1); }
+    modWires = [];
+    document.querySelectorAll("[data-mod]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mod === id));
+    document.getElementById("turn").disabled = id === "none";
+    document.getElementById("h-mod").textContent = M.title;
+    document.getElementById("mod").innerHTML = '<div><h2 style="font-size:1rem">Mounting</h2><ul>' + M.mount.map(s => "<li>" + s + "</li>").join("") + "</ul></div>" +
+      (M.wiring ? '<div><h2 style="font-size:1rem">Wiring to a Teensy 4.1</h2>' + M.wiring + '<ul class="muted" style="margin-top:8px;font-size:.9rem">' + M.notes.map(s => "<li>" + s + "</li>").join("") + "</ul></div>" : "");
+    if (!M.mesh) { layWires(true); return; }
+    turned.add(plates[M.mesh]);
+    const z = M.t - M.sink, top = z + M.board[2];
+    turned.add(box(M.board[0], M.board[1], M.board[2], M.color, 0, 0, z));
+    turned.add(box(3, 3, 0.9, "#22262b", 0, 0, top));                                   // the chip
+    for (const s of M.screws.at) turned.add(cyl(M.screws.d, 2, "#2b2f34", s[0], s[1], top));
+    turned.add(box(M.socket.size[0], M.socket.size[1], M.socket.size[2], "#e9e6dc", M.socket.at[0], M.socket.at[1], top));
+    for (const p of M.pads || []) {
+      turned.add(cyl(1.6, 0.3, "#c9a227", p[0], p[1], top));
+      modTags.push(tag(p[2], turned, [p[0], p[1], top + 0.5], null, p[0] < 0 ? "pad left" : "pad"));
+    }
+    const tie = () => arm.localToWorld(new THREE.Vector3(tip.userData.at[0] * 0.44, -9, tip.userData.at[2] + 2));   // tied to the arm here, free from here on
+    M.leads.forEach((l, i) => {
+      const n = M.leads.length;
+      modWires.push(wire(l.color, l.r, turned, [l.pin[0], l.pin[1], top + 1.5], [tie, [52, -58, 64 + 6 * i]], [64, -84 - 8 * i, 22 + 10 * i], "sensor " + l.to, false));
+    });
+    layWires(true);
+  }
+  document.querySelectorAll("[data-mod]").forEach(b => b.addEventListener("click", () => fit(b.dataset.mod)));
+  fit("iis3dwb");
+
   function toggle(id, key) {
     const b = document.getElementById(id);
     b.addEventListener("click", () => {
       const on = b.getAttribute("aria-pressed") !== "true";
       b.setAttribute("aria-pressed", on);
-      if (key === "swing") state.swing = on; else state[key + "To"] = on ? 1 : 0;
+      if (key === "swing") state.swing = on;
+      else if (key === "wires") { wireGroup.visible = on; }
+      else if (key === "labels") { tags.hidden = !on; }
+      else if (key === "zoom") { if (on) { rig.updateMatrixWorld(true); const c = tip.localToWorld(new THREE.Vector3(0, 0, 8)); controls.target.copy(c); camera.position.set(c.x + 62, c.y - 72, c.z + 68); } else { camera.position.set(190, -300, 215); controls.target.set(0, -15, 45); } }
+      else state[key + "To"] = on ? 1 : 0;
     });
   }
-  toggle("swing", "swing"); toggle("explode", "explode"); toggle("side", "side");
+  ["swing", "explode", "side", "turn", "wires", "labels", "zoom"].forEach(k => toggle(k, k));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function size() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     renderer.setSize(w, h, false);
+    tags.style.height = h + "px";
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
   }
@@ -159,24 +360,35 @@ figcaption{font-size:.9rem;color:var(--muted);margin-top:8px;max-width:75ch}
   size();
 
   let angle = 0;
-  function frame(ms) {
-    for (const k of ["explode", "side"]) state[k] = still ? state[k + "To"] : state[k] + (state[k + "To"] - state[k]) * 0.12;
+  function pose(ms) {
+    for (const k of ["explode", "side", "turn"]) state[k] = still ? state[k + "To"] : state[k] + (state[k + "To"] - state[k]) * 0.12;
     const target = state.swing ? 30 * Math.sin(ms / 1000 * 2 * Math.PI * 0.5) : 0;
     angle = still && state.swing ? 30 : angle + (target - angle) * (state.swing ? 1 : 0.15);
     arm.rotation.z = angle * Math.PI / 180;
-    if (parts.boom) parts.boom.position.z = parts.boom.userData.at[2] + 25 * state.explode;
-    if (parts.adapter) parts.adapter.position.z = parts.adapter.userData.at[2] + 45 * state.explode;
-    for (const id of ["bracket", "board", "spacers"]) if (parts[id]) {
+    turned.rotation.z = Math.PI / 2 * state.turn;
+    parts.boom.position.z = parts.boom.userData.at[2] + 25 * state.explode;
+    tip.position.z = tip.userData.at[2] + 45 * state.explode;
+    for (const id of ["bracket", "board", "spacers"]) {
       parts[id].position.x = parts[id].userData.at[0] - 30 * state.explode;
       parts[id].position.z = parts[id].userData.at[2] + 45 * state.explode;
     }
+    wireGroup.visible = document.getElementById("wires").getAttribute("aria-pressed") === "true" && state.explode < 0.02 && state.explodeTo === 0;
     rig.rotation.x = -Math.PI / 2 * state.side;        // onto its long side: the shaft lies level
     rig.position.z = 32 * state.side;
+    layWires(false);
     controls.update();
     renderer.render(scene, camera);
-    requestAnimationFrame(frame);
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    for (const p of pins) {
+      p.holder.localToWorld(v3.copy(p.at)).project(camera);
+      const near = p.kind !== "pad" || camera.position.distanceTo(p.holder.localToWorld(new THREE.Vector3().copy(p.at))) < 150;
+      const show = v3.z < 1 && near && (p.kind !== "wire" || wireGroup.visible);
+      p.el.style.display = show ? "" : "none";
+      if (show) { p.el.style.left = ((v3.x + 1) / 2 * w).toFixed(1) + "px"; p.el.style.top = ((1 - v3.y) / 2 * h).toFixed(1) + "px"; }
+    }
   }
-  requestAnimationFrame(frame);
+  if (query.get("still") === "1") { for (let i = 0; i < 40; i++) pose(0); return; }
+  (function frame(ms) { pose(ms); requestAnimationFrame(frame); })(0);
 })();
 </script>
 </body>

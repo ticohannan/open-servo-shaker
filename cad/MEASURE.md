@@ -45,8 +45,8 @@ Heights above the stand's top face that follow from these (*calculated*):
 
 | | mm |
 | --- | --- |
-| Underside of the arm | 19.9 |
-| Top of the magnet | 34.9 |
-| Face of the encoder chip | 35.7 |
-| Back of the encoder board | 39.05 |
-| Underside of the encoder bracket's arm | 42.05 |
+| Underside of the arm | 18.7 |
+| Top of the magnet | 33.7 |
+| Face of the encoder chip | 34.5 |
+| Back of the encoder board | 37.85 |
+| Underside of the encoder bracket's arm | 40.85 |

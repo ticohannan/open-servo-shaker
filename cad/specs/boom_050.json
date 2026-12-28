@@ -11,8 +11,10 @@
   "m3_clear": 3.6,
   "tip_pitch": 10.0,
   "cb_d": 6.5,
-  "horn_cb_h": 6.0,
+  "horn_cb_h": 4.8,
   "hub_d": 30.0,
+  "horn_seat_d": 20.14,
+  "horn_seat_h": 1.2,
   "boss_d": 6.37,
   "boss_h": 5.0,
   "magnet_d": 3.97,
@@ -92,10 +94,26 @@
    }
   },
   {
-   "id": "screw_recess",
+   "id": "horn_seat",
    "op": "cut",
    "plane": {
     "z": 0
+   },
+   "depth": "horn_seat_h",
+   "dir": "+z",
+   "profile": {
+    "circle": {
+     "d": "horn_seat_d",
+     "cx": 0,
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "screw_recess",
+   "op": "cut",
+   "plane": {
+    "z": "horn_seat_h"
    },
    "depth": "head_h",
    "dir": "+z",

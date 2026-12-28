@@ -62,7 +62,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 67.9,
+   "distance_mm": 66.7,
    "expr": "TOP + BOOM_Z"
   },
   {
@@ -93,7 +93,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 77.9,
+   "distance_mm": 76.7,
    "expr": "TOP + BOOM_Z + BOOM_T"
   },
   {
@@ -151,7 +151,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 83.7,
+   "distance_mm": 82.5,
    "expr": "TOP + CHIP_Z"
   },
   {
@@ -184,7 +184,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 87.05,
+   "distance_mm": 85.85,
    "expr": "TOP + BOARD_TOP"
   },
   {
@@ -217,7 +217,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 87.05,
+   "distance_mm": 85.85,
    "expr": "TOP + BOARD_TOP"
   },
   {
@@ -250,7 +250,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 87.05,
+   "distance_mm": 85.85,
    "expr": "TOP + BOARD_TOP"
   },
   {
@@ -283,7 +283,7 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": 87.05,
+   "distance_mm": 85.85,
    "expr": "TOP + BOARD_TOP"
   }
  ],
@@ -291,12 +291,12 @@
   "default": {
    "params": {
     "TOP": 48.0,
-    "BOOM_Z": 19.9,
-    "CHIP_Z": 35.7,
+    "BOOM_Z": 18.7,
+    "CHIP_Z": 34.5,
     "SERVO_Z": 22.87,
     "RADIUS": 50.0,
     "BOOM_T": 10.0,
-    "BOARD_TOP": 39.05
+    "BOARD_TOP": 37.85
    },
    "offsets": {
     "stand": [
@@ -312,12 +312,12 @@
     "boom": [
      0.0,
      0.0,
-     67.9
+     66.7
     ],
     "adapter": [
      50.0,
      0.0,
-     77.9
+     76.7
     ],
     "bracket": [
      0.0,
@@ -327,35 +327,35 @@
     "board": [
      0.0,
      0.0,
-     83.7
+     82.5
     ],
     "spacer1": [
      7.815,
      7.815,
-     87.05
+     85.85
     ],
     "spacer2": [
      7.815,
      -7.815,
-     87.05
+     85.85
     ],
     "spacer3": [
      -7.815,
      7.815,
-     87.05
+     85.85
     ],
     "spacer4": [
      -7.815,
      -7.815,
-     87.05
+     85.85
     ]
    },
    "volumes": {
     "stand": 98019.838,
     "servo": 32576.028,
-    "boom": 19563.249,
+    "boom": 19340.24,
     "adapter": 5303.613,
-    "bracket": 37971.008,
+    "bracket": 37299.008,
     "board": 787.82,
     "spacer1": 69.013,
     "spacer2": 69.013,

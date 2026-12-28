@@ -1,16 +1,16 @@
 {
- "volume_mm3": 19563.2488,
+ "volume_mm3": 19340.24,
  "centre_mm": [
-  28.7547,
+  29.0863,
   0.0,
-  5.0049
+  5.0751
  ],
  "moments_mm5": [
-  1495365.3,
-  10930377.6,
-  12086626.5
+  1483752.9,
+  10732418.9,
+  11889666.3
  ],
- "area_mm2": 8125.4169,
+ "area_mm2": 8103.3252,
  "bbox_mm": [
   -15.0,
   -16.0,
@@ -24,8 +24,8 @@
   32.0,
   15.0
  ],
- "faces": 43,
- "edges": 102,
+ "faces": 45,
+ "edges": 105,
  "valid": true,
  "steps": [
   {
@@ -54,24 +54,29 @@
    "volume_mm3": 21493.0515
   },
   {
+   "id": "horn_seat",
+   "op": "cut",
+   "volume_mm3": 21110.764
+  },
+  {
    "id": "screw_recess",
    "op": "cut",
-   "volume_mm3": 21438.5911
+   "volume_mm3": 21056.3036
   },
   {
    "id": "horn_holes",
    "op": "cut",
-   "volume_mm3": 21031.4407
+   "volume_mm3": 20698.0112
   },
   {
    "id": "horn_counterbores",
    "op": "cut",
-   "volume_mm3": 20479.3372
+   "volume_mm3": 20256.3285
   },
   {
    "id": "tip_grid",
    "op": "cut",
-   "volume_mm3": 19563.2488
+   "volume_mm3": 19340.24
   }
  ]
 }

@@ -36,7 +36,7 @@ What each fault should look like and where to look. None of this has been seen o
 | Jumps of many counts at rest | Magnet too far or too weak, or off the axis | Fewer washers under the bracket's foot; centre the chip by the sight hole |
 | The angle swings the wrong way against the command | DIR, or simply which side the chip looks from | `sign=-1` in the analysis, or DIR to 3.3 V instead of ground |
 | The angle changes direction at random | DIR left unconnected | Link DIR to GND |
-| A swing looks bent or lopsided in counts but right in a video | The magnet is off-centre | Centre it; compare over a wide range of `to` positions |
+| A swing looks bent or lopsided in counts but right in a video | The magnet is off-centre, or circles the shaft because the arm is not seated on the horn | Press the arm's recess down over the horn and tighten; centre the chip by the sight hole; compare over a wide range of `to` positions |
 | The reading stepped from near 4095 to near 0 | The magnet's zero lies inside the swing | Harmless: the analysis unwraps it. Turn the magnet a quarter turn to move it away if it bothers |
 | The encoder reads a constant after someone touched its OUT pad | OUT was held at ground and the present angle was stored as zero, for good | The I2C readings used here (raw angle) are not changed by it. Leave OUT unconnected |
 | `late` above zero in the first line | The loop fell behind: printing every period, or slow sensor reads | `log 3` or higher |

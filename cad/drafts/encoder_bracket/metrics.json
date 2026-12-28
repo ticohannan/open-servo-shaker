@@ -1,28 +1,28 @@
 {
- "volume_mm3": 37971.008,
+ "volume_mm3": 37299.008,
  "centre_mm": [
-  -42.8799,
+  -42.7156,
   0.0,
-  28.0236
+  27.3787
  ],
  "moments_mm5": [
-  8307326.1,
-  20700268.1,
-  22875412.2
+  7998242.4,
+  20211741.8,
+  22165610.3
  ],
- "area_mm2": 10897.4557,
+ "area_mm2": 10782.2557,
  "bbox_mm": [
   -62.0,
   -24.0,
   0.0,
   14.6,
   24.0,
-  48.05
+  46.85
  ],
  "size_mm": [
   76.6,
   48.0,
-  48.05
+  46.85
  ],
  "faces": 19,
  "edges": 51,
@@ -31,32 +31,32 @@
   {
    "id": "post",
    "op": "extrude",
-   "volume_mm3": 26908.0
+   "volume_mm3": 26236.0
   },
   {
    "id": "foot",
    "op": "extrude",
-   "volume_mm3": 28908.0
+   "volume_mm3": 28236.0
   },
   {
    "id": "neck",
    "op": "extrude",
-   "volume_mm3": 38416.8
+   "volume_mm3": 37744.8
   },
   {
    "id": "foot_holes",
    "op": "cut",
-   "volume_mm3": 38315.0124
+   "volume_mm3": 37643.0124
   },
   {
    "id": "board_holes",
    "op": "cut",
-   "volume_mm3": 38013.4195
+   "volume_mm3": 37341.4195
   },
   {
    "id": "sight_hole",
    "op": "cut",
-   "volume_mm3": 37971.008
+   "volume_mm3": 37299.008
   }
  ]
 }
